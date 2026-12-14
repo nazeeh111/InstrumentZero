@@ -68,6 +68,12 @@ function renderWaveform(result) {
   const planned = comparisons.comparison_windows.length;
   const windows = planned ? `${fitted} of ${planned} windows fitted` : 'Window scatter unavailable';
   $('wave-support').textContent = `Analyzed ${seconds(start)}–${seconds(stop)} s · ${windows} · ${fmt(source.fft_resolution_hz)} Hz per FFT bin`;
+  for (const window of comparisons.comparison_windows) {
+    if (window.frequency_hz === null && window.source_sample_range) {
+      const [lo, hi] = window.source_sample_range;
+      $('wave-support').textContent += ` · Samples [${lo}, ${hi}) · ${window.reason}`;
+    }
+  }
   slider.max = String(buckets - 1);
   if (slider.dataset.recording !== source.observation_sha256) {
     slider.dataset.recording = source.observation_sha256;

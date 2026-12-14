@@ -47,4 +47,8 @@ test('acoustic preview inspects exact ranges, partial last bin and unavailable s
   chart.clientWidth = 900;
   h.run('renderWaveform(record)');
   assert.equal(slider.value, '2');
+  h.run(`record.model_comparison[0].comparison_windows = [
+      {frequency_hz:null, source_sample_range:[2,5], reason:"Silent source interval."}
+    ]; renderWaveform(record)`);
+  assert.match(h.element('wave-support').textContent, /Samples \[2, 5\) · Silent source interval/);
 });

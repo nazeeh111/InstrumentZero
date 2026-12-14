@@ -6,7 +6,7 @@ from pathlib import Path
 
 import numpy as np
 
-from .acoustic import analyze_audio
+from .acoustic import FORK_PCM_SHA256, FORK_RATE, FORK_SAMPLES, FORK_VERIFICATION, analyze_audio
 from .engine import analyze_stiffness, compile_experiment
 from .spec import MeasurementError
 
@@ -25,12 +25,6 @@ def stiffness_example() -> dict:
             for f in forces]
     result = analyze_stiffness(spec, rows)
     return {"spec": spec, "rows": rows, "plan": compile_experiment(spec), "result": result}
-
-
-# data/provenance.json pins the decoded PCM, independent of WAV metadata chunks.
-FORK_PCM_SHA256 = "fa104af7ff30f19022e2327f252fe90d3a55121a32036e41faf81204162ce82f"
-FORK_RATE = 48000
-FORK_SAMPLES = 1309959
 
 
 def tuning_fork_samples(data_dir: Path) -> tuple[np.ndarray, float]:
@@ -67,7 +61,7 @@ def acoustic_example(data_dir: Path, *, include_samples: bool = False) -> dict:
                 "license": "CC0-1.0", "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
                 "modifications": "Commons OGG derivative decoded to mono PCM WAV; no resampling, "
                 "normalization or frequency correction. Original Freesound recording ID 220747. "
-                f"Verified {FORK_SAMPLES} mono PCM16 samples at {FORK_RATE} Hz, SHA-256 {FORK_PCM_SHA256}."}]}
+                f"{FORK_VERIFICATION}"}]}
     result = analyze_audio(spec, samples, rate)
     output = {"spec": spec, "plan": compile_experiment(spec), "result": result}
     if include_samples:

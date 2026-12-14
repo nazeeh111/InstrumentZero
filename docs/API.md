@@ -36,7 +36,14 @@ ranges and measurement limits. `model_comparison[0].comparison_windows`
 retains failed windows as well as estimates. A null `window_sd_hz` means
 fewer than two fits. The displayed interval then contains just the FFT
 resolution and declared clock terms. Missing comparisons prevent target
-success. Source sample ranges are zero-based and end-exclusive.
+success. Each comparison gives a `source_sample_range` in the submitted
+recording and an `analysis_sample_range` in the possibly downsampled fit
+segment. Both are zero-based and end-exclusive. The full segment's own
+`provenance.analysis_sample_range` is relative to the original input.
+
+If the specification carries the engine's verified tuning fork notice,
+the observation must reproduce its exact normalized PCM and 48 kHz clock.
+A mismatch fails analysis and export. Other notices remain user-supplied.
 
 For up to 1,600 input samples, `waveform.representation` is `samples`.
 For longer inputs it is `min_max_pairs`. Consecutive pairs of `time_s`

@@ -143,3 +143,85 @@ def test_single_wav_read_and_pcm_scaling(tmp_path, monkeypatch):
     np.testing.assert_array_equal(values, [-.5 / 128, 0, 127 / 128])
     with pytest.raises(MeasurementError, match="Nyquist"):
         analyze_audio(SPEC, values, 1000)
+
+
+def test_reopened_fork_spec_rechecks_the_actual_clock_and_exact_normalized_samples(tmp_path, capsys):
+    bundle = acoustic_example(DATA, include_samples=True)
+    spec = bundle["spec"]
+    spec_path = tmp_path / "fork-spec.json"
+    spec_path.write_text(json.dumps(spec))
+    other = .35 * np.sin(2 * np.pi * 610 * np.arange(64000) / 16000)
+    wav = tmp_path / "other.wav"
+    wavfile.write(wav, 16000, other)
+    output = tmp_path / "substitute.zip"
+    assert main(["analyze", str(spec_path), str(wav), "--export", str(output)]) == 2
+    refused = capsys.readouterr()
+    assert not refused.out and "verified tuning fork" in refused.err and not output.exists()
+    with pytest.raises(MeasurementError, match="verified tuning fork"):
+        export_package({"spec": spec, "samples": other, "sample_rate_hz": 16000})
+    raw = bundle["samples"]
+    with pytest.raises(MeasurementError, match="verified tuning fork"):
+        analyze_audio(spec, raw, 47999)
+    for delta in (1/32768, 1e-12):
+        changed = raw.copy()
+        changed[123] += delta
+        with pytest.raises(MeasurementError, match="verified tuning fork"):
+            analyze_audio(spec, changed, 48000)
+    # Equivalent PCM normalized into a float WAV is still the same evidence.
+    wavfile.write(wav, 48000, raw)
+    reopened = analyze_audio(spec, *load_wav(wav))
+    assert reopened == bundle["result"]
+    assert reopened["model_comparison"][0]["window_estimates_hz"] == pytest.approx(
+        [440.18371700273394, 440.20613535031697, 440.22038825112406, 440.2307736216677],
+        abs=1e-5, rel=0,
+    )
+
+
+def test_ordinary_recordings_keep_user_supplied_data_notices():
+    notice = {"title": "Original 610 Hz tone", "source_url": "https://example.org/my-recording",
+              "creators": ["Tone maker"], "license": "CC0-1.0",
+              "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+              "modifications": "Verified duration. Normalized to peak 0.35."}
+    samples = .35 * np.sin(2 * np.pi * 610 * np.arange(64000) / 16000)
+    package = export_package({"spec": dict(SPEC, source_attribution=[notice]),
+                              "samples": samples, "sample_rate_hz": 16000})
+    with zipfile.ZipFile(io.BytesIO(package)) as archive:
+        assert json.loads(archive.read("source-attribution.json")) == [notice]
+        assert json.loads(archive.read("result.json"))["quantity"]["value"] == pytest.approx(610, abs=.0001)
+        assert notice["modifications"] in archive.read("DATA-NOTICES.txt").decode()
+
+
+@pytest.mark.parametrize("rate", [8000, 16000, 48000])
+def test_no_filtered_neighbor_can_supply_a_missing_source_window(rate):
+    y = .35 * np.sin(2 * np.pi * 284 * np.arange(2*rate) / rate)
+    y[rate//2:rate] = 0
+    result = analyze_audio(SPEC, y, rate)
+    model, = result["model_comparison"]
+    missing = model["comparison_windows"][1]
+    assert missing["source_sample_range"] == [rate//2, rate]
+    assert missing["analysis_sample_range"] == [4000, 8000]
+    assert missing["frequency_hz"] is None and "silent" in missing["reason"]
+    assert not model["window_checks_complete"] and result["fit"]["x"] == [0, 2, 3]
+    assert result["status"] == "unreliable" and not result["quantity"]["target_reached"]
+
+
+@pytest.mark.parametrize("rate", [8000, 16000, 48000])
+@pytest.mark.parametrize("seconds,missing,count", [(.5, 1, 0), (.5, 0, 2), (1, 1, 2), (1, 0, 4)])
+def test_source_frame_limits_apply_before_and_after_resampling(rate, seconds, missing, count):
+    n = int(rate * seconds) - missing
+    y = .35 * np.sin(2 * np.pi * 440 * np.arange(n) / rate)
+    result = analyze_audio(SPEC, y, rate)
+    model, = result["model_comparison"]
+    windows = model["comparison_windows"]
+    assert len(windows) == count and model["window_checks_complete"] is bool(count)
+    assert (model["window_sd_hz"] is not None) is bool(count)
+    assert result["quantity"]["target_reached"] is bool(count)
+    source_stop = analysis_stop = 0
+    for w in windows:
+        a, b = w["source_sample_range"]
+        c, d = w["analysis_sample_range"]
+        assert a == source_stop and c == analysis_stop
+        assert b - a >= rate // 4 and d - c >= 2000
+        source_stop, analysis_stop = b, d
+    if count:
+        assert source_stop == n and analysis_stop == int(np.ceil(n / (rate // 8000)))

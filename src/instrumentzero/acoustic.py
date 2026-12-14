@@ -1,6 +1,7 @@
 """Recorded and deliberate live-capture audio, without device access from Python."""
 from __future__ import annotations
 
+import hashlib
 from dataclasses import asdict
 from pathlib import Path
 
@@ -10,6 +11,27 @@ from scipy.io import wavfile
 
 from .engine import compile_experiment, digest, reference_comparison
 from .spec import MeasurementError, MeasurementSpec, finite
+
+# data/provenance.json pins the decoded PCM, independent of WAV metadata chunks.
+FORK_PCM_SHA256 = "fa104af7ff30f19022e2327f252fe90d3a55121a32036e41faf81204162ce82f"
+FORK_RATE = 48000
+FORK_SAMPLES = 1309959
+FORK_VERIFICATION = f"Verified {FORK_SAMPLES} mono PCM16 samples at {FORK_RATE} Hz, SHA-256 {FORK_PCM_SHA256}."
+
+
+def _check_fork_notice(spec: MeasurementSpec, y: np.ndarray, rate: float) -> None:
+    """Recheck the built-in claim even when a user reopens an exported spec."""
+    if not any(FORK_VERIFICATION in item["modifications"] for item in spec.source_attribution):
+        return
+    mismatch = ("The verified tuning fork notice requires the exact example samples and sample rate. "
+                "Supply your own acoustic specification and source notice for a different recording.")
+    if len(y) != FORK_SAMPLES or rate != FORK_RATE:
+        raise MeasurementError(mismatch)
+    scaled = y * 32768
+    pcm = scaled.astype("<i2")
+    # Never round a changed normalized observation back to the original PCM.
+    if not np.array_equal(scaled, pcm) or hashlib.sha256(pcm.tobytes()).hexdigest() != FORK_PCM_SHA256:
+        raise MeasurementError(mismatch)
 
 
 def load_wav(path: str | Path) -> tuple[np.ndarray, float]:
@@ -54,24 +76,35 @@ def _estimate(y: np.ndarray, rate: float, low: float, high: float) -> tuple[floa
     return float(fit.x), frequencies, power
 
 
-def _comparison_windows(y, rate, low, high):
-    """Choose support by geometry, before trying any local fit. Never retry bad fits."""
-    # Preserve the original four-way split when each window has at least a
-    # quarter second and the search band spans four FFT bins. Otherwise try
-    # two longer disjoint windows. A single fit cannot measure between-window SD.
-    count = next((n for n in (4, 2) if len(y) // n >= .25 * rate
-                  and (high - low) * (len(y) // n) >= 4 * rate), 0)
-    comparisons = []
+def _comparison_windows(source, source_rate, origin, filtered, rate, low, high):
+    """Require actual support at both rates before trying a local fit."""
+    def supported(count):
+        for samples, hz in ((source, source_rate), (filtered, rate)):
+            shortest = len(samples) // count
+            if shortest < .25 * hz or (high - low) * shortest < 4 * hz:
+                return False
+        return True
+
+    count = next((n for n in (4, 2) if supported(n)), 0)
     if not count:
-        return comparisons
-    for i, part in enumerate(np.array_split(y, count)):
+        return []
+    comparisons = []
+    offset = 0
+    pieces = zip(np.array_split(source, count), np.array_split(filtered, count), strict=True)
+    for i, (raw, part) in enumerate(pieces):
+        item = {"index": i, "frequency_hz": None, "source_sample_range": [origin, origin + len(raw)],
+                "analysis_sample_range": [offset, offset + len(part)]}
         try:
-            if np.std(part) <= 1e-7:
+            # The continuous anti-alias filter may carry neighbouring energy
+            # into a silent source interval. It cannot supply missing evidence.
+            if np.std(raw) <= 1e-7 or np.std(part) <= 1e-7:
                 raise MeasurementError("The comparison window is silent or constant.")
-            frequency, _, _ = _estimate(part, rate, low, high)
-            comparisons.append({"index": i, "frequency_hz": frequency})
+            item["frequency_hz"], _, _ = _estimate(part, rate, low, high)
         except MeasurementError as error:
-            comparisons.append({"index": i, "frequency_hz": None, "reason": str(error)})
+            item["reason"] = str(error)
+        comparisons.append(item)
+        origin += len(raw)
+        offset += len(part)
     return comparisons
 
 
@@ -113,6 +146,7 @@ def analyze_audio(spec: MeasurementSpec | dict, samples: list[float] | np.ndarra
         raise MeasurementError("Provide 0.25 seconds or more of finite mono audio, at most 2 million samples.")
     if np.max(np.abs(y)) > 1.0001:
         raise MeasurementError("Normalize audio amplitudes to [-1, 1] before analysis.")
+    _check_fork_notice(s, y, rate)
     if np.std(y) < 1e-7:
         raise MeasurementError("No usable signal: the recording is silent or constant.")
     # Analyze at most ten seconds from the strongest half-second neighborhood, preserving source indices.
@@ -122,7 +156,8 @@ def analyze_audio(spec: MeasurementSpec | dict, samples: list[float] | np.ndarra
     energy = [np.mean(part ** 2) for part in np.array_split(y, blocks)]
     anchor = int((np.argmax(energy) + .5) * len(y) / blocks)
     start = min(max(0, anchor - window // 2), len(y) - window)
-    segment = y[start:start + window] - np.mean(y[start:start + window])
+    source = y[start:start + window]
+    segment = source - np.mean(source)
     # Downsample with an anti-aliasing filter only if it preserves the entire requested band.
     decimation = max(1, int(rate // max(8000, s.max_frequency_hz * 3)))
     effective_rate = rate
@@ -137,7 +172,8 @@ def analyze_audio(spec: MeasurementSpec | dict, samples: list[float] | np.ndarra
     coefficients = np.linalg.lstsq(basis, segment, rcond=None)[0]
     model_residual = segment - basis @ coefficients
     explained = float(1 - np.sum(model_residual ** 2) / np.sum(segment ** 2))
-    windows = _comparison_windows(segment, effective_rate, s.min_frequency_hz, s.max_frequency_hz)
+    windows = _comparison_windows(source, rate, start, segment, effective_rate,
+                                  s.min_frequency_hz, s.max_frequency_hz)
     estimates = [w["frequency_hz"] for w in windows if w["frequency_hz"] is not None]
     spread = float(np.std(estimates, ddof=1)) if len(estimates) >= 2 else None
     complete = spread is not None and len(estimates) == len(windows)

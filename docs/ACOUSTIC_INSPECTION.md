@@ -61,6 +61,16 @@ window. At least two successful windows are necessary to compute their
 sample standard deviation, and every planned window must succeed for the
 comparison check to pass. Overall boundary peaks still fail the full fit.
 
+Both the submitted source and the reduced analysis grid must support each
+window. At 48 kHz, 23,999 samples fall short of two comparisons even if
+the analysis grid rounds up to 4,000 samples. The
+[polyphase filter](https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.resample_poly.html)
+runs continuously over the full fit segment, so adjacent filtered samples
+can share information. Each comparison also checks its unfiltered source
+interval for silence. The sample ranges identify the input to this engine.
+A browser import may have already downmixed or resampled the original file.
+These within-clip comparisons cannot establish independent repeatability.
+
 With the same fork, a 439.8–440.7 Hz search supports two five-second
 windows and the same full estimate. A 440.1–440.3 Hz search cannot support
 two comparisons. It returns an unreliable result with null window SD and
@@ -76,7 +86,10 @@ but the envelope often misses the reference.
   identifies the retained mono PCM derivative. Both example routes require
   1,309,959 signed 16-bit samples at 48 kHz and PCM SHA-256
   `fa104af7ff30f19022e2327f252fe90d3a55121a32036e41faf81204162ce82f`.
-  WAV container metadata can vary. For other recordings, supply your own
+  WAV container metadata can vary. Reusing the exported specification also
+  requires the same normalized samples and rate. The engine rechecks its
+  verification notice before publishing a result or ZIP. It cannot verify
+  arbitrary user-authored attribution. For other recordings, supply your own
   specification and WAV with `instrumentzero analyze`.
 - [SciPy's WAV documentation](https://docs.scipy.org/doc/scipy/reference/generated/scipy.io.wavfile.read.html)
   specifies left-justified integer samples. The importer applies the
