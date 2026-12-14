@@ -31,6 +31,28 @@ Stiffness uses a uniform list of `{force_n, position_px}` **or** `{force_n, disp
 
 Audio is mono floating-point amplitude in [-1,1], at least .25 seconds and at most two million samples. The engine selects up to ten seconds near the strongest signal region and records its exact sample range. Anti-aliasing resampling precedes reduced-rate analysis. A Hann spectrum initializes a variable-projection sine fit. Boundary peaks and unusable sampling fail; residual energy, competitors and window instability guard reliability.
 
+The [recorded audio walkthrough](ACOUSTIC_INSPECTION.md) shows the sample
+ranges and measurement limits. `model_comparison[0].comparison_windows`
+retains failed windows as well as estimates. A null `window_sd_hz` means
+fewer than two fits. The displayed interval then contains just the FFT
+resolution and declared clock terms. Missing comparisons prevent target
+success. Each comparison gives a `source_sample_range` in the submitted
+recording and an `analysis_sample_range` in the possibly downsampled fit
+segment. Both are zero-based and end-exclusive. The full segment's own
+`provenance.analysis_sample_range` is relative to the original input.
+
+If the specification carries the engine's verified tuning fork notice,
+the observation must reproduce its exact normalized PCM and 48 kHz clock.
+A mismatch fails analysis and export. Other notices remain user-supplied.
+
+For up to 1,600 input samples, `waveform.representation` is `samples`.
+For longer inputs it is `min_max_pairs`. Consecutive pairs of `time_s`
+and `amplitude` entries give the extrema in source time order. Bin `i`
+starts at `i × samples_per_bucket` and stops at the next boundary or the
+recording end. A constant bin may repeat the same sample. These points do
+not form a uniformly sampled signal. `spectrum.power` contains relative
+amplitude squared per Hz, before the logarithmic display transform.
+
 Results contain `quantity`, `fit`, `calibration`, `warnings`, `assumptions`, `next_experiment`, `model_comparison`, and SHA-256 `provenance`. A `reliable` label means the implemented checks passed conditionally; it is not independent physical verification. `target_reached` is false for unreliable results. Stiffness adds actual prefix `uncertainty_history`; audio adds `spectrum` and `waveform`. Next actions are explicitly proposed, respect the stated budget and never represent observations already acquired.
 
 ## Local HTTP

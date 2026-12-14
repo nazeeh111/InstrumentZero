@@ -25,3 +25,12 @@ button,input,select{min-height:40px}p,small,code{overflow-wrap:anywhere}
 @media(max-width:420px){.metrics-grid{grid-template-columns:1fr}.metric-card+.metric-card{border-left:0;border-top:1px solid var(--line)}.evidence-metric{grid-column:auto}.question-controls{display:flex;flex-direction:column;align-items:stretch}.source-badge{max-width:100%}.setup-panel svg{height:180px}}
 @media(max-width:1000px){.evidence-metric{display:block}.evidence-metric>.source-badge{margin-top:12px}.equipment-row>label{display:grid;grid-template-columns:1fr;gap:4px}.equipment-row input,.equipment-row select{max-width:100%;width:100%}.brand small{letter-spacing:.5px}.skip-link:not(:focus){transform:translateY(-200%);top:0}}
 .skip-link:not(:focus){clip-path:inset(50%)}
+
+.residual-heading { flex-wrap: wrap; gap: 6px; color: #505b51; }
+.wave-selection { fill: var(--orange-light); }
+.wave-cursor { stroke: var(--ink); stroke-width: 2; }
+#wave-inspector { margin: 8px 22px 16px; color: #465447; font-size: 13px; }
+#wave-inspector label { display: block; color: var(--ink); font-weight: 600; }
+#wave-inspector input { display: block; width: 100%; margin: 0; height: 32px; accent-color: var(--blue); }
+#wave-inspector output { display: block; font: 12px/1.6 var(--mono); overflow-wrap: anywhere; }
+#wave-support { margin: 0 0 8px; }

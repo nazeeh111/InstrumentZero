@@ -73,6 +73,10 @@ if spec["domain"] == "stiffness":
     result = analyze_stiffness(spec, observations)
 else:
     result = analyze_audio(spec, observations["samples"], observations["sample_rate_hz"])
+original = json.loads((root / "manifest.json").read_text())["provenance"]
+for key in ("observation_sha256", "specification_sha256", "sample_rate_hz"):
+    if result["provenance"].get(key) != original.get(key):
+        raise SystemExit(f"Reproduction input changed ({key}). Run a separate analysis for new data.")
 (root / "reproduced-result.json").write_text(json.dumps(result, indent=2, allow_nan=False) + "\\n")
 print(json.dumps(result["quantity"], indent=2))
 '''
@@ -91,7 +95,9 @@ print(json.dumps(result["quantity"], indent=2))
             "Install NumPy and SciPy (see environment.json), then run python reproduce.py.\n"
             "The included instrumentzero/ source makes this independent of a package-index release.\n"
             "spec.json records units, calibration assumptions, source identity and budget.\n"
-            "observations.json preserves exact numeric inputs. result.json contains source digests.\n"
+            "observations.json preserves exact numeric inputs and clock for replay.\n"
+            "Reproduction checks the input digests and clock in manifest.json before writing.\n"
+            "These consistency checks do not independently authenticate the source.\n"
             "The procedure is for deliberate human-supervised setup. Recommendations are not executed.\n"
             "Read scientific-limitations.txt before interpreting the reported interval.\n")
         license_file = source / "LICENSE"

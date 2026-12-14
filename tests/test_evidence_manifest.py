@@ -31,6 +31,10 @@ def test_retained_evidence_is_tied_to_recorded_source(relative):
             'tests/browser-acquisition.mjs',
             'scripts/validate_acquisition.py',
         }
+    if relative == 'examples/acoustic-acceptance-v0.2/results.json':
+        assert set(checks) == {
+            'scripts/validate_acoustic.py', 'src/instrumentzero/acoustic.py', 'src/instrumentzero/spec.py'
+        }
     for source, expected in checks.items():
         # The v0.2 acquisition receipt predates the current responsive UI.
         # Its original app is retained byte-for-byte; current UI behavior is
@@ -41,6 +45,9 @@ def test_retained_evidence_is_tied_to_recorded_source(relative):
         }
         if relative == 'examples/acquisition-acceptance-v0.2/results.json' and source in historical:
             path = ROOT/'examples/acquisition-acceptance-v0.2/source-snapshot'/historical[source]
+        elif relative == 'examples/acoustic-acceptance-v0.2/results.json' and source == 'src/instrumentzero/acoustic.py':
+            # The historic Edge overlay pins the exact v0.2 estimator as well.
+            path = ROOT/'examples/edge/historical-simulation-v0.3-source'/source
         else:
             path = ROOT/source
         assert hashlib.sha256(path.read_bytes()).hexdigest() == expected, source

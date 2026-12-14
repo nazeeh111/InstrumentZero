@@ -24,7 +24,9 @@ The source reports calibrated independent force-reference hardware, but actuator
 
 ## Generated signals and actual acquisition code
 
-The [600-case acoustic study](../examples/acoustic-acceptance-v0.2/results.json) tests the production estimator. The declared nominal clock distribution gives **95/100 envelope coverage** (Wilson 95% interval approximately 88.8–97.8%). Fourfold unmodeled clock drift reduces coverage to **43/100**, although stationary-tone model checks still pass. This is a real limitation: a wrong clock cannot be identified from an otherwise stationary tone alone.
+The [600-case acoustic study](../examples/acoustic-acceptance-v0.2/results.json) retains results for the [original estimator](../examples/edge/historical-simulation-v0.3-source/src/instrumentzero/acoustic.py).
+Replaying the same six regimes with the current [window checks](ACOUSTIC_INSPECTION.md)
+gave the same acceptance counts and clock coverage. The declared nominal clock distribution gives **95/100 envelope coverage** (Wilson 95% interval approximately 88.8–97.8%). Fourfold unmodeled clock drift reduces coverage to **43/100**, although stationary-tone model checks still pass. This is a real limitation: a wrong clock cannot be identified from an otherwise stationary tone alone.
 
 All 100 cases each of nearby tones, chirps, hard clipping and noise-only inputs were rejected as unreliable. These finite controlled distributions do not prove rejection of every possible bad recording or universal 95% measurement coverage.
 

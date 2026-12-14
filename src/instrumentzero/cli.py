@@ -136,15 +136,14 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "compile":
             output = compile_experiment(_json(args.spec))
         elif args.command == "demo":
-            output = stiffness_example() if args.domain == "stiffness" else acoustic_example(args.data_dir)
-            if args.domain == "stiffness" and args.recorded:
-                output = recorded_stiffness_example(args.data_dir)
+            if args.domain == "acoustic":
+                output = acoustic_example(args.data_dir, include_samples=bool(args.export))
+            else:
+                output = recorded_stiffness_example(args.data_dir) if args.recorded else stiffness_example()
             if args.export:
                 payload = {"spec": output["spec"], "rows": output.get("rows")}
                 if args.domain == "acoustic":
-                    wav = next(args.data_dir.glob("*440*.wav"))
-                    samples, rate = load_wav(wav)
-                    payload.update(samples=samples.tolist(), sample_rate_hz=rate)
+                    payload.update(samples=output.pop("samples"), sample_rate_hz=output.pop("sample_rate_hz"))
                 publish(args.export, export_package(payload))
         else:
             spec = _json(args.spec)

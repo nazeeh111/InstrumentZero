@@ -1,10 +1,12 @@
 """Reproducible examples. Synthetic and recorded evidence never share a label."""
 import csv
+import hashlib
+import wave
 from pathlib import Path
 
 import numpy as np
 
-from .acoustic import analyze_audio, load_wav
+from .acoustic import FORK_PCM_SHA256, FORK_RATE, FORK_SAMPLES, FORK_VERIFICATION, analyze_audio
 from .engine import analyze_stiffness, compile_experiment
 from .spec import MeasurementError
 
@@ -25,10 +27,25 @@ def stiffness_example() -> dict:
     return {"spec": spec, "rows": rows, "plan": compile_experiment(spec), "result": result}
 
 
-def acoustic_example(data_dir: Path) -> dict:
-    wavs = list(data_dir.glob("*440*.wav"))
-    if not wavs:
-        raise MeasurementError("Recorded acoustic fixture is absent. Import your own WAV recording.")
+def tuning_fork_samples(data_dir: Path) -> tuple[np.ndarray, float]:
+    """Bind the named CC0 example to the exact source samples and declared clock."""
+    path = data_dir / "tuning-fork-440Hz.wav"
+    try:
+        with wave.open(str(path), "rb") as wav:
+            if (wav.getnchannels(), wav.getsampwidth(), wav.getframerate(), wav.getnframes()) != (
+                1, 2, FORK_RATE, FORK_SAMPLES
+            ):
+                raise MeasurementError("Tuning fork format, sample count or rate differs from data/provenance.json.")
+            pcm = wav.readframes(FORK_SAMPLES)
+    except (wave.Error, EOFError, OSError) as error:
+        raise MeasurementError("Restore data/tuning-fork-440Hz.wav or import your own recording.") from error
+    if hashlib.sha256(pcm).hexdigest() != FORK_PCM_SHA256:
+        raise MeasurementError("Tuning fork PCM differs from data/provenance.json. Restore the original fixture.")
+    return np.frombuffer(pcm, dtype="<i2").astype(float) / 32768, float(FORK_RATE)
+
+
+def acoustic_example(data_dir: Path, *, include_samples: bool = False) -> dict:
+    samples, rate = tuning_fork_samples(data_dir)
     spec = {"domain": "acoustic", "question": "What is the tuning fork's dominant resonance?",
             "equipment": ["recorded measurement-microphone WAV"], "budget_seconds": 30,
             "target_relative_uncertainty": .001, "min_frequency_hz": 200, "max_frequency_hz": 1500,
@@ -43,10 +60,13 @@ def acoustic_example(data_dir: Path) -> dict:
                 "source_url": "https://commons.wikimedia.org/wiki/File:Tuning-fork-440Hz.ogg",
                 "license": "CC0-1.0", "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
                 "modifications": "Commons OGG derivative decoded to mono PCM WAV; no resampling, "
-                "normalization or frequency correction. Original Freesound recording ID220747."}]}
-    samples, rate = load_wav(wavs[0])
+                "normalization or frequency correction. Original Freesound recording ID 220747. "
+                f"{FORK_VERIFICATION}"}]}
     result = analyze_audio(spec, samples, rate)
-    return {"spec": spec, "plan": compile_experiment(spec), "result": result}
+    output = {"spec": spec, "plan": compile_experiment(spec), "result": result}
+    if include_samples:
+        output.update(samples=samples, sample_rate_hz=rate)
+    return output
 
 
 def recorded_stiffness_example(data_dir: Path) -> dict:
