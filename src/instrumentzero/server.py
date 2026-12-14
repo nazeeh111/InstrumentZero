@@ -10,10 +10,10 @@ from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
 from . import __version__
-from .acoustic import analyze_audio, load_wav
+from .acoustic import analyze_audio
 from .calibrated import calibrated_acoustic_validation, export_calibrated_package
 from .engine import analyze_stiffness, compile_experiment
-from .examples import acoustic_example, recorded_stiffness_example, stiffness_example
+from .examples import acoustic_example, recorded_stiffness_example, stiffness_example, tuning_fork_samples
 from .export import export_package
 from .replay import export_replay_package, recorded_stiffness_replay
 from .spec import MeasurementError
@@ -75,10 +75,7 @@ def make_server(port: int = 8765, data_dir: Path | None = None) -> ThreadingHTTP
                 if path == "/api/demo/acoustic":
                     return self._send(acoustic_example(data_dir))
                 if path == "/api/demo/acoustic/samples":
-                    paths = list(data_dir.glob("*440*.wav"))
-                    if not paths:
-                        raise MeasurementError("Recorded acoustic fixture is absent.")
-                    samples, rate = load_wav(paths[0])
+                    samples, rate = tuning_fork_samples(data_dir)
                     return self._send({"samples": samples.tolist(), "sample_rate_hz": rate})
                 if path in {"/api/replay", "/api/replay/export"}:
                     query = parse_qs(urlsplit(self.path).query)

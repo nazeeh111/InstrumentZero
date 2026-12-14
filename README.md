@@ -4,7 +4,7 @@
 
 The Ringdown studio generates a seeded vibration and estimates its frequency and decay. Inspect the processed samples against the fitted envelope, then export the record, inputs and executable source. The separate Lab supports recorded observations and file-based stiffness sessions.
 
-[Run the simulation](#instrumentzero-edge--v030-simulation-studio) · [Model and units](docs/edge/SIMULATION.md) · [Recorded-data Lab](#from-an-ordinary-question-to-a-measurement) · [Validation and limits](docs/NO_EQUIPMENT_VALIDATION.md)
+[Run the simulation](#instrumentzero-edge--v030-simulation-studio) · [Model and units](docs/edge/SIMULATION.md) · [Recorded fork](docs/ACOUSTIC_INSPECTION.md) · [Recorded-data Lab](#from-an-ordinary-question-to-a-measurement) · [Validation and limits](docs/NO_EQUIPMENT_VALIDATION.md)
 
 <picture>
   <source media="(max-width: 600px)" srcset="docs/presentation/studio-trace-mobile.png">
@@ -66,6 +66,19 @@ The separate controlled example estimates **80.68 N/m** for a simulated 80 N/m s
 [Watch the original Lab walkthrough](https://github.com/nazeeh111/InstrumentZero/releases/download/v0.1.0/instrumentzero-demo.mp4) · [Editable source](assets/launch-v0.1/)
 
 **“What is this sound’s resonance?”** Import audio or deliberately record a microphone. The authentic CC0 tuning-fork example estimates approximately **440.21 Hz**. Its creator-stated 440 Hz label is a nominal comparison, not a traceable frequency certificate. Its envelope includes resolution, window variability and declared clock uncertainty; arbitrary-audio 95% coverage is not established.
+
+<picture>
+  <source media="(max-width: 600px)" srcset="docs/presentation/fork-mobile.png">
+  <img src="docs/presentation/fork.png" alt="The 27.29 s recording shown as amplitude ranges. The shaded first 10 s give 440.208 Hz. Four successive fits increase from 440.184 to 440.231 Hz. The clock is unverified.">
+</picture>
+
+**Inspect the same recording.** From the checkout, run
+`instrumentzero demo acoustic --export fork.zip`. In the Lab, choose
+**Acoustic resonance** and load the example. Use the arrow keys under
+**Inspect the recording** to check each amplitude range. The shaded
+interval identifies the samples used for the frequency fit. The source
+is checked against its PCM digest and declared rate before the example
+opens. [Read the four fits and reproduce the result](docs/ACOUSTIC_INSPECTION.md).
 
 The new **PTB calibrated acoustic comparison** uses 1,089 matched recorded sound-level observations from HiFUSPEx and a separate reference instrument. It reproduces the published **0.71 dB mean difference / 5.95 dB twice spatial SD**. Both source microphones include pressure-sensitivity calibration metadata. That does not establish a sample-clock certificate or independently reconstructed raw-WAV-to-Pa conversion.
 
