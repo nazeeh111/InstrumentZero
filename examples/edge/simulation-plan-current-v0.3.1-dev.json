@@ -188,7 +188,7 @@
     "src/instrumentzero/export.py": "0230d2e4badd6c904fec95b68b9f73904422f7e66548589a0509b2a78c07a29c",
     "src/instrumentzero/publication.py": "60fd446ca6941bc1d816dad7c1bc5f8048bd44b580c553961c7744a9a3e60f4f",
     "src/instrumentzero/replay.py": "677d667631d15b9b6f0bd859296c4e9a123a5d0e367cf9833fae8eb7b741a91a",
-    "src/instrumentzero/server.py": "d002a96aa5a49c6b3e2b0547f6400b4de932074b4a16646753963bfe55e41102",
+    "src/instrumentzero/server.py": "6bb6c1f78dd1c315983218e4ee4e60aef7e50ef1b1a1cf23959bdeccde94d3ec",
     "src/instrumentzero/spec.py": "170cfbec471b50765eead94a21b890cfe0a289b6c8e41c526dd073e0a3c5675f",
     "src/instrumentzero/web/acquisition.js": "fd4d6ff6ba99a008b121b7151f6da1abf14dcec6ce8e12a5b8bfdc1d06d93278",
     "src/instrumentzero/web/app.js": "c316fc9886523cf0ad0e31e849f25f841b638eb621f7d73cd2af40bcff2519a2",
@@ -196,7 +196,7 @@
     "src/instrumentzero/web/edge.css": "4c5612afc5fffd25845e5ea81a1c8f9b0ced029e1bb0c92506dc79bb6ecf5d96",
     "src/instrumentzero/web/edge.html": "f1b0ca49eb0d6f8fafaace89bd504c6e21b875a9524d04797a4914426b4f1021",
     "src/instrumentzero/web/edge.js": "4d31be3578088e2e617a48e33cf2cbd96dde03ea637811d6efc395ac1d971f4f",
-    "src/instrumentzero/web/index.html": "3246a7a3dd8fbb792766e12e77b5da6c9d6d253a61b19b759d51a6c7671c101b",
+    "src/instrumentzero/web/index.html": "1a76f6608c50fc3f2fbd3dd3fdd593ad054c0649dd3f2041538b0635d7975c7a",
     "src/instrumentzero/web/mark.svg": "8e51518d073bf11bde13b8145d42a3ad237b4dfc32600902a2b9718354c52614",
     "src/instrumentzero/web/style.css": "72f493a9a03bbe4af89a64d4d7fa22d85a0b1ab84385be8a61f9a7194d51dfc7",
     "src/instrumentzero/web/validation.js": "cf8d805c3d3285fdc369e52dbe32052979d5fd66eb31b8a0c3fe9b200d62c8ec"

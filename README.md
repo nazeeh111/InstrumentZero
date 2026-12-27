@@ -17,6 +17,8 @@ Current source is unreleased `0.3.1.dev0`; the historical `v0.3.0` release preda
 
 ## Spring diagnosis
 
+[Open the simulated spring workspace](docs/arena/STUDIO.md) after starting the Lab at `http://127.0.0.1:8765/arena`.
+
 A softer spring and a moving mount can produce the same optical curve. Give a
 policy 60 simulated seconds to choose between a repeat, another load, a scale
 check, an independent gauge and a model revision. Run `instrumentzero arena run`

@@ -40,6 +40,14 @@ jobs:
         run: |
           python -m pip install --only-binary=:all: playwright==1.65.2
           python tests/browser_inspect.py
+          python tests/browser_arena.py --screenshots "$RUNNER_TEMP/arena-images"
+      - name: Save public-seed browser views
+        if: always() && matrix.python == '3.13'
+        uses: actions/upload-artifact@v4
+        with:
+          name: spring-diagnosis-browser
+          path: ${{ runner.temp }}/arena-images/*.png
+          if-no-files-found: warn
       - uses: actions/upload-artifact@v4
         with:
           name: package-python-${{ matrix.python }}

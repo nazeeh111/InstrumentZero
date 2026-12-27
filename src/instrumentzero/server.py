@@ -97,6 +97,9 @@ def make_server(port: int = 8765, data_dir: Path | None = None) -> ThreadingHTTP
                                        "acquisition": json.loads(acquisition.read_text()) if acquisition.is_file() else None,
                                        "physical_hardware_acceptance": "Not verified by these software tests"})
                 allowed = {"/": ("index.html", "text/html; charset=utf-8"),
+                           "/arena": ("arena.html", "text/html; charset=utf-8"),
+                           "/arena.js": ("arena.js", "text/javascript; charset=utf-8"),
+                           "/arena.css": ("arena.css", "text/css; charset=utf-8"),
                            "/edge": ("edge.html", "text/html; charset=utf-8"),
                            "/edge.js": ("edge.js", "text/javascript; charset=utf-8"),
                            "/edge.css": ("edge.css", "text/css; charset=utf-8"),
@@ -137,7 +140,10 @@ def make_server(port: int = 8765, data_dir: Path | None = None) -> ThreadingHTTP
                 if not isinstance(payload, dict):
                     raise MeasurementError("The request must be a JSON object.")
                 path = urlsplit(self.path).path
-                if path == "/api/edge/run":
+                if path == "/api/arena":
+                    from .arena.trial import studio
+                    output = studio(payload)
+                elif path == "/api/edge/run":
                     from .edge.artifacts import export_run
                     from .edge.simulation import compare, generate
                     from .edge.spec import default_spec

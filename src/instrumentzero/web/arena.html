@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f5f2">
+  <title>Spring diagnosis · InstrumentZero</title>
+  <link rel="icon" href="/mark.svg">
+  <link rel="stylesheet" href="/arena.css">
+  <script src="/arena.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#controls">Skip to trial controls</a>
+  <section id="feedback" hidden role="alert">
+    <p id="error"></p><button id="retry">Retry</button>
+  </section>
+  <main class="workspace" id="workspace">
+    <header>
+      <a class="brand" href="/"><img src="/mark.svg" width="32" height="32" alt="">InstrumentZero</a>
+      <details id="nav">
+        <summary aria-label="Lab navigation">
+          <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h16"/></svg>
+        </summary>
+        <nav aria-label="Lab navigation">
+          <a href="/">Recording Lab</a>
+          <a href="/edge">Ringdown studio</a>
+          <a href="https://github.com/nazeeh111/InstrumentZero">Source &amp; methods</a>
+        </nav>
+      </details>
+    </header>
+    <section class="heading" aria-labelledby="title">
+      <div>
+        <h1 id="title">Spring diagnosis</h1>
+        <p>Simulation <span aria-hidden="true">·</span> <span id="trial">Opening trial…</span></p>
+      </div>
+      <div class="tools">
+        <button id="new" disabled>New trial</button>
+        <button id="reset" title="Replay the opening steps with the current seed" disabled>
+          <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3v5h5M3 8a7 7 0 1 1 .6 5.6"/></svg>
+          Reset
+        </button>
+        <button id="download" disabled>
+          <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v11m-4-4 4 4 4-4M3 13v4h14v-4"/></svg>
+          Save JSON
+        </button>
+      </div>
+      <a class="mobile-jump" id="jump" href="#controls">Trial controls ↓</a>
+    </section>
+    <div class="sr" id="status" role="status" aria-live="polite"></div>
+    <section id="controls" aria-label="Trial controls" tabindex="-1">
+      <div class="budget">
+        <div class="row"><h2>Time budget</h2><span id="allowance"></span></div>
+        <progress id="budget" aria-label="Simulated time spent"></progress>
+        <div class="row"><span id="spent"></span><strong id="remaining"></strong></div>
+      </div>
+      <div id="choices">
+        <label for="policy">Selection policy</label>
+        <select id="policy" disabled>
+          <option value="contrast">Diagnostic contrast</option>
+          <option value="fixed">Fixed sequence</option>
+          <option value="endpoints">Fixed endpoints</option>
+          <option value="target">Target variance · optical</option>
+          <option value="target_joint">Target variance · joint</option>
+          <option value="information">Information gain</option>
+        </select>
+        <div class="proposal">
+          <div class="row"><h2>Next action</h2><span id="cost"></span></div>
+          <p id="suggestion">Waiting for results…</p>
+          <p id="rationale"></p>
+        </div>
+        <div class="step-buttons">
+          <button class="primary" id="step" disabled>Take step
+            <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg>
+          </button>
+          <button id="auto" disabled>Run policy</button>
+        </div>
+        <details id="manual">
+          <summary>Choose another action</summary>
+          <label class="sr" for="action">Manual action and time cost</label>
+          <select id="action" disabled></select>
+          <p id="description"></p>
+          <button id="apply" disabled>Take manual step</button>
+        </details>
+        <button id="finish" disabled>Finish &amp; reveal</button>
+        <p>Finishing scores the current diagnosis and reveals the hidden condition.</p>
+      </div>
+      <div id="verdict" tabindex="-1" hidden>
+        <h2>Trial score</h2>
+        <div class="score"><span id="score"></span> <span>/ 100</span></div>
+        <p id="match"></p>
+        <h3>Scoring target</h3>
+        <p id="truth"></p>
+        <dl>
+          <div class="row"><dt>Simulated stiffness</dt><dd id="actual"></dd></div>
+          <div class="row"><dt>Separate readout</dt><dd id="check"></dd></div>
+          <div class="row"><dt>Relative error</dt><dd id="relative"></dd></div>
+          <div class="row"><dt>Inside interval</dt><dd id="covered"></dd></div>
+        </dl>
+        <p id="explanation"></p>
+        <p id="scoring"></p>
+        <button id="again" class="primary">Start a new trial</button>
+      </div>
+      <details id="guide">
+        <summary>How it works</summary>
+        <p>Work out whether the spring, optical sensor, mount or model best explains these simulated readings.</p>
+        <p>Take the suggested action, run the policy until it stops, or choose your own checks. You can pause and switch policies.</p>
+        <p>Reset restores the seed and opening actions. To test a policy from scratch, start a new trial and uncheck the opening readings.</p>
+        <p>Probabilities depend on the assumed model and noise. The interval describes estimated stiffness under those assumptions.</p>
+        <p>All costs are simulated. This exercise never connects to equipment.</p>
+      </details>
+    </section>
+    <section class="report" aria-label="Diagnostic evidence">
+      <div class="assessment">
+        <div class="row"><h2 id="phase">Working diagnosis</h2><span id="support"></span></div>
+        <p id="diagnosis">Computing…</p>
+        <p id="reason"></p>
+        <div id="probabilities"></div>
+        <p class="note" id="interpretation"></p>
+        <div class="estimate">
+          <div class="row"><h3>Spring stiffness</h3><span id="stiffness"></span></div>
+          <div class="row"><span>Conditional 95% interval</span><span id="interval"></span></div>
+        </div>
+      </div>
+      <div class="response">
+        <div class="row">
+          <h2>Optical response</h2>
+          <label class="sr" for="view">Plot quantity</label>
+          <select id="view"><option value="total">Total travel</option><option value="difference">From nominal</option></select>
+        </div>
+        <figure>
+          <div class="legend"><span id="observed">Optical reading</span><span>Nominal · 13.5 mm/N</span></div>
+          <svg id="chart" role="img" aria-label="Waiting for readings"></svg>
+          <figcaption id="comparison"></figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="apparatus" aria-labelledby="rig-heading">
+      <div class="row"><h2 id="rig-heading">Measurement path</h2><span id="record-id"></span></div>
+      <svg id="rig" viewBox="0 0 340 164" role="img" aria-label="Nominal 40 millimetre lever on a compliant base">
+        <defs>
+          <pattern id="hatch" patternUnits="userSpaceOnUse" width="6" height="6">
+            <path d="M0 6L6 0" stroke="#8e968f" stroke-width="1"/>
+          </pattern>
+        </defs>
+        <g fill="none" stroke="currentColor" stroke-width="1.4">
+          <path d="M12 128H106V137H12Z" fill="url(#hatch)" stroke="none"/>
+          <path d="M12 128H106"/>
+          <path id="base-spring"/>
+          <path id="rest" d="M64 82H262" stroke-dasharray="4 4"/>
+          <g id="pivot">
+            <path d="M36 96V76A28 28 0 0 1 92 76V96Z" fill="#e6eae5"/>
+            <g id="arm">
+              <path d="M64 75L261 78A4 4 0 0 1 261 86L64 89Z" fill="#fbfcfa"/>
+              <circle cx="262" cy="82" r="5" fill="var(--surface)"/>
+              <path id="force" d="M262 74V58M258 65L262 58 266 65"/>
+            </g>
+            <circle cx="64" cy="82" r="15" fill="var(--surface)"/>
+            <path d="M64 82c-4-5 7-8 7 0 0 10-17 10-17 0 0-15 22-14 22 0V96"/>
+          </g>
+          <path id="beam" stroke-dasharray="3 3" class="signal"/>
+          <path d="M310 22h12v71h-12zM306 25h4M306 32h4M306 39h4M306 46h4M306 53h4M306 60h4M306 67h4M306 74h4M306 81h4M306 88h4"/>
+          <path id="standard" d="M276 32.5h10v49.5h-10zM286 32.5H310M286 82H310" class="signal"/>
+          <path d="M186 110V82" stroke="#89928a"/>
+        </g>
+        <g fill="currentColor">
+          <text x="64" y="28" text-anchor="middle">Pivot spring</text>
+          <text x="64" y="154" text-anchor="middle">Mount</text>
+          <text x="190" y="125" text-anchor="middle">40 mm arm</text>
+          <text x="322" y="14" text-anchor="end">Optical</text>
+          <text x="226" y="20" text-anchor="end" id="force-label"></text>
+        </g>
+      </svg>
+      <p id="path"></p>
+      <p class="note">Nominal geometry · 80 N/m spring · 1 mm/N mount</p>
+      <details id="inspection" hidden>
+        <summary id="inspection-title">Inspect reading</summary>
+        <p id="provenance"></p>
+        <p id="samples"></p>
+      </details>
+    </section>
+    <section class="log" aria-labelledby="log-title">
+      <div class="row"><h2 id="log-title">Trial log</h2><span id="count"></span></div>
+      <table>
+        <caption class="sr">Select an action to inspect its measurement path.</caption>
+        <thead><tr>
+          <th scope="col">Action</th><th scope="col">Force</th><th scope="col">Reading</th>
+          <th scope="col">Cost</th><th scope="col">Elapsed</th>
+        </tr></thead>
+        <tbody id="records"></tbody>
+      </table>
+      <p class="note" id="hint"></p>
+    </section>
+  </main>
+  <dialog id="setup" aria-labelledby="setup-title">
+    <form>
+      <h2 id="setup-title">New simulated trial</h2>
+      <label for="seed">Seed</label>
+      <input id="seed" required type="number" min="0" max="2147483647" step="1" inputmode="numeric">
+      <label class="check"><input id="prefill" type="checkbox" checked> Start with readings at 0, 0.4 and 0.8 N</label>
+      <p>Opening steps count toward the budget. Starting replaces the current trial.</p>
+      <div class="row">
+        <button id="cancel" type="button">Cancel</button>
+        <button class="primary" type="submit">Start trial</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
