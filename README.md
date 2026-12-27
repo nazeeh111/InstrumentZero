@@ -15,6 +15,16 @@ The custom example below starts at **9.75 Hz** with an exponential decay rate of
 
 Current source is unreleased `0.3.1.dev0`; the historical `v0.3.0` release predates the file-only stiffness sessions and reviewed Lab presentation. Those sessions retain inputs and calibration revisions, and reopening recomputes the result. Calibration basis is a user declaration, not an independently verified certificate. Public recorded-data checks, synthetic studies and physical validation remain distinct throughout the Lab.
 
+## Spring diagnosis
+
+A softer spring and a moving mount can produce the same optical curve. Give a
+policy 60 simulated seconds to choose between a repeat, another load, a scale
+check, an independent gauge and a model revision. Run `instrumentzero arena run`
+after installation. The [diagnostic guide](docs/arena/DIAGNOSIS.md) explains
+when the answer must stay unresolved. Compare a [constrained mechanical
+simulation](docs/arena/MECHANICS.md) with a separate [recorded sensor
+check](docs/arena/RECORDED.md). No live rig or operator trial is claimed.
+
 ## InstrumentZero Edge · v0.3.0 simulation studio
 
 A complete local simulation workflow: create a seeded signal, estimate resonance and damping when identifiable, compare three processing placements, and export every sample with executable source. No hardware or paid API is required.

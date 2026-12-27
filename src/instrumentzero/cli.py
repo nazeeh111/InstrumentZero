@@ -9,6 +9,7 @@ import sys
 from pathlib import Path
 
 from .acoustic import analyze_audio, load_wav
+from .arena.cli import add_parser as add_arena_parser
 from .calibrated import calibrated_acoustic_validation, export_calibrated_package
 from .edge.cli import add_parser as add_edge_parser
 from .engine import analyze_stiffness, compile_experiment
@@ -37,6 +38,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     sub = parser.add_subparsers(dest="command", required=True)
     add_edge_parser(sub)
+    add_arena_parser(sub)
     plan = sub.add_parser("compile", help="Compile a supported measurement specification")
     plan.add_argument("spec")
     analyze = sub.add_parser("analyze", help="Analyze CSV/JSON force observations or WAV audio")
@@ -85,6 +87,10 @@ def main(argv: list[str] | None = None) -> int:
     ptb.add_argument("--export", metavar="ZIP")
     args = parser.parse_args(argv)
     try:
+        if args.command == "arena":
+            from .arena.cli import run
+
+            return run(args)
         if args.command == "session":
             from .session import MAX_SESSION, ExperimentSession, read_file
 
