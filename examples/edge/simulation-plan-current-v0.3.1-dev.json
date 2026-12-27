@@ -165,7 +165,7 @@
     "src/instrumentzero/acoustic.py": "54658acb1474fb0f918facebd05f4ca2eb31eafd22ea90dfa3dca1c60f05be5f",
     "src/instrumentzero/adapters.py": "bc3af96795c7ec483d0e6b13d73a223cdf2145c13c7b3310725beafc54fb0460",
     "src/instrumentzero/calibrated.py": "eb9f00043cbc21ff373e18e1d51469d5ff1ae6118b3bf7a01fd8021613e3e4ed",
-    "src/instrumentzero/cli.py": "c739e7c716edeb30d3714a86c63b092e805ce529679e70c759ce34734d9cd3c1",
+    "src/instrumentzero/cli.py": "85f51e6cf195a0b0cee0c859a7117c0cc7a5fae5059f58cbd06ac15b85b525d6",
     "src/instrumentzero/design.py": "7daca39d1ec4b8dfb75c8190f7b5723342ebe1a675e0cacea50dd072f4abc702",
     "src/instrumentzero/edge/__init__.py": "b55e5d848fb5d2a0993b86de1c96636e969d7ebf6f0500bcac4f112e20c9424f",
     "src/instrumentzero/edge/acquisition.py": "c3e8a4e0c7ff0927b59e5dfede2d8dc93a32bafd9e518e16f6f17aa80018924d",
