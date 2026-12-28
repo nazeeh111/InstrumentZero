@@ -7,3 +7,13 @@ Sensors require deliberate browser permission and separate capture controls. Num
 The engine does not actuate hardware. Proposed loads require human setup and supervision. The application's 10 N ceiling is not a safe-load certificate for a specimen. High voltage, hazardous chemistry, lasers, pressure systems and unsupervised robotics are unsupported.
 
 Report ordinary defects through repository issues. Use GitHub private security reporting, when available, for exploitable boundaries involving private data. Never post private recordings or credentials publicly. Report scientific model failures with assumptions and reproducible data.
+
+## Diagnostic policy service
+
+The separate [policy service](docs/arena/CLIENT.md) accepts bounded JSON,
+never code. A ticket is a bearer capability. Keep it out of Git, logs,
+URLs and public reports. Protect the SQLite file, private setup and full
+audit exports. Run only trusted local policies on a participant machine.
+The service has a local single-slot design. Public hosting, physical
+admission, supervisory oversight and independent review are separate tasks.
+See [supervised controls](docs/arena/OPERATOR.md) and [recovery](docs/arena/QUEUE.md).

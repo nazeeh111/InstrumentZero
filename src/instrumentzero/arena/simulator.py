@@ -28,6 +28,8 @@ class Case:
     bias: float
     gain: float
     quadratic: float
+    drift_mm: float = 0.0
+    memory_mm_per_n: float = 0.0
 
     @property
     def gauges(self):
@@ -64,9 +66,9 @@ class Case:
                 value = self.mount * f
             else:
                 value = self.bias + self.gain * 10
-            if self.kind == "carryover" and action in (*OPTICAL, "calibrate"):
+            if (self.drift_mm or self.memory_mm_per_n) and action in (*OPTICAL, "calibrate"):
                 previous = next((r["force_n"] or 0 for r in reversed(records) if r["action"] != "revise"), 0)
-                value += 0.18 * previous + 0.20 * spent / 60
+                value += self.memory_mm_per_n * previous + self.drift_mm * spent / 60
             index = sum(r["action"] == action for r in records)
             rng = random.Random(f"{VERSION}/{self.phase}/{self.seed}/read/{action}/{index}")
             raw = [rng.gauss(value, 2 * setting.sigma_mm) for _ in range(4)]
@@ -105,8 +107,12 @@ class Case:
         reasons = [explanation[k] for k in self.condition.split("+")]
         if self.kind == "rattle":
             reasons[-1] = "The laboratory force loses leverage as the arm turns. The spring itself is linear."
-        if self.kind == "carryover":
-            reasons.append("The optical readout also depends on elapsed time and prior load.")
+        if self.kind == "history":
+            reasons[reasons.index(explanation["sensor"])] = "The optical response is not stationary."
+        if self.drift_mm:
+            reasons.append("The optical readout depends on elapsed time.")
+        if self.memory_mm_per_n:
+            reasons.append("The optical readout depends on prior load.")
         return dict(
             truth=self.condition,
             stiffness_n_m=self.stiffness,
@@ -149,4 +155,16 @@ def make_case(seed, phase="development", kind="standard", condition=None, *, twi
     bias = signed(0.09, 0.32) if "sensor" in condition else rng.uniform(-0.012, 0.012)
     gain = 1 + (signed(0.035, 0.105) if "sensor" in condition else rng.uniform(-0.001, 0.001))
     curve = signed(1.4, 3.8) if "model" in condition and kind != "rattle" else 0.0
-    return Case(seed, phase, kind, condition, c, mount, bias, gain, curve)
+    return Case(
+        seed,
+        phase,
+        kind,
+        condition,
+        c,
+        mount,
+        bias,
+        gain,
+        curve,
+        0.20 if kind == "carryover" else 0.0,
+        0.18 if kind == "carryover" else 0.0,
+    )

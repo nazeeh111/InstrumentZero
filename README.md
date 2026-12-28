@@ -17,6 +17,10 @@ Current source is unreleased `0.3.1.dev0`; the historical `v0.3.0` release preda
 
 ## Spring diagnosis
 
+Run `instrumentzero arena demo --out demo.json` to compare two client
+sessions after a reset. Then use `instrumentzero arena verify demo.json`.
+[Write a policy](docs/arena/CLIENT.md) · [Protocol](docs/arena/PROTOCOL.md) · [Service rehearsal](docs/arena/PILOT.md)
+
 [Open the simulated spring workspace](docs/arena/STUDIO.md) after starting the Lab at `http://127.0.0.1:8765/arena`.
 
 A softer spring and a moving mount can produce the same optical curve. Give a

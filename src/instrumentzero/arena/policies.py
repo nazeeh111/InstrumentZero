@@ -57,7 +57,7 @@ def contrasts(post, settings):
     return np.einsum("ij,ijk->k", pairs, 1 - affinity)
 
 
-def choose(records, choices, policy="contrast", *, posterior=None):
+def choose(records, choices, policy="contrast", *, posterior=None, separate=True):
     if policy not in POLICIES:
         raise ValueError(f"Choose a policy from {POLICIES}.")
     settings = [key for key in choices if key != "revise"]
@@ -105,7 +105,7 @@ def choose(records, choices, policy="contrast", *, posterior=None):
     independent = np.array(
         [np.linalg.matrix_rank(np.vstack([base, r])) > post.rank for r in rows[0, len(observed) :]]
     )
-    separation = contrasts(post, settings)
+    separation = contrasts(post, settings) if separate else np.zeros(len(settings))
     precision = acquisition(cov, actions, cost_aware=False)
     gain = 2 * independent + separation + 0.18 * precision
     best = int(np.argmax(gain / np.array([a.cost_seconds for a in actions])))

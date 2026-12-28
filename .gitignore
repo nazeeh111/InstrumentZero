@@ -6,6 +6,10 @@ __pycache__/
 dist/
 build/
 outputs/
+.arena/
+*.ticket.json
+*.sqlite
+*.sqlite-*
 .DS_Store
 *.log
 TASK_STATE.md

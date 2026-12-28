@@ -3,9 +3,11 @@
 from __future__ import annotations
 
 import json
+import sqlite3
 from pathlib import Path
 
 from ..publication import publish
+from . import commands
 from .protocol import POLICIES
 from .simulator import KINDS
 
@@ -13,6 +15,7 @@ from .simulator import KINDS
 def add_parser(sub):
     parser = sub.add_parser("arena", help="Diagnose a simulated spring or check an archived force recording")
     actions = parser.add_subparsers(dest="mode", required=True)
+    commands.add_commands(actions)
     demo = actions.add_parser("run", help="Simulate a public development case")
     demo.add_argument("--policy", choices=POLICIES, default="contrast")
     demo.add_argument("--seed", type=int, default=42)
@@ -26,6 +29,14 @@ def add_parser(sub):
 
 
 def run(args):
+    if args.mode not in {"run", "replay", "mechanics"}:
+        try:
+            commands.execute(args)
+        except sqlite3.Error as exc:
+            raise ValueError(
+                "Cannot access the trial database. Inspect stored state before retrying."
+            ) from exc
+        return 0
     if args.mode == "replay":
         from .recorded import replay
 
