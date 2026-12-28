@@ -48,6 +48,13 @@ during the trial. After submission the operator side releases an audit.
 The script recomputes the full action path and stiffness estimate and
 checks the numerical derivative of the independent simulated fixture.
 The point score uses the simulator's exact small-angle stiffness.
+The script prints the largest absolute difference between stored and
+regenerated raw measurements. Math libraries can round the same Gaussian
+draw slightly differently. A simulation receipt permits differences of
+at most 10⁻¹² mm on regenerated samples and means and 10⁻¹⁰ N/m on
+the derived fixture stiffness. The two stored copies of each released
+reading must agree exactly. The jobs, settings, calibration, charges
+and score are still checked exactly.
 
 ~~~sh
 python examples/arena/blind_trial.py --replay examples/arena/closed-trial.json

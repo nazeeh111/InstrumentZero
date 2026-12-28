@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 import random
 import re
 import secrets
@@ -213,6 +214,29 @@ def _same(left, right):
     )
 
 
+def _close_sample(actual, predicted, tolerance):
+    if isinstance(predicted, list):
+        return (
+            isinstance(actual, list)
+            and len(actual) == len(predicted)
+            and all(_close_sample(x, y, tolerance) for x, y in zip(actual, predicted, strict=True))
+        )
+    if predicted is None:
+        return actual is None
+    return type(actual) is float and math.isclose(actual, predicted, rel_tol=0, abs_tol=tolerance)
+
+
+def _same_readout(actual, predicted, *, fixture=False):
+    """Allow libm roundoff only in independently regenerated Gaussian readings."""
+    if not isinstance(actual, dict) or actual.keys() != predicted.keys():
+        return False
+    limits = {"raw_mm": 1e-12, "stiffness_n_m" if fixture else "value_mm": 1e-10 if fixture else 1e-12}
+    return all(
+        _close_sample(actual[key], value, limits[key]) if key in limits else _same(actual[key], value)
+        for key, value in predicted.items()
+    )
+
+
 def _check_job(job, rows, cal):
     """One queue reservation, then cancellation or a claim and its disposition."""
     first, last = rows[0], rows[-1]
@@ -396,9 +420,10 @@ def _verify_receipt(receipt):
             continue
         if job["status"] == "completed":
             record = case.read(action, records, spent)
-            if not _same(job["record"], record):
+            if not _same_readout(job["record"], record):
                 raise ValueError("Observed readings or calibration differ from the simulation.")
-            records.append(record)
+            # The two saved copies must agree exactly, even on another host.
+            records.append(job["record"])
         revised |= action == "revise"
         spent += job["cost_s"]
     validate_evidence(trial["submission"], records)
@@ -416,6 +441,10 @@ def _verify_receipt(receipt):
             submission=trial["submission"],
         )
     )
+    fixture = trial["result"]["reference"]
+    if not _same_readout(fixture, expected["result"]["reference"], fixture=True):
+        raise ValueError("The independent simulated fixture does not reproduce.")
+    expected["result"]["reference"] = fixture
     if not _same(trial, expected):
         raise ValueError("Closed trial fields, measurements, cost or result do not match the receipt.")
     result = expected["result"]

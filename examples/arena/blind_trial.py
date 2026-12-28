@@ -26,7 +26,7 @@ from instrumentzero.publication import publish
 
 
 def acquire():
-    """The local client gets no condition, calibration key, official answer or score."""
+    """The local client gets no condition, official answer or score."""
     with tempfile.TemporaryDirectory(prefix="spring-final-") as tmp:
         path = Path(tmp) / "example.sqlite"
         broker = Broker(path)
@@ -68,6 +68,11 @@ def replay(receipt):
     if not math.isclose(reference, gauge["stiffness_n_m"], rel_tol=1e-12):
         raise ValueError("The raw tangent gauge disagrees with the reference.")
     estimate = trial["submission"]["stiffness_n_m"]
+    differences = (
+        abs(x - y)
+        for saved, computed in zip(trial["records"], fresh["records"], strict=True)
+        for x, y in zip(saved["raw_mm"], computed["raw_mm"], strict=True)
+    )
     return {
         **check,
         "phase": trial["phase"],
@@ -77,6 +82,7 @@ def replay(receipt):
         "scoring_target_n_m": result["stiffness_n_m"],
         "simulated_tangent_fixture_n_m": reference,
         "estimate_minus_fixture_n_m": None if estimate is None else estimate - reference,
+        "maximum_replay_difference_mm": max(differences, default=None),
     }
 
 
