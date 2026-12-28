@@ -1,0 +1,33 @@
+{
+  "count": 100,
+  "master_seed": 8353700041830751064,
+  "numpy": "2.3.5",
+  "phase": "final",
+  "python": "3.12.13",
+  "revision": "167186c16b867dff93eba755b7e9d6e233b3acbe",
+  "schema": "spring-policy-study/1",
+  "scipy": "1.18.1",
+  "selectors": [
+    "contrast",
+    "fixed",
+    "target",
+    "information",
+    "endpoints",
+    "target_joint",
+    "no_separation",
+    "direct"
+  ],
+  "source_kind": "simulation",
+  "source_sha256": {
+    "docs/arena/PROTOCOL.md": "dd7ff6bcf50b91e4f3680d293ed229b80927b9156da23ed899bdb41b78bbfe4f",
+    "examples/arena/independent_policy.py": "823eda806e01fd3d09ef5ce4a3974a0eb0ef04cdf57daf62761166720776b1f3",
+    "scripts/arena_study.py": "4ea49c095b3f1021c30fde042049afce5bb39fb62a78b4ca05a4ecc94eef36e9",
+    "src/instrumentzero/arena/inference.py": "75c1665f3bb243f5e36ad176294591cfe7de69253e58bb4cc53b592511c7a788",
+    "src/instrumentzero/arena/mechanics.py": "b28f4ede459f95f38bed9295cc9722dceb3e3cd14c48b0bf5abca23e2c85f84e",
+    "src/instrumentzero/arena/policies.py": "26510fe9ce5d9f4aef764624f07c8af90db2b58f48aa99fc92d6c42b35d99e02",
+    "src/instrumentzero/arena/protocol.py": "227061a88fd9b44d895a19092c3a9398831e55d3153da937a29690a1ea9741c6",
+    "src/instrumentzero/arena/scoring.py": "92e59ae3b6a927ad5dd621a1213bcc2bac19b21d08cf9d8a3798c681eeff508d",
+    "src/instrumentzero/arena/simulator.py": "b9622b57ada5dbf0230e6300e1d4f9d343edc67265152d6ce57d06b3ce53665d",
+    "src/instrumentzero/design.py": "7daca39d1ec4b8dfb75c8190f7b5723342ebe1a675e0cacea50dd072f4abc702"
+  }
+}
