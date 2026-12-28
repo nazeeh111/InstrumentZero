@@ -131,8 +131,9 @@ class CliExportTests(unittest.TestCase):
             with self.subTest(command=command):
                 target = self.root / (command + ".zip")
                 target.write_bytes(b"prior evidence")
-                with patch("instrumentzero.cli." + calculation, return_value={}), patch(
-                    "instrumentzero.cli." + exporter, return_value=b"bounded route fixture"
+                namespace = "instrumentzero.calibrated." if command == "validate-calibrated" else "instrumentzero.cli."
+                with patch(namespace + calculation, return_value={}), patch(
+                    namespace + exporter, return_value=b"bounded route fixture"
                 ):
                     self.assertEqual(self.call([command, "--export", str(target)])[0], 2)
                 self.assertEqual(target.read_bytes(), b"prior evidence")

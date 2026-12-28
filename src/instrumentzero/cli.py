@@ -8,13 +8,8 @@ import json
 import sys
 from pathlib import Path
 
-from .acoustic import analyze_audio, load_wav
 from .arena.cli import add_parser as add_arena_parser
-from .calibrated import calibrated_acoustic_validation, export_calibrated_package
-from .edge.cli import add_parser as add_edge_parser
 from .engine import analyze_stiffness, compile_experiment
-from .examples import acoustic_example, recorded_stiffness_example, stiffness_example
-from .export import export_package
 from .publication import publish
 from .replay import POLICIES, export_replay_package, recorded_stiffness_replay
 from .spec import MeasurementError
@@ -37,7 +32,14 @@ def main(argv: list[str] | None = None) -> int:
         prog="instrumentzero", description="Compile questions into calibrated measurement workflows."
     )
     sub = parser.add_subparsers(dest="command", required=True)
-    add_edge_parser(sub)
+    # Each local trial starts a fresh service process. Keep the signal
+    # processing stack out of that process, including at parser setup.
+    if argv is None:
+        argv = sys.argv[1:]
+    if not argv or argv[0] != "arena":
+        from .edge.cli import add_parser as add_edge_parser
+
+        add_edge_parser(sub)
     add_arena_parser(sub)
     plan = sub.add_parser("compile", help="Compile a supported measurement specification")
     plan.add_argument("spec")
@@ -136,12 +138,17 @@ def main(argv: list[str] | None = None) -> int:
             if args.export:
                 publish(args.export, export_replay_package(args.data_dir, **options))
         elif args.command == "validate-calibrated":
+            from .calibrated import calibrated_acoustic_validation, export_calibrated_package
+
             output = calibrated_acoustic_validation(args.data_dir)
             if args.export:
                 publish(args.export, export_calibrated_package(args.data_dir))
         elif args.command == "compile":
             output = compile_experiment(_json(args.spec))
         elif args.command == "demo":
+            from .examples import acoustic_example, recorded_stiffness_example, stiffness_example
+            from .export import export_package
+
             if args.domain == "acoustic":
                 output = acoustic_example(args.data_dir, include_samples=bool(args.export))
             else:
@@ -152,6 +159,9 @@ def main(argv: list[str] | None = None) -> int:
                     payload.update(samples=output.pop("samples"), sample_rate_hz=output.pop("sample_rate_hz"))
                 publish(args.export, export_package(payload))
         else:
+            from .acoustic import analyze_audio, load_wav
+            from .export import export_package
+
             spec = _json(args.spec)
             payload = {"spec": spec}
             if spec.get("domain") == "acoustic":

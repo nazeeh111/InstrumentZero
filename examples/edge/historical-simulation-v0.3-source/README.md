@@ -7,3 +7,8 @@ commit `7d69d77655afcb33dfbaf11dfd6287b1ef492262`. All three match the
 original plan's SHA-256 digests. The estimator also matches the retained
 [v0.2 acoustic study](../../acoustic-acceptance-v0.2/results.json). Current
 Lab changes leave those archived comparisons and their acceptance rules intact.
+
+The stiffness engine and recorded replay are copied byte for byte from
+[d918992](https://github.com/nazeeh111/InstrumentZero/commit/d9189926c60aeca2cdee7bd5bda957ce4bcc2575)
+before the change to direct SciPy survival functions. The replay source also
+matches the [original recorded comparison](../../replay-validation/comparison.json).

@@ -7,7 +7,7 @@ from dataclasses import asdict
 from typing import Any
 
 import numpy as np
-from scipy import stats
+from scipy.special import chdtrc
 
 from .spec import MeasurementError, MeasurementSpec, finite
 
@@ -148,7 +148,7 @@ def analyze_stiffness(spec: MeasurementSpec | dict, rows: list[dict], *, _histor
         relative = (interval[1] - interval[0]) / (2 * value)
     else:
         warnings.append("The compliance interval includes zero or is negative; positive stiffness is unbounded.")
-    p_value = float(stats.chi2.sf(chi2, dof))
+    p_value = float(chdtrc(dof, chi2))
     comparison = [{"model": "linear elastic", "parameters": 2, "chi_squared": chi2,
                    "degrees_of_freedom": dof, "lack_of_fit_p": p_value}]
     if len(np.unique(x)) >= 3 and len(x) >= 6:
@@ -157,7 +157,7 @@ def analyze_stiffness(spec: MeasurementSpec | dict, rows: list[dict], *, _histor
         qchi = float(np.sum(((y - quadratic @ bq) / sd) ** 2))
         delta = chi2 - qchi
         # Known-noise nested-model likelihood ratio, used only as a diagnostic.
-        curve_p = float(stats.chi2.sf(max(0, delta), 1))
+        curve_p = float(chdtrc(1, max(0, delta)))
         comparison.append({"model": "quadratic diagnostic", "parameters": 3, "chi_squared": qchi,
                            "improvement_p": curve_p})
         if curve_p < .01:

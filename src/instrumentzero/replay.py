@@ -16,7 +16,7 @@ from typing import Any
 
 import numpy as np
 import scipy
-from scipy import stats
+from scipy.special import fdtrc
 
 from .spec import MeasurementError
 
@@ -67,7 +67,9 @@ def _infer(records: list[dict], noise_sd_n: float, noise_dof: int,
     # orthogonal SSE increment and initial SSE are independent under iid Gaussian
     # linear errors. This is an F(n-3,1) check, not a known-noise chi-square test.
     f_stat = max(0., full_sse-initial_sse) / increment_dof / noise_sd_n**2 if increment_dof else None
-    check_p = float(stats.f.sf(f_stat, increment_dof, noise_dof)) if increment_dof else None
+    # Evaluate the F survival function directly so the standalone archive
+    # does not need to import the entire statistical distribution library.
+    check_p = float(fdtrc(increment_dof, noise_dof, f_stat)) if increment_dof else None
     rng = np.random.default_rng(73913)
     slope_draws = beta[1] + np.sqrt(covariance[1, 1]) * rng.standard_t(noise_dof, 50000)
     corrections = []

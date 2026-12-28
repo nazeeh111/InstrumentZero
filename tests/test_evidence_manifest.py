@@ -45,8 +45,11 @@ def test_retained_evidence_is_tied_to_recorded_source(relative):
         }
         if relative == 'examples/acquisition-acceptance-v0.2/results.json' and source in historical:
             path = ROOT/'examples/acquisition-acceptance-v0.2/source-snapshot'/historical[source]
-        elif relative == 'examples/acoustic-acceptance-v0.2/results.json' and source == 'src/instrumentzero/acoustic.py':
-            # The historic Edge overlay pins the exact v0.2 estimator as well.
+        elif (relative, source) in {
+            ('examples/acoustic-acceptance-v0.2/results.json', 'src/instrumentzero/acoustic.py'),
+            ('examples/replay-validation/comparison.json', 'src/instrumentzero/replay.py'),
+        }:
+            # The historical Edge overlay pins these two original estimators as well.
             path = ROOT/'examples/edge/historical-simulation-v0.3-source'/source
         else:
             path = ROOT/source
