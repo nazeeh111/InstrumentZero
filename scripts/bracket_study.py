@@ -217,19 +217,70 @@ def verify(out):
     return result
 
 
+def recover(directory, out):
+    """Preserve the original draw and check previously completed rows after a numerical repair."""
+    first = json.loads((directory / "plan.json").read_text())
+    failed = json.loads((directory / "failed.json").read_text())
+    manifest = json.loads((directory / "manifest.json").read_text())
+    for name in ("plan.json", "failed.json", "observations.jsonl.gz"):
+        original.require(
+            hashlib.sha256((directory / name).read_bytes()).hexdigest() == manifest[name],
+            "Damaged recovery input",
+        )
+    if first["phase"] != "final" or first["schema"] != SCHEMA:
+        raise ValueError("Expected an interrupted final run.")
+    prior = list(original.load_rows(directory))
+    cases = variants("final", first["master_seed"], first["count"])
+    for item in prior:
+        block, name, i, case = next(cases)
+        original.require(
+            (block, name, i, asdict(case))
+            == (item["block"], item["stratum"], item["replicate"], item["case"]),
+            "Interrupted study condition changed",
+        )
+    block, name, index, case = next(cases)
+    original.require(
+        (block, name, index) == (failed["block"], failed["stratum"], failed["index"]),
+        "Failure position differs",
+    )
+    paired(case)
+    result = study(out, first["phase"], first["master_seed"], first["count"])
+    rows = original.load_rows(out)
+    for row in prior:
+        original.require(row == next(rows), "Previously completed row changed")
+    original.save(
+        out / "recovery.json",
+        dict(
+            previous_revision=first["revision"],
+            previous_manifest=manifest,
+            verified_identical_prefix=len(prior),
+            failed_position=failed,
+            same_draw=True,
+        ),
+    )
+    return result
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__)
     mode = ap.add_mutually_exclusive_group(required=True)
     mode.add_argument("--develop", type=Path)
     mode.add_argument("--final", type=Path)
     mode.add_argument("--verify", type=Path)
+    ap.add_argument("--recover", type=Path, help="For --final only. Preserve the existing interrupted draw.")
     args = ap.parse_args()
+    if args.recover and not args.final:
+        ap.error("--recover requires --final")
     if args.develop:
         result = study(args.develop, "development", 78819, 10)
     elif args.final:
         if subprocess.check_output(["git", "status", "--porcelain", "--", *SOURCES], cwd=ROOT):
             raise SystemExit("Freeze source changes first.")
-        result = study(args.final, "final", secrets.randbits(63), 100)
+        result = (
+            recover(args.recover, args.final)
+            if args.recover
+            else study(args.final, "final", secrets.randbits(63), 100)
+        )
     else:
         result = verify(args.verify)
     print(

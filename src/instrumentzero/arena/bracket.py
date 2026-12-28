@@ -86,10 +86,18 @@ def _interval(mass, theta, cov):
     return values[1], [values[2], values[0]]
 
 
+def _probability(value):
+    # Summing posterior components can exceed one by a unit of roundoff.
+    # A larger discrepancy is a numerical failure, never an admissible score.
+    if not -1e-12 <= value <= 1 + 1e-12:
+        raise ArithmeticError("Invalid posterior mass")
+    return max(0.0, min(1.0, float(value)))
+
+
 def estimate(records, fit=None):
     mass, theta, cov, rank, bad = _fit(records) if fit is None else fit
     revised = any(r["action"] == "revise" for r in records)
-    probabilities = dict(zip(LABELS, (mass @ _FLAGS).tolist(), strict=True))
+    probabilities = dict(zip(LABELS, map(_probability, mass @ _FLAGS), strict=True))
     # Several hidden patterns of drift, memory and scale lead to the same
     # public sensor label. Sum them before deciding whether to abstain.
     group_mass = np.bincount(_GROUP, weights=mass, minlength=16)
@@ -102,8 +110,8 @@ def estimate(records, fit=None):
         interval_n_m=None,
         rank=rank,
         residual_rejection=bad,
-        drift_probability=float(mass @ _EXTRA[:, 0]),
-        memory_probability=float(mass @ _EXTRA[:, 1]),
+        drift_probability=_probability(mass @ _EXTRA[:, 0]),
+        memory_probability=_probability(mass @ _EXTRA[:, 1]),
     )
     if rank < 7:
         result["reason"] = f"{rank} of 7 directions measured. Bracket the load with independent checks."
@@ -123,7 +131,7 @@ def estimate(records, fit=None):
             else:
                 result.update(
                     diagnosis=NAMES[best],
-                    confidence=float(group_mass[best]),
+                    confidence=_probability(group_mass[best]),
                     reason="The model accounts for elapsed time and the preceding load.",
                 )
     return result

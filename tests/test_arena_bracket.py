@@ -79,3 +79,11 @@ def test_paired_follow_up_integrity(tmp_path, monkeypatch):
     assert len({c.seed for *_, c in a}) == 14
     for row in study.original.load_rows(out):
         assert row["outcomes"]["bracket"]["steps"] == row["outcomes"]["static_refit"]["steps"]
+
+
+def test_only_machine_roundoff_may_be_clamped():
+    assert bracket._probability(np.nextafter(1.0, 2.0)) == 1.0
+    assert bracket._probability(0.123) == 0.123
+    for invalid in [1.0000001, -0.000001, float("nan")]:
+        with pytest.raises(ArithmeticError):
+            bracket._probability(invalid)
