@@ -1,218 +1,122 @@
 # InstrumentZero
 
-**Estimate how fast a vibration dies away.**
+**What should you measure next when a spring moves farther than expected?**
 
-The Ringdown studio generates a seeded vibration and estimates its frequency and decay. Inspect the processed samples against the fitted envelope, then export the record, inputs and executable source. The separate Lab supports recorded observations and file-based stiffness sessions.
+InstrumentZero is a local lab for choosing measurements. Give a policy **60 simulated seconds** to find out whether the spring changed, the support moved, the sensor drifted or the model missed something. Take each measurement yourself, compare seven strategies, or write a policy in [Python](examples/arena/independent_policy.py) or [Rust](examples/arena/rust).
 
-[Run the simulation](#instrumentzero-edge--v030-simulation-studio) · [Model and units](docs/edge/SIMULATION.md) · [Recorded fork](docs/ACOUSTIC_INSPECTION.md) · [Recorded-data Lab](#from-an-ordinary-question-to-a-measurement) · [Validation and limits](docs/NO_EQUIPMENT_VALIDATION.md)
+[Run the Lab](#run-the-lab) · [Write a policy](docs/arena/CLIENT.md) · [Read the paper](paper/spring-diagnosis.pdf) · [Check the data](benchmarks/spring-v1) · [Lab and Edge guides](docs/WORKFLOWS.md)
 
 <picture>
-  <source media="(max-width: 600px)" srcset="docs/presentation/studio-trace-mobile.png">
-  <img src="docs/presentation/studio-trace.png" alt="Ringdown studio showing the processed acceleration samples and fitted upper and lower envelopes. Seed 9132301 gives a fitted decay of 0.44992 per second." width="840">
+  <source media="(max-width: 600px)" srcset="docs/arena/assets/twins-mobile.png">
+  <img src="docs/arena/assets/twins.png" width="960" alt="Two simulated springs trace the same optical curve. At 0.8 N one spring moves 11.2 mm and its support moves 0.8 mm. In the other setup the spring moves 10 mm and the support moves 2 mm. Both totals are 12 mm.">
 </picture>
-
-The custom example below starts at **9.75 Hz** with an exponential decay rate of **0.45 s⁻¹**. The plotted signal starts after filter startup. Its fitted envelope describes attenuation, and the sample control reads individual plotted values in seconds and m/s². The frequency resolution and declared clock envelope carries no validated confidence level. [Recorded float64 reference and original case](examples/edge/simulation-confirmation-v0.3-final/custom-1.json) · [Figure provenance](docs/presentation/README.md).
-
-Current source is unreleased `0.3.1.dev0`; the historical `v0.3.0` release predates the file-only stiffness sessions and reviewed Lab presentation. Those sessions retain inputs and calibration revisions, and reopening recomputes the result. Calibration basis is a user declaration, not an independently verified certificate. Public recorded-data checks, synthetic studies and physical validation remain distinct throughout the Lab.
 
 ## Spring diagnosis
 
-Run `instrumentzero arena demo --out demo.json` to compare two client
-sessions after a reset. Then use `instrumentzero arena verify demo.json`.
-[Write a policy](docs/arena/CLIENT.md) · [Protocol](docs/arena/PROTOCOL.md) · [Service rehearsal](docs/arena/PILOT.md)
+Both setups above give **12 mm at 0.8 N**. Every other optical load agrees too. To tell the setups apart, measure the support or the spring relative to its pivot. If both gauges are unavailable, the right answer is **unresolved**. [See the proof and measurement costs](docs/arena/DIAGNOSIS.md).
 
-[Open the simulated spring workspace](docs/arena/STUDIO.md) after starting the Lab at `http://127.0.0.1:8765/arena`.
+The spring benchmark runs in simulation. A separate replay checks a public force recording against a second instrument. There is no live rig, hosted queue or human pilot. These features are on `main` in `0.3.1.dev0`, after the [v0.3.0 release](https://github.com/nazeeh111/InstrumentZero/releases/tag/v0.3.0).
 
-A softer spring and a moving mount can produce the same optical curve. Give a
-policy 60 simulated seconds to choose between a repeat, another load, a scale
-check, an independent gauge and a model revision. Run `instrumentzero arena run`
-after installation. The [diagnostic guide](docs/arena/DIAGNOSIS.md) explains
-when the answer must stay unresolved. Compare a [constrained mechanical
-simulation](docs/arena/MECHANICS.md) with a separate [recorded sensor
-check](docs/arena/RECORDED.md). No live rig or operator trial is claimed.
+## Run the Lab
 
-## InstrumentZero Edge · v0.3.0 simulation studio
-
-A complete local simulation workflow: create a seeded signal, estimate resonance and damping when identifiable, compare three processing placements, and export every sample with executable source. No hardware or paid API is required.
+Use Python 3.11 or newer. The spring demo needs no sensor, account or API key.
 
 ```sh
 git clone https://github.com/nazeeh111/InstrumentZero.git
 cd InstrumentZero
 python3 -m venv .venv
 . .venv/bin/activate
-python -m pip install -r requirements-runtime.lock
-python -m pip install --no-deps .
-instrumentzero edge simulate --scenario custom_ringdown --frequency 9.75 \
-  --decay .45 --noise .0006 --amplitude 1 --seed 9132301 --export custom.zip
-instrumentzero edge simulate --scenario silence --export rejected.zip
-instrumentzero lab --port 58134
-# Open http://127.0.0.1:58134/edge
-```
-
-A free C99 compiler is required. CLI exports preserve any existing file at the destination and require a filesystem that supports hard links.
-In the custom example, frequency is in Hz and
-the exponential decay parameter is per second. These are inputs to an idealized
-signal generator, not measurements from a physical instrument. The interface
-exposes frequency, decay, noise, amplitude and seed, plus reduction, raw validation and resource budgets. It separates error against the analytic model from C-versus-float64 processing agreement. Rejected signals remain inspectable; every edit invalidates stale results and exports.
-
-Raw-host, calibrated-edge and filtered-edge paths run the same C core through actual packet encoding/decoding in software. The planner uses measured host costs and declared models. It can tie fixed edge or prefer the host. These are simulation and numerical results, not physical measurements or MCU performance claims. The analytic generator is not a material or finite-element beam solver.
-
-![Installed simulation studio, custom signal and truth check](assets/edge-simulation/workspace.png)
-
-[Current walkthrough](assets/edge-simulation/instrumentzero-simulation-walkthrough.mp4) · [Editable timeline and captures](assets/edge-simulation/) · [Quickstart](docs/edge/README.md) · [Model equations and scope](docs/edge/SIMULATION.md) · [Executed acceptance evidence](docs/edge/SIMULATION_VALIDATION.md) · [API](docs/edge/API.md)
-
-The original recording Lab and provisional hardware source remain as optional extensions and history. Physical validation is outside the simulation project's completion scope.
-
-## From an ordinary question to a measurement
-
-**“How stiff is this spring?”** Supply known forces and calibrated video positions or an SI displacement CSV. Fit the unknown offset and compliance, propagate shared length/force calibration uncertainty, and convert a positive compliance interval into stiffness. Then compare feasible loads by expected variance reduction per second. A recommendation remains a proposal until someone actually makes the measurement.
-
-The **recorded stiffness replay** starts from three source observations, selects an existing actuator setting before revealing its measured force, updates stiffness, then checks four held-out reference-force readings. On this small source experiment, error falls from **0.07186 to 0.04005 N RMSE**. A conventional endpoint choice ties the selector; another observation slightly worsens reference error. These are reused real records, not newly executed physical actions. [Run and reproduce the replay](docs/REPLAY_VALIDATION.md).
-
-![Actual recorded replay and held-out reference check](assets/validation-v0.2/held-out-reference.jpg)
-
-[Watch the recording-based validation walkthrough](https://github.com/nazeeh111/InstrumentZero/releases/download/v0.2.0/instrumentzero-validation-demo.mp4) · [Editable source](assets/validation-v0.2/)
-
-The separate controlled example estimates **80.68 N/m** for a simulated 80 N/m spring and proposes **2 N** as the next load. It is labeled synthetic. Fine-noise inference can reject the authentic nickel curve rather than certify an inconsistent model.
-
-![Current Lab showing the synthetic spring model, residuals and proposed next measurement](assets/current-lab/synthetic-0.3.1-dev.png)
-
-[Capture details](assets/current-lab/README.md) · [Historical v0.1 Lab image](assets/lab-model-v0.1.jpg)
-
-[Watch the original Lab walkthrough](https://github.com/nazeeh111/InstrumentZero/releases/download/v0.1.0/instrumentzero-demo.mp4) · [Editable source](assets/launch-v0.1/)
-
-**“What is this sound’s resonance?”** Import audio or deliberately record a microphone. The authentic CC0 tuning-fork example estimates approximately **440.21 Hz**. Its creator-stated 440 Hz label is a nominal comparison, not a traceable frequency certificate. Its envelope includes resolution, window variability and declared clock uncertainty; arbitrary-audio 95% coverage is not established.
-
-<picture>
-  <source media="(max-width: 600px)" srcset="docs/presentation/fork-mobile.png">
-  <img src="docs/presentation/fork.png" alt="The 27.29 s recording shown as amplitude ranges. The shaded first 10 s give 440.208 Hz. Four successive fits increase from 440.184 to 440.231 Hz. The clock is unverified.">
-</picture>
-
-**Inspect the same recording.** From the checkout, run
-`instrumentzero demo acoustic --export fork.zip`. In the Lab, choose
-**Acoustic resonance** and load the example. Use the arrow keys under
-**Inspect the recording** to check each amplitude range. The shaded
-interval identifies the samples used for the frequency fit. The source
-is checked against its PCM digest and declared rate before the example
-opens. [Read the four fits and reproduce the result](docs/ACOUSTIC_INSPECTION.md).
-
-The new **PTB calibrated acoustic comparison** uses 1,089 matched recorded sound-level observations from HiFUSPEx and a separate reference instrument. It reproduces the published **0.71 dB mean difference / 5.95 dB twice spatial SD**. Both source microphones include pressure-sensitivity calibration metadata. That does not establish a sample-clock certificate or independently reconstructed raw-WAV-to-Pa conversion.
-
-![Actual source-calibrated acoustic reference comparison](examples/ptb-validation-v0.2/calibrated-reference.png)
-
-## Run the Lab
-
-Python 3.11 or newer; Python 3.13 was used for release evidence.
-
-```sh
-git clone https://github.com/nazeeh111/InstrumentZero.git
-cd InstrumentZero
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -e .
+python -m pip install .
 instrumentzero lab
 ```
 
-Open **http://127.0.0.1:8765**. For an occupied port, use `instrumentzero lab --port 8781`. Windows activation: `.venv\Scripts\activate`.
+Open [Spring diagnosis](http://127.0.0.1:8765/arena). On Windows, activate the environment with `.venv\Scripts\activate`. For a different port, use `instrumentzero lab --port 8781` and visit `/arena` on that port.
 
-No sensor starts automatically. Load labeled examples, import measurements, or choose a camera/microphone after arranging a suitable experiment. Selected numeric signals go to the loopback Python engine. There is no telemetry or cloud model call. The camera tracker retains captured pixel positions, not video footage. Keep original recordings and calibration records.
+1. On seed **42**, three optical readings have used 16 seconds. The full-load reading is 12.229 mm.
+2. Choose **Take step**. The mount gauge reads 2.186 mm. Inspect the four samples behind that number.
+3. Choose **Run policy** and **Finish & reveal**. Compare the estimate with the hidden condition, then try **Compare all policies**.
 
-## The compiler
-
-```mermaid
-flowchart LR
-  Q[Question + equipment + constraints] --> D[Model + identifiability]
-  D --> C[Calibration + procedure]
-  C --> E[Human acquisition / recorded import]
-  E --> I[Inference + residuals + uncertainty]
-  I --> N[Next informative measurement]
-  N --> E
-  I --> V[Reference check + evidence package]
-```
-
-- **Measure honestly:** explicit N, m, Hz and seconds; unknown offsets; positive-parameter checks; distinct-load and sampling requirements.
-- **Keep calibration shared:** another thousand frames cannot average away the same incorrect pixel scale or clock.
-- **Challenge the model:** inspect curvature, residual inconsistency, competing peaks, clipping, silence, boundary leakage and nonstationarity.
-- **Take the evidence with you:** ZIPs include exact observations, calibration, source digests, procedure, assumptions, result, environment and executable engine source.
-- **Choose deliberately:** exact target-variance/cost design is the default. A compact learned acquisition model is trained and evaluated rather than promoted without evidence.
-
-## CLI and Python
+[Walk through the controls](docs/arena/STUDIO.md) or run the same public case from a terminal. Use a fresh filename for each export.
 
 ```sh
-instrumentzero demo stiffness
-instrumentzero demo stiffness --recorded
-instrumentzero demo acoustic
-instrumentzero replay --budget 4 --policy information_gain --export replay.zip
-instrumentzero validate-calibrated --export ptb-evidence.zip
-instrumentzero compile examples/stiffness-spec.json
-instrumentzero analyze examples/stiffness-spec.json examples/stiffness.csv --export spring.zip
-instrumentzero analyze examples/acoustic-spec.json data/tuning-fork-440Hz.wav --export resonance.zip
+instrumentzero arena demo --policy contrast --seed 42 --out demo.json
+instrumentzero arena verify demo.json
 ```
 
-CLI exports require a new destination. Existing files, including observation inputs and earlier evidence, are never replaced. Exports are staged and flushed before publication; after a failed write, retry the same unoccupied destination.
+Expect **mount**, a stiffness estimate near **79.89 N/m**, and **99.425161/100** after each of two resets. [Inspect the single-run measurements](examples/arena/mount-42.json). Points reflect diagnosis, stiffness error and interval quality.
 
-```python
-import csv, json
-from instrumentzero import MeasurementSpec, compile_experiment, analyze_stiffness
-spec = MeasurementSpec.parse(json.load(open("examples/stiffness-spec.json")))
-plan = compile_experiment(spec)
-with open("examples/stiffness.csv", newline="") as stream:
-    result = analyze_stiffness(spec, list(csv.DictReader(stream)))
-print(result["quantity"], result["next_experiment"])
+## Test a policy
+
+A policy sees the released measurements and the actions it can still afford. It can repeat a reading, change the force, check a standard, request a gauge or pay to fit a curved response. Its code stays on the participant's computer.
+
+```sh
+instrumentzero arena compare --kind mixed --seed 117 --out comparison.json
+instrumentzero arena verify comparison.json
 ```
 
-[Tutorial](docs/TUTORIAL.md) · [API and units](docs/API.md) · [Coding-agent integration](docs/AGENT_INTEGRATION.md) · [Adapter boundaries](docs/ADAPTERS.md)
+| Goal | Where to start |
+| --- | --- |
+| Choose the next action | [Client tutorial](docs/arena/CLIENT.md) and [complete independent estimator](examples/arena/independent_policy.py) |
+| Use another language | [Rust participant](examples/arena/rust) with a six-measurement policy and a Python transport |
+| Separate drift from the previous load | [Three unloaded checks](docs/arena/BRACKET.md) and [balanced test](docs/arena/SPECIFICITY.md) |
+| Change the direction of force | [RATTLE mechanics](docs/arena/MECHANICS.md) and [numerical checks](benchmarks/spring-v1/mechanics.json) |
+| Run a blinded final session | [Operator guide](docs/arena/OPERATOR.md), [queue and recovery](docs/arena/QUEUE.md) and [local probes](benchmarks/spring-v1/probes/report.json) |
+
+Development seeds are public. A final session draws its own hidden condition and keeps the result with the operator. The SQLite queue records requests, observations, calibration versions, charges and disputed outcomes. A lost reply can be looked up before any retry. [What the local service rehearsal tested](docs/arena/PILOT.md).
+
+### Replay a blinded trial
+
+The [released example](examples/arena/closed-trial.json) combined a sensor change, a moving mount and a failure of the linear model. The policy identified all three in **58 simulated seconds**. It estimated **79.94 N/m**. A separate simulated gauge gave **80.11 N/m**. The scoring target was **80.31 N/m**.
+
+```sh
+python examples/arena/blind_trial.py --replay examples/arena/closed-trial.json
+python examples/arena/blind_trial.py --out new-trial.json
+```
+
+The first command reconstructs the decisions and gauge reading. The second runs a fresh hidden case and releases its answer after submission. The policy is blinded. The machine running this example also controls the simulator.
 
 ## Does adaptive design help?
 
-The [technical report](docs/RESEARCH.md) includes **5,400 paired synthetic trials**, nine policies, four regimes, equal acquisition budgets, a learned surrogate, calibration/cost ablations and confidence intervals. Data and weights are retained in [benchmarks/release-0.1.0](benchmarks/release-0.1.0).
+The answer depends on what changes. These are **exact diagnoses in simulation**. Every procedure had the same 60-second cap.
 
-| Nominal simulated protocol | Stiffness relative RMSE |
-|---|---:|
-| Uniform video | 3.09% |
-| Fixed gauge endpoints | 0.94% |
-| Exact target variance / cost | 0.89% |
-| Learned acquisition surrogate | 0.88% |
+| Test | Result | Interpretation |
+| --- | --- | --- |
+| 1,100 held-out combinations | Contrast **1,087** · fixed **1,084** | No clear advantage. The paired interval includes zero. |
+| 1,800 cases with drift or load memory | Bracket **1,711** · contrast **740** | Repeating zero and fitting time and load history helped under the tested law. |
+| 600 stable controls | Bracket **576** · contrast **598** | Modeling extra effects cost accuracy here. |
+| 800 cases with both effects present | Bracket identified both in **489** | A general sensor alarm can miss which effects are active. |
 
-Adaptive design beats uniform video largely by choosing a more precise, better-calibrated modality. Its nominal advantage over fixed gauge endpoints is statistically uncertain. The learned model is slower and adds no demonstrated practical benefit, so it does not replace the cheap exact calculation.
-
-Ignoring calibration cuts nominal interval coverage to **60.7%**. Unmodeled drift cuts exact-design coverage to **34%**. A wrong linear model produces roughly **24% error and zero coverage** in the nonlinear stress test. These failures are part of the release.
-
-![Benchmark error under nominal and violated assumptions, all simulated](benchmarks/release-0.1.0/error_by_regime.png)
-
-## Reopenable stiffness sessions
-
-For file-based stiffness observations, keep an immutable history of batches and shared calibration revisions:
+The [results and raw readings](benchmarks/spring-v1) include other baselines, wrong confident decisions, interval coverage, cost and one interrupted run. [The paper](paper/spring-diagnosis.pdf) explains the design. [LaTeX source](paper/main.tex) · [Submission archive](paper/spring-diagnosis-arxiv.tar.gz) · [Rebuild instructions](paper/README.md)
 
 ```sh
-instrumentzero session start spec.json --out session-0.json
-instrumentzero session append session-0.json initial.csv --label 'Initial observations' --out session-1.json
-instrumentzero session append session-1.json followup.json --label 'Follow-up' --out session-2.json
-instrumentzero session calibrate session-2.json calibration.json --basis "Describe this revision’s calibration basis" --out session-3.json
-instrumentzero session review session-3.json --export session-export.json
-instrumentzero session review session-export.json
+python scripts/check_spring.py
 ```
 
-Every output must be a fresh path. JSON or CSV observation batches and JSON calibration files are embedded as exact source bytes with labels and hashes. Review recomputes each historical observation prefix with the calibration in force at that revision; earlier inputs and estimates are not rewritten. Each calibration revision uses its own `--basis`; if omitted, its basis explicitly says no revision-specific certificate is verified. The comparison reports changes and existing model diagnostics, not a causal or physical-accuracy claim. Refused analyses remain visible. Export contains the complete session and a review; reopening recomputes instead of trusting saved results. Checksums detect changes but do not authenticate input, calibration values are user-declared, and no sensor or physical action is started. This session workflow currently supports stiffness; the existing separate acoustic commands remain available.
+This check needs only the Python standard library. It reads the retained measurements without running the policies. [Full policy replay](benchmarks/spring-v1#check-the-numbers) regenerates the decisions.
+
+## From an ordinary question to a measurement
+
+**Do two instruments agree?** A [recorded force comparison](docs/arena/RECORDED.md) holds back 100 consecutive force readings. The prediction error is **0.236 N RMSE** under the fitted clock. Shifting assumed sensor times by one second can change the alarm. The cause stays unresolved.
+
+```sh
+instrumentzero arena replay --data-dir data --out recorded.json
+instrumentzero arena verify recorded.json
+```
+
+The recording comes from [Dera, Konopacka and Jarząbek](https://doi.org/10.17632/syjkdyzmxj.1). The [original data and license](data/nickel-sensor) are included. Software-injected faults are separate from the recorded observations.
+
+## InstrumentZero Edge · v0.3.0 simulation studio
+
+[Explore a decaying vibration](docs/WORKFLOWS.md#instrumentzero-edge--v030-simulation-studio), compare three signal-processing placements and export executable C99 source. The [simulation walkthrough](assets/edge-simulation/instrumentzero-simulation-walkthrough.mp4) shows the workflow. Edge simulation requires a C99 compiler.
+
+<a name="the-compiler"></a>
+<a name="cli-and-python"></a>
+<a name="reopenable-stiffness-sessions"></a>
+
+[Measurement compiler](docs/WORKFLOWS.md#the-compiler) · [CLI and Python](docs/WORKFLOWS.md#cli-and-python) · [Reopenable stiffness sessions](docs/WORKFLOWS.md#reopenable-stiffness-sessions)
 
 ## Reproduce and contribute
 
-The [data inventory](docs/DATA.md) separates unchanged source files, conversions and assumptions. Authentic sources include a CC0 microphone recording, NIST load-cell observations, and Dera et al.’s CC BY force-sensor observations. None was collected live by InstrumentZero. Published coefficient agreement is a numerical check; held-out reference observations have narrower independence than a new calibrated laboratory experiment.
-
-```sh
-python -m pip install -e '.[dev]'
-python -m pytest -q
-python data/reproduce.py
-python data/calibrated-v2/verify.py
-node --test tests/browser-acquisition.mjs
-python scripts/validate_acquisition.py --output examples/my-acquisition-check
-python scripts/validate_acoustic.py --trials 100 --output examples/my-acoustic-check
-python scripts/validate_calibrated.py --output examples/my-ptb-check
-python scripts/validate_real.py --output examples/my-validation
-python scripts/benchmark.py --trials 150 --training-states 1500 --output benchmarks/my-run
-```
-
-Use fresh evaluation output directories. See [contribution opportunities](CONTRIBUTING.md), [release notes](CHANGELOG.md), [research foundations](docs/FOUNDATIONS.md), and [security boundaries](SECURITY.md).
-
-Code is **MIT**. Data and the retained paper have separate terms in [the data documentation](docs/DATA.md). InstrumentZero builds on NumPy/SciPy and established experimental-design research. It does not claim to invent Bayesian design, learned sequential policies or general autonomous science.
-
+- [Measurement Lab](docs/WORKFLOWS.md) covers stiffness, the recorded tuning fork, calibration revisions and the earlier 5,400-trial design study.
+- [Contributing](CONTRIBUTING.md) covers tests, how to add a policy and how to report a failure. [Scientific checks](https://github.com/nazeeh111/InstrumentZero/actions/workflows/ci.yml) run on Python 3.11 and 3.13.
+- [MIT code license](LICENSE) · [Data terms](docs/DATA.md) · [Citation](CITATION.cff) · [Security](SECURITY.md) · [Changelog](CHANGELOG.md)

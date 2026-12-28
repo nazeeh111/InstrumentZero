@@ -1,0 +1,847 @@
+{
+  "schema": "instrumentzero.diagnostic-trial/1",
+  "trial": {
+    "session": "dz3QzK_fA6qsy-ZvjLe1HlUO-82MXMqf",
+    "phase": "final",
+    "status": "finished",
+    "attempts": 9,
+    "source_kind": "simulation",
+    "budget_s": 60,
+    "spent_s": 58,
+    "remaining_s": 2,
+    "actions": [
+      {
+        "label": "Zero load",
+        "cost_s": 5,
+        "force_n": 0.0,
+        "sigma_mm": 0.04,
+        "description": "Check the unloaded optical origin.",
+        "id": "zero",
+        "available": false
+      },
+      {
+        "label": "Low load",
+        "cost_s": 5,
+        "force_n": 0.2,
+        "sigma_mm": 0.04,
+        "description": "Read the optical scale at a quarter of full load.",
+        "id": "low",
+        "available": false
+      },
+      {
+        "label": "Half load",
+        "cost_s": 5,
+        "force_n": 0.4,
+        "sigma_mm": 0.04,
+        "description": "Test the midpoint against the endpoint line.",
+        "id": "mid",
+        "available": false
+      },
+      {
+        "label": "Full load",
+        "cost_s": 6,
+        "force_n": 0.8,
+        "sigma_mm": 0.04,
+        "description": "Read the loaded arm and mount together.",
+        "id": "high",
+        "available": false
+      },
+      {
+        "label": "Check scale",
+        "cost_s": 8,
+        "force_n": null,
+        "sigma_mm": 0.03,
+        "description": "Read a rigid 10 mm optical standard.",
+        "id": "calibrate",
+        "available": false
+      },
+      {
+        "label": "Spring gauge",
+        "cost_s": 11,
+        "force_n": 0.8,
+        "sigma_mm": 0.035,
+        "description": "Measure spring travel relative to the pivot independently.",
+        "id": "reference",
+        "available": false
+      },
+      {
+        "label": "Mount gauge",
+        "cost_s": 9,
+        "force_n": 0.8,
+        "sigma_mm": 0.025,
+        "description": "Measure support motion independently of the spring.",
+        "id": "mount",
+        "available": false
+      },
+      {
+        "label": "Revise model",
+        "cost_s": 4,
+        "force_n": null,
+        "sigma_mm": null,
+        "description": "Allow a quadratic response and refit all observations.",
+        "id": "revise",
+        "available": false
+      }
+    ],
+    "records": [
+      {
+        "action": "zero",
+        "force_n": 0.0,
+        "cost_s": 5,
+        "end_s": 5,
+        "value_mm": 0.10053187473182168,
+        "sigma_mm": 0.04,
+        "raw_mm": [
+          0.2018842368733469,
+          0.02887510184303653,
+          0.10285940727006565,
+          0.06850875294083762
+        ],
+        "calibration_version": "sim-arc-v1"
+      },
+      {
+        "action": "high",
+        "force_n": 0.8,
+        "cost_s": 6,
+        "end_s": 11,
+        "value_mm": 11.561194474399473,
+        "sigma_mm": 0.04,
+        "raw_mm": [
+          11.52773877690431,
+          11.637496727164503,
+          11.445468448191287,
+          11.634073945337793
+        ],
+        "calibration_version": "sim-arc-v1"
+      },
+      {
+        "action": "zero",
+        "force_n": 0.0,
+        "cost_s": 5,
+        "end_s": 16,
+        "value_mm": 0.10951416059152945,
+        "sigma_mm": 0.04,
+        "raw_mm": [
+          0.11302964623079681,
+          0.1493289643618017,
+          0.09458113796935592,
+          0.08111689380416334
+        ],
+        "calibration_version": "sim-arc-v1"
+      },
+      {
+        "action": "mid",
+        "force_n": 0.4,
+        "cost_s": 5,
+        "end_s": 21,
+        "value_mm": 6.217966258911261,
+        "sigma_mm": 0.04,
+        "raw_mm": [
+          6.200791239147182,
+          6.310953760491826,
+          6.211829672900174,
+          6.148290363105864
+        ],
+        "calibration_version": "sim-arc-v1"
+      },
+      {
+        "action": "mount",
+        "force_n": 0.8,
+        "cost_s": 9,
+        "end_s": 30,
+        "value_mm": 1.9931584057135339,
+        "sigma_mm": 0.025,
+        "raw_mm": [
+          1.950817601691385,
+          2.09530404639007,
+          1.9284692618075834,
+          1.998042712965097
+        ],
+        "calibration_version": "sim-arc-v1"
+      },
+      {
+        "action": "reference",
+        "force_n": 0.8,
+        "cost_s": 11,
+        "end_s": 41,
+        "value_mm": 8.879228500425015,
+        "sigma_mm": 0.035,
+        "raw_mm": [
+          8.914762733312923,
+          8.780503288580421,
+          8.857161012590343,
+          8.964486967216374
+        ],
+        "calibration_version": "sim-arc-v1"
+      },
+      {
+        "action": "calibrate",
+        "force_n": null,
+        "cost_s": 8,
+        "end_s": 49,
+        "value_mm": 10.834601781212214,
+        "sigma_mm": 0.03,
+        "raw_mm": [
+          10.801095538932566,
+          10.838513053712557,
+          10.839558873679128,
+          10.859239658524606
+        ],
+        "calibration_version": "sim-arc-v1"
+      },
+      {
+        "action": "zero",
+        "force_n": 0.0,
+        "cost_s": 5,
+        "end_s": 54,
+        "value_mm": 0.1921044712996084,
+        "sigma_mm": 0.04,
+        "raw_mm": [
+          0.2377421882096907,
+          0.23833344282623,
+          0.1608348148734049,
+          0.1315074392891079
+        ],
+        "calibration_version": "sim-arc-v1"
+      },
+      {
+        "action": "revise",
+        "force_n": null,
+        "cost_s": 4,
+        "end_s": 58,
+        "value_mm": null,
+        "sigma_mm": null,
+        "raw_mm": [],
+        "calibration_version": "sim-arc-v1"
+      }
+    ],
+    "pending": null,
+    "job": null,
+    "submission": {
+      "confidence": 0.9422651742659519,
+      "diagnosis": "sensor+mount+model",
+      "interval_n_m": [
+        78.74798019793549,
+        80.54098002929688
+      ],
+      "stiffness_n_m": 79.94263581928348
+    },
+    "result": {
+      "truth": "sensor+mount+model",
+      "stiffness_n_m": 80.30981106646199,
+      "explanation": "The optical zero and scale shifted. The moving support contributed extra travel. A quadratic term changed the force response. The optical readout depends on elapsed time.",
+      "source_kind": "simulation",
+      "reference": {
+        "source_kind": "simulated independent readout",
+        "force_n": [
+          0.0,
+          0.2,
+          0.4
+        ],
+        "raw_mm": [
+          [
+            -0.006388155609407366,
+            -0.010076485080042372,
+            -0.009083492123965505,
+            -0.005794903286151488
+          ],
+          [
+            2.411364731262014,
+            2.4112523292251042,
+            2.4121833042973395,
+            2.418176468275617
+          ],
+          [
+            4.678048164378036,
+            4.688170400240433,
+            4.682322975266302,
+            4.685182121542828
+          ]
+        ],
+        "stiffness_n_m": 80.11130352433523,
+        "compliance_se_mm_n": 0.05099019513592784
+      },
+      "correct": true,
+      "false_confident": false,
+      "relative_error": 0.004571984945583363,
+      "interval_covered": true,
+      "relative_width": 0.022326037224487456,
+      "interval_loss": 0.022326037224487456,
+      "score": 98.527452
+    },
+    "generator": {
+      "seed": 1855864520,
+      "kind": "mixed",
+      "version": "sim-arc-v1"
+    }
+  },
+  "calibration": {
+    "expires": 1798453452.998231,
+    "valid_from": 1798449851.998231,
+    "version": "sim-arc-v1"
+  },
+  "reset": {
+    "at": 1798449852.998231,
+    "return_mm": -0.0025903901621700375,
+    "span_mm": 10.000528578486904,
+    "zero_mm": -0.006287363845152223
+  },
+  "jobs": [
+    {
+      "sid": "dz3QzK_fA6qsy-ZvjLe1HlUO-82MXMqf",
+      "key": "step-1",
+      "action": "zero",
+      "cost_s": 5,
+      "status": "completed",
+      "queued_at": 1798449887.493102,
+      "started_at": 1798449888.024852,
+      "ended_at": 1798449888.027392,
+      "version": "sim-arc-v1",
+      "observed_version": "sim-arc-v1",
+      "record": {
+        "action": "zero",
+        "calibration_version": "sim-arc-v1",
+        "cost_s": 5,
+        "end_s": 5,
+        "force_n": 0.0,
+        "raw_mm": [
+          0.2018842368733469,
+          0.02887510184303653,
+          0.10285940727006565,
+          0.06850875294083762
+        ],
+        "sigma_mm": 0.04,
+        "value_mm": 0.10053187473182168
+      }
+    },
+    {
+      "sid": "dz3QzK_fA6qsy-ZvjLe1HlUO-82MXMqf",
+      "key": "step-2",
+      "action": "high",
+      "cost_s": 6,
+      "status": "completed",
+      "queued_at": 1798449888.029973,
+      "started_at": 1798449888.031817,
+      "ended_at": 1798449888.0342479,
+      "version": "sim-arc-v1",
+      "observed_version": "sim-arc-v1",
+      "record": {
+        "action": "high",
+        "calibration_version": "sim-arc-v1",
+        "cost_s": 6,
+        "end_s": 11,
+        "force_n": 0.8,
+        "raw_mm": [
+          11.52773877690431,
+          11.637496727164503,
+          11.445468448191287,
+          11.634073945337793
+        ],
+        "sigma_mm": 0.04,
+        "value_mm": 11.561194474399473
+      }
+    },
+    {
+      "sid": "dz3QzK_fA6qsy-ZvjLe1HlUO-82MXMqf",
+      "key": "step-3",
+      "action": "zero",
+      "cost_s": 5,
+      "status": "completed",
+      "queued_at": 1798449888.036853,
+      "started_at": 1798449888.0423129,
+      "ended_at": 1798449888.045482,
+      "version": "sim-arc-v1",
+      "observed_version": "sim-arc-v1",
+      "record": {
+        "action": "zero",
+        "calibration_version": "sim-arc-v1",
+        "cost_s": 5,
+        "end_s": 16,
+        "force_n": 0.0,
+        "raw_mm": [
+          0.11302964623079681,
+          0.1493289643618017,
+          0.09458113796935592,
+          0.08111689380416334
+        ],
+        "sigma_mm": 0.04,
+        "value_mm": 0.10951416059152945
+      }
+    },
+    {
+      "sid": "dz3QzK_fA6qsy-ZvjLe1HlUO-82MXMqf",
+      "key": "step-4",
+      "action": "mid",
+      "cost_s": 5,
+      "status": "completed",
+      "queued_at": 1798449888.052216,
+      "started_at": 1798449888.058186,
+      "ended_at": 1798449888.062009,
+      "version": "sim-arc-v1",
+      "observed_version": "sim-arc-v1",
+      "record": {
+        "action": "mid",
+        "calibration_version": "sim-arc-v1",
+        "cost_s": 5,
+        "end_s": 21,
+        "force_n": 0.4,
+        "raw_mm": [
+          6.200791239147182,
+          6.310953760491826,
+          6.211829672900174,
+          6.148290363105864
+        ],
+        "sigma_mm": 0.04,
+        "value_mm": 6.217966258911261
+      }
+    },
+    {
+      "sid": "dz3QzK_fA6qsy-ZvjLe1HlUO-82MXMqf",
+      "key": "step-5",
+      "action": "mount",
+      "cost_s": 9,
+      "status": "completed",
+      "queued_at": 1798449888.068073,
+      "started_at": 1798449888.071012,
+      "ended_at": 1798449888.075534,
+      "version": "sim-arc-v1",
+      "observed_version": "sim-arc-v1",
+      "record": {
+        "action": "mount",
+        "calibration_version": "sim-arc-v1",
+        "cost_s": 9,
+        "end_s": 30,
+        "force_n": 0.8,
+        "raw_mm": [
+          1.950817601691385,
+          2.09530404639007,
+          1.9284692618075834,
+          1.998042712965097
+        ],
+        "sigma_mm": 0.025,
+        "value_mm": 1.9931584057135339
+      }
+    },
+    {
+      "sid": "dz3QzK_fA6qsy-ZvjLe1HlUO-82MXMqf",
+      "key": "step-6",
+      "action": "reference",
+      "cost_s": 11,
+      "status": "completed",
+      "queued_at": 1798449888.083286,
+      "started_at": 1798449888.086071,
+      "ended_at": 1798449888.089101,
+      "version": "sim-arc-v1",
+      "observed_version": "sim-arc-v1",
+      "record": {
+        "action": "reference",
+        "calibration_version": "sim-arc-v1",
+        "cost_s": 11,
+        "end_s": 41,
+        "force_n": 0.8,
+        "raw_mm": [
+          8.914762733312923,
+          8.780503288580421,
+          8.857161012590343,
+          8.964486967216374
+        ],
+        "sigma_mm": 0.035,
+        "value_mm": 8.879228500425015
+      }
+    },
+    {
+      "sid": "dz3QzK_fA6qsy-ZvjLe1HlUO-82MXMqf",
+      "key": "step-7",
+      "action": "calibrate",
+      "cost_s": 8,
+      "status": "completed",
+      "queued_at": 1798449888.094008,
+      "started_at": 1798449888.0990531,
+      "ended_at": 1798449888.1025112,
+      "version": "sim-arc-v1",
+      "observed_version": "sim-arc-v1",
+      "record": {
+        "action": "calibrate",
+        "calibration_version": "sim-arc-v1",
+        "cost_s": 8,
+        "end_s": 49,
+        "force_n": null,
+        "raw_mm": [
+          10.801095538932566,
+          10.838513053712557,
+          10.839558873679128,
+          10.859239658524606
+        ],
+        "sigma_mm": 0.03,
+        "value_mm": 10.834601781212214
+      }
+    },
+    {
+      "sid": "dz3QzK_fA6qsy-ZvjLe1HlUO-82MXMqf",
+      "key": "step-8",
+      "action": "zero",
+      "cost_s": 5,
+      "status": "completed",
+      "queued_at": 1798449888.1065469,
+      "started_at": 1798449888.113622,
+      "ended_at": 1798449888.116904,
+      "version": "sim-arc-v1",
+      "observed_version": "sim-arc-v1",
+      "record": {
+        "action": "zero",
+        "calibration_version": "sim-arc-v1",
+        "cost_s": 5,
+        "end_s": 54,
+        "force_n": 0.0,
+        "raw_mm": [
+          0.2377421882096907,
+          0.23833344282623,
+          0.1608348148734049,
+          0.1315074392891079
+        ],
+        "sigma_mm": 0.04,
+        "value_mm": 0.1921044712996084
+      }
+    },
+    {
+      "sid": "dz3QzK_fA6qsy-ZvjLe1HlUO-82MXMqf",
+      "key": "step-9",
+      "action": "revise",
+      "cost_s": 4,
+      "status": "completed",
+      "queued_at": 1798449889.0048242,
+      "started_at": 1798449889.011009,
+      "ended_at": 1798449889.0149708,
+      "version": "sim-arc-v1",
+      "observed_version": "sim-arc-v1",
+      "record": {
+        "action": "revise",
+        "calibration_version": "sim-arc-v1",
+        "cost_s": 4,
+        "end_s": 58,
+        "force_n": null,
+        "raw_mm": [],
+        "sigma_mm": null,
+        "value_mm": null
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": 1,
+      "sid": "dz3QzK_fA6qsy-ZvjLe1HlUO-82MXMqf",
+      "key": null,
+      "event": "started",
+      "at": 1798449852.99935,
+      "detail": {
+        "phase": "final",
+        "reset": {
+          "at": 1798449852.998231,
+          "return_mm": -0.0025903901621700375,
+          "span_mm": 10.000528578486904,
+          "zero_mm": -0.006287363845152223
+        },
+        "version": "sim-arc-v1"
+      }
+    },
+    {
+      "id": 2,
+      "sid": "dz3QzK_fA6qsy-ZvjLe1HlUO-82MXMqf",
+      "key": "step-1",
+      "event": "queued",
+      "at": 1798449887.493102,
+      "detail": {
+        "action": "zero",
+        "cost_s": 5
+      }
+    },
+    {
+      "id": 3,
+      "sid": "dz3QzK_fA6qsy-ZvjLe1HlUO-82MXMqf",
+      "key": "step-1",
+      "event": "running",
+      "at": 1798449888.024852,
+      "detail": {
+        "version": "sim-arc-v1"
+      }
+    },
+    {
+      "id": 4,
+      "sid": "dz3QzK_fA6qsy-ZvjLe1HlUO-82MXMqf",
+      "key": "step-1",
+      "event": "completed",
+      "at": 1798449888.027392,
+      "detail": {
+        "matched": true,
+        "version": "sim-arc-v1"
+      }
+    },
+    {
+      "id": 5,
+      "sid": "dz3QzK_fA6qsy-ZvjLe1HlUO-82MXMqf",
+      "key": "step-2",
+      "event": "queued",
+      "at": 1798449888.029973,
+      "detail": {
+        "action": "high",
+        "cost_s": 6
+      }
+    },
+    {
+      "id": 6,
+      "sid": "dz3QzK_fA6qsy-ZvjLe1HlUO-82MXMqf",
+      "key": "step-2",
+      "event": "running",
+      "at": 1798449888.031817,
+      "detail": {
+        "version": "sim-arc-v1"
+      }
+    },
+    {
+      "id": 7,
+      "sid": "dz3QzK_fA6qsy-ZvjLe1HlUO-82MXMqf",
+      "key": "step-2",
+      "event": "completed",
+      "at": 1798449888.0342479,
+      "detail": {
+        "matched": true,
+        "version": "sim-arc-v1"
+      }
+    },
+    {
+      "id": 8,
+      "sid": "dz3QzK_fA6qsy-ZvjLe1HlUO-82MXMqf",
+      "key": "step-3",
+      "event": "queued",
+      "at": 1798449888.036853,
+      "detail": {
+        "action": "zero",
+        "cost_s": 5
+      }
+    },
+    {
+      "id": 9,
+      "sid": "dz3QzK_fA6qsy-ZvjLe1HlUO-82MXMqf",
+      "key": "step-3",
+      "event": "running",
+      "at": 1798449888.0423129,
+      "detail": {
+        "version": "sim-arc-v1"
+      }
+    },
+    {
+      "id": 10,
+      "sid": "dz3QzK_fA6qsy-ZvjLe1HlUO-82MXMqf",
+      "key": "step-3",
+      "event": "completed",
+      "at": 1798449888.045482,
+      "detail": {
+        "matched": true,
+        "version": "sim-arc-v1"
+      }
+    },
+    {
+      "id": 11,
+      "sid": "dz3QzK_fA6qsy-ZvjLe1HlUO-82MXMqf",
+      "key": "step-4",
+      "event": "queued",
+      "at": 1798449888.052216,
+      "detail": {
+        "action": "mid",
+        "cost_s": 5
+      }
+    },
+    {
+      "id": 12,
+      "sid": "dz3QzK_fA6qsy-ZvjLe1HlUO-82MXMqf",
+      "key": "step-4",
+      "event": "running",
+      "at": 1798449888.058186,
+      "detail": {
+        "version": "sim-arc-v1"
+      }
+    },
+    {
+      "id": 13,
+      "sid": "dz3QzK_fA6qsy-ZvjLe1HlUO-82MXMqf",
+      "key": "step-4",
+      "event": "completed",
+      "at": 1798449888.062009,
+      "detail": {
+        "matched": true,
+        "version": "sim-arc-v1"
+      }
+    },
+    {
+      "id": 14,
+      "sid": "dz3QzK_fA6qsy-ZvjLe1HlUO-82MXMqf",
+      "key": "step-5",
+      "event": "queued",
+      "at": 1798449888.068073,
+      "detail": {
+        "action": "mount",
+        "cost_s": 9
+      }
+    },
+    {
+      "id": 15,
+      "sid": "dz3QzK_fA6qsy-ZvjLe1HlUO-82MXMqf",
+      "key": "step-5",
+      "event": "running",
+      "at": 1798449888.071012,
+      "detail": {
+        "version": "sim-arc-v1"
+      }
+    },
+    {
+      "id": 16,
+      "sid": "dz3QzK_fA6qsy-ZvjLe1HlUO-82MXMqf",
+      "key": "step-5",
+      "event": "completed",
+      "at": 1798449888.075534,
+      "detail": {
+        "matched": true,
+        "version": "sim-arc-v1"
+      }
+    },
+    {
+      "id": 17,
+      "sid": "dz3QzK_fA6qsy-ZvjLe1HlUO-82MXMqf",
+      "key": "step-6",
+      "event": "queued",
+      "at": 1798449888.083286,
+      "detail": {
+        "action": "reference",
+        "cost_s": 11
+      }
+    },
+    {
+      "id": 18,
+      "sid": "dz3QzK_fA6qsy-ZvjLe1HlUO-82MXMqf",
+      "key": "step-6",
+      "event": "running",
+      "at": 1798449888.086071,
+      "detail": {
+        "version": "sim-arc-v1"
+      }
+    },
+    {
+      "id": 19,
+      "sid": "dz3QzK_fA6qsy-ZvjLe1HlUO-82MXMqf",
+      "key": "step-6",
+      "event": "completed",
+      "at": 1798449888.089101,
+      "detail": {
+        "matched": true,
+        "version": "sim-arc-v1"
+      }
+    },
+    {
+      "id": 20,
+      "sid": "dz3QzK_fA6qsy-ZvjLe1HlUO-82MXMqf",
+      "key": "step-7",
+      "event": "queued",
+      "at": 1798449888.094008,
+      "detail": {
+        "action": "calibrate",
+        "cost_s": 8
+      }
+    },
+    {
+      "id": 21,
+      "sid": "dz3QzK_fA6qsy-ZvjLe1HlUO-82MXMqf",
+      "key": "step-7",
+      "event": "running",
+      "at": 1798449888.0990531,
+      "detail": {
+        "version": "sim-arc-v1"
+      }
+    },
+    {
+      "id": 22,
+      "sid": "dz3QzK_fA6qsy-ZvjLe1HlUO-82MXMqf",
+      "key": "step-7",
+      "event": "completed",
+      "at": 1798449888.1025112,
+      "detail": {
+        "matched": true,
+        "version": "sim-arc-v1"
+      }
+    },
+    {
+      "id": 23,
+      "sid": "dz3QzK_fA6qsy-ZvjLe1HlUO-82MXMqf",
+      "key": "step-8",
+      "event": "queued",
+      "at": 1798449888.1065469,
+      "detail": {
+        "action": "zero",
+        "cost_s": 5
+      }
+    },
+    {
+      "id": 24,
+      "sid": "dz3QzK_fA6qsy-ZvjLe1HlUO-82MXMqf",
+      "key": "step-8",
+      "event": "running",
+      "at": 1798449888.113622,
+      "detail": {
+        "version": "sim-arc-v1"
+      }
+    },
+    {
+      "id": 25,
+      "sid": "dz3QzK_fA6qsy-ZvjLe1HlUO-82MXMqf",
+      "key": "step-8",
+      "event": "completed",
+      "at": 1798449888.116904,
+      "detail": {
+        "matched": true,
+        "version": "sim-arc-v1"
+      }
+    },
+    {
+      "id": 26,
+      "sid": "dz3QzK_fA6qsy-ZvjLe1HlUO-82MXMqf",
+      "key": "step-9",
+      "event": "queued",
+      "at": 1798449889.0048242,
+      "detail": {
+        "action": "revise",
+        "cost_s": 4
+      }
+    },
+    {
+      "id": 27,
+      "sid": "dz3QzK_fA6qsy-ZvjLe1HlUO-82MXMqf",
+      "key": "step-9",
+      "event": "running",
+      "at": 1798449889.011009,
+      "detail": {
+        "version": "sim-arc-v1"
+      }
+    },
+    {
+      "id": 28,
+      "sid": "dz3QzK_fA6qsy-ZvjLe1HlUO-82MXMqf",
+      "key": "step-9",
+      "event": "completed",
+      "at": 1798449889.0149708,
+      "detail": {
+        "matched": true,
+        "version": "sim-arc-v1"
+      }
+    },
+    {
+      "id": 29,
+      "sid": "dz3QzK_fA6qsy-ZvjLe1HlUO-82MXMqf",
+      "key": null,
+      "event": "finished",
+      "at": 1798449889.052877,
+      "detail": {
+        "reason": null
+      }
+    }
+  ],
+  "elapsed_s": 36.053526878356934
+}

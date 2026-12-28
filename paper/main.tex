@@ -1,0 +1,678 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs}
+\usepackage[margin=26mm,headheight=14pt,footskip=12mm]{geometry}
+\usepackage{xcolor}
+\definecolor{link}{RGB}{12,70,92}
+\usepackage[colorlinks,allcolors=link,pdfauthor={Nazeeh Abdul-Hadi},
+  pdftitle={Separating spring compliance from support motion and optical drift under a measurement budget}]{hyperref}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\dataurl}{https://github.com/nazeeh111/InstrumentZero/tree/98d99d3df29c880a6a547cbd2dbf988c2159b3cb}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{2.5pt}
+\setlength{\abovecaptionskip}{2pt}
+\setlength{\belowcaptionskip}{5pt}
+\setlength{\emergencystretch}{1em}
+\renewcommand{\arraystretch}{1.13}
+\raggedbottom
+\title{\Large\bfseries Separating spring compliance from support motion\\
+and optical drift under a measurement budget}
+\author{Nazeeh Abdul-Hadi}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1em}
+\begin{abstract}
+An optical displacement curve can be identical for a softer spring and
+a more compliant support. We study what a sequential experiment can
+learn when it may spend 60 simulated seconds on loads, a standard,
+differential gauges and model revision. Across 1,100 withheld combinations
+of changes, an adaptive contrast policy made 1,087 exact diagnoses and
+a fixed schedule made 1,084. The paired difference was inconclusive.
+Introducing time drift exposed confident failures. In a new simulation,
+a procedure that repeated unloaded readings and modeled the previous
+load recovered 1,711 of 1,800 dynamic cases, compared with 740 for the
+earlier policy. It lost accuracy on stable cases. A separate balanced
+test gave 89.50\% and 89.28\% balanced accuracy for the two optical
+effects. With both present, it detected both only 489 times in 800.
+A constrained mechanical simulation and a recorded force comparison
+illustrate two further ambiguities, force direction and clock alignment.
+All policy comparisons use simulated measurements. The recording
+supports a discrepancy check on a different instrument.
+\end{abstract}
+
+\section{What would break the tie?}
+
+Suppose a force of 0.8~N gives 12~mm of travel. The spring might move
+11.2~mm and the support 0.8~mm. Alternatively the two motions might
+be 10 and 2~mm. If both motions are linear in force, every optical
+load agrees in the two cases. An extra load can narrow the uncertainty
+in the total motion while leaving its partition completely unknown.
+A gauge at the support would instead predict readings 1.2~mm apart.
+
+This example connects two design objectives. Discrimination experiments
+seek observations on which rival explanations disagree
+\cite{atkinson}. Bayesian design also accommodates uncertainty about
+parameters and the cost of information~\cite{chaloner}. Here the action
+menu is finite, several faults may coexist, and a diagnosis can be
+withheld. We ask when measurement choice improves a decision, what
+fails when the readout depends on past loads, and how well the causes
+of that dependence can be separated.
+
+The studies are sequential. The first comparison motivated a new
+procedure. A limitation of its endpoint motivated a third test of
+individual effects. We report the original comparison, the adaptation
+and its costs separately. The mechanical and recorded examples delimit
+what the answers mean.
+
+\newpage
+\section{A spring, a moving base and an optical scale}
+\label{sec:rig}
+
+A torsional spring drives a 40~mm arm in a horizontal plane. Let $F$
+be force in N, $C$ arc compliance in mm/N, $M$ support compliance in
+mm/N, $b$ optical offset in mm, $g>0$ the optical gain and $Q$ a
+quadratic coefficient in mm/N$^2$. The target is the small-angle
+equivalent tip stiffness $k=1000/C$ in N/m. Our working response is
+\begin{equation}
+ s(F)=CF+QF^2,\qquad y(F)=b+g\{s(F)+MF\}+\epsilon .
+ \label{eq:response}
+\end{equation}
+The encoder measures arc length. The nominal spring has $C=12.5$ and
+$k=80$. Nominal support compliance is $M=1$. Each acquisition returns
+the mean of four independent Gaussian samples, each with twice the
+standard deviation of the mean given in Table~\ref{tab:menu}. Loads
+are exact. The costs and noise levels are design assumptions.
+
+\begin{table}[ht]
+\centering
+\caption{Available actions under the static law. The clock charges each
+repeat. Revision permits a wider curvature model without adding data.}
+\label{tab:menu}
+\small
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Action & Expected readout (mm) & SD (mm) & Seconds\\
+\midrule
+Optical at $0,0.2,0.4$~N & $\E[y(F)]$ & 0.040 & 5 each\\
+Optical at $0.8$~N & $\E[y(0.8)]$ & 0.040 & 6\\
+Rigid 10~mm standard & $b+10g$ & 0.030 & 8\\
+Base gauge & $0.8M$ & 0.025 & 9\\
+Spring gauge relative to pivot & $s(0.8)$ & 0.035 & 11\\
+Revise once & No readout & --- & 4\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{A structural ambiguity}
+
+With only optics and the standard, replacing $(C,M)$ by $(C+u,M-u)$
+preserves every observation law. In particular $(14,1)$ and $(12.5,2.5)$
+are indistinguishable when both gauges are unavailable. The same
+statement holds for an adaptive or randomized policy. At the first
+step it sees the same menu. Given equal past observations and actions,
+its next action has the same law, and conditional on that action so does
+the observation. Induction gives equal laws for stopped histories. With
+equal prior odds, any forced choice between these two worlds has success
+probability $1/2$. The benchmark asks for an unresolved decision.
+
+In the static family, a zero and a standard determine $b$ and $g$ without
+noise. Two distinct nonzero optical forces then determine $C+M$ and
+$Q$. Either differential gauge separates $C$ from $M$. A second gauge
+adds a check on the fitted law. We require full local rank for reporting
+stiffness. This conservative rule cannot certify the physical model.
+
+\subsection{A private reference}
+
+A separate simulated tangent fixture reads $s(F)$ plus a common unknown
+offset and fresh noise. For means $r_0,r_1,r_2$ at $0,0.2,0.4$~N with
+SD 0.004~mm, $\widehat C_r=(-3r_0+4r_1-r_2)/0.4$ cancels both offset
+and quadratic response. Its standard deviation is
+$0.004\sqrt{26}/0.4$~mm/N. This readout is hidden from policies. It
+shares the simulated spring law. The exact scoring target is latent $k$.
+
+\newpage
+\section{Choosing and interpreting measurements}
+
+\subsection{A common diagnostic fit}
+
+Four binary indicators represent a specimen change ($C$), a sensor
+change ($b,g$), a support change ($M$) and model inadequacy ($Q$).
+Each has independent prior probability 0.32. In the order $(b,C,M,Q,g)$
+all 16 Gaussian components have mean $\mu=(0,12.5,1,0,1)$. Each scale
+depends on the corresponding indicator as follows.
+\[
+\begin{array}{c|rrrrr}
+ &b&C&M&Q&g\\ \hline
+\text{baseline}&0.012&0.045&0.024&0.025&0.0015\\
+\text{changed}&0.22&2.2&1.7&2.8&0.085
+\end{array}
+\]
+For component $i$ let $D_i$ be the diagonal scale matrix and $R$ the
+noise covariance of released means. At each of five linearizations
+about $\theta$ with Jacobian $J$ of the response vector $f$, form
+\begin{align}
+ A&=R^{-1/2}JD_i,\qquad z=R^{-1/2}\{y-f(\theta)+J(\theta-\mu)\},\\
+ P&=I+A^\top A,\qquad \beta=P^{-1}A^\top z,\qquad
+ \theta_{\rm new}=\mu+D_i\beta .
+\end{align}
+We start at $\mu$ and reuse the original prior in every iteration. The
+local covariance is $D_iP^{-1}D_i$. For prior mass $\pi_i$ and final
+noise-weighted residual sum of squares $S_i$, the approximate weights are
+\begin{equation}
+ w_i\ \propto\ \pi_i |P|^{-1/2}\exp[-(S_i+\|\beta\|^2)/2].
+\end{equation}
+This is a local approximation for the multiplicative gain. It makes
+no guarantee of calibrated posterior probabilities.
+
+The fit with all scales broad screens for excess residuals using the
+upper tail of $\chi^2_{n-r}$ below 0.001, with $n$ observations and
+rank $r<n$. This is a sequential guard. The model requires revision
+when curvature mass reaches 0.5. Before revision, stiffness uses only
+the narrow-curvature mixture. We invert the compliance median and
+central 95\% quantiles, reversing endpoints. Rank deficiency, excess
+residuals, an unmet revision requirement or a nonpositive lower quantile
+precludes an estimate. Joint support below 0.65 withholds the cause
+set even when the stiffness interval is usable.
+
+\subsection{Diagnostic contrast}
+
+After zero, half load and full load, the policy ranks actions $a$ by
+\begin{equation}
+ \frac{2I_a+\sum_{i,j} w_iw_j\,m_{ij}H^2(p_i^a,p_j^a)
+       +0.18\,\Delta V_C(a)/V_C}{t_a}.
+ \label{eq:select}
+\end{equation}
+Here $I_a$ rewards a new independent direction, $m_{ij}$ counts disputed
+causes, $H^2(p,q)=1-\int\sqrt{pq}$ compares local Gaussian predictions,
+$\Delta V_C/V_C$ is fractional compliance variance reduction, and $t_a$
+is cost. The multipliers are heuristic. With rank at least four and
+curvature mass above 0.45 the joint adaptive procedures prioritize an
+affordable revision. This can precede a mandatory revision.
+
+\newpage
+\section{First study of changes held out of development}
+\label{sec:first}
+
+Development used 20 draws each of nominal, four single-change and
+missing-gauge cases. The primary block used all eleven subsets of
+two or more changes, with 100 new draws per subset. Policies received
+only released measurements and feasible actions. The investigators
+knew the generator. Common noise was indexed by base apparatus,
+action and occurrence. Within a draw, changing the order can therefore
+alter a history effect without introducing a different noise table.
+
+In baseline conditions, deviations in $C$, $M$, $b$ and $g$ were uniform
+about zero with half-widths 0.06, 0.03, 0.012 and 0.001. A specimen
+change displaced $C$ by 1.15 to 3.0 in magnitude. Support changes added
+0.75 to 2.35 to $M$. Sensor changes moved both offset and gain by
+magnitudes of 0.09 to 0.32 and 0.035 to 0.105, respectively. Model
+changes gave $|Q|$ between 1.4 and 3.8. Magnitudes were uniform in
+these ranges and signs equiprobable except for the support. These
+well-separated ranges simplify discrimination.
+
+\begin{table}[ht]
+\centering
+\caption{Withheld combinations, 1,100 cases per procedure. Exact counts
+include all cases. Errors at confidence at least 0.90 use only confident
+decisions. Coverage and relative root mean square error (RMSE) use only
+returned intervals and estimates. Time is mean simulated seconds.}
+\label{tab:standard}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Procedure & Exact & Error/confident & Covered/issued & RMSE & Time\\
+\midrule
+Contrast & 1,087 & 1/1,035 & 1,067/1,099 & 0.72\% & 57.97\\
+Without separation term & 1,082 & 1/1,027 & 1,066/1,098 & 0.72\% & 57.96\\
+Fixed, all channels & 1,084 & 0/974 & 1,071/1,097 & 1.00\% & 59.00\\
+Information gain & 1,092 & 0/1,026 & 1,059/1,098 & 0.81\% & 58.65\\
+Joint compliance variance & 1,017 & 1/967 & 999/1,031 & 0.74\% & 57.88\\
+Direct estimator & 1,099 & 0/817 & 1,051/1,099 & 1.30\% & 56.54\\
+Optical target variance & 0 & --- & --- & --- & 60.00\\
+Alternating endpoints & 0 & --- & --- & --- & 60.00\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The fixed schedule purchases zero, half, full, standard, spring gauge,
+base gauge, low, revision and full. Joint alternatives maximize Gaussian
+information or fractional compliance variance reduction per second.
+The original two-coordinate target selector uses optical offset and
+apparent compliance on the same grid. Like the endpoint schedule, it
+cannot meet the joint rank rule. Both abstained throughout. A separate
+direct estimator uses the midpoint and the sum of gauge readings to
+check curvature, with propagated errors and a heuristic margin for
+confidence. Its results compare complete procedures.
+
+The primary contrast versus fixed comparison had 15 wins, 12 losses
+and 1,073 ties. The two-sided conditional exact McNemar test under
+equiprobable discordance directions gave $p=0.701$ \cite{mcnemar}.
+The difference was $+0.27$ percentage points (95\% paired interval
+$-0.64$ to $+1.18$). We find no advantage on this endpoint.
+Intervals use 10,000 percentile bootstrap replicates, resampling paired
+apparatuses within strata \cite{efron}. Other comparisons are descriptive.
+All eight procedures abstained on the 100 visible missing-gauge cases,
+which are excluded from Table~\ref{tab:standard}.
+
+\newpage
+\section{Two ways for the static model to fail}
+
+\subsection{Force direction masquerading as curvature}
+
+Change only the direction of the force. For a mass $m=0.020$~kg on a
+rigid arm of length $L=0.040$~m, spring torque $-kL^2\theta$, viscous
+coefficient $c=1.2$~kg/s and a fixed laboratory force initially tangent
+to the arm, the angle obeys
+\begin{equation}
+ mL^2\ddot\theta+cL^2\dot\theta+kL^2\theta=FL\cos\theta .
+\end{equation}
+In this section arc length $s=L\theta$ is in metres in the equations.
+At equilibrium $ks=F\cos(s/L)$, hence
+\begin{equation}
+ s=\frac Fk-\frac{1}{2L^2}\left(\frac Fk\right)^3
+       +O\!\left(\frac{(F/k)^5}{L^4}\right).
+\end{equation}
+The first departure from a line is cubic even though the spring torque
+is linear in angle. The quadratic family can approximate this departure
+over positive forces. It cannot identify its origin.
+
+We integrate the step from rest with the RATTLE position and velocity
+constraints \cite{andersen}. Each conservative step is bracketed by
+exact drag half steps. With old unit radius $n$, tangent $u$ and
+post-kick velocity $v$, the tangent displacement is $a=\Delta t\,u^\top v$.
+The next point is $\sqrt{L^2-a^2}\,n+au$. After the second kick, velocity
+is projected onto the new tangent. The reported position is the
+one-second sample. A separate angular integration and the static root
+are reserved for numerical checks.
+
+\begin{table}[ht]
+\centering
+\caption{Maximum absolute arc difference from angular DOP853 over one
+second at $k=80$~N/m and $F=0.8$~N. The reference uses relative and
+absolute tolerances $10^{-12}$ and $10^{-14}$.}
+\label{tab:step}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Step (ms) & 2 & 1 & 0.5 & 0.25\\
+\midrule
+Maximum difference (mm) & 0.027349 & 0.006839 & 0.001709 & 0.000427\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At the 1~ms step the final arc is 9.706987~mm, within $10^{-8}$~mm
+of the static root, versus 10~mm for a tangential force. At forces
+$0,0.4,0.8$~N the second difference is $-0.216182$~mm. A linear support
+term cancels. We matched 100 cases each in nominal, specimen,
+sensor and support backgrounds. Fixed direction adds the model label
+because the force law changes despite $Q=0$. An alarm means that the
+submitted cause set contains this label. Revisions and residual
+rejections are counted separately.
+
+Contrast recovered 398/400 exact sets with tangent loading and 326/400
+with fixed direction. Model alarms rose from 1 to 332. Under fixed
+direction the alarm counts were 47/47 below 75~N/m, 266/300 from 75 to
+85~N/m and 19/53 above 85~N/m. Measuring force direction could test
+the geometric explanation.
+
+\subsection{The clock and the previous load}
+
+In a second stress block we crossed a static sensor change, a trend of
+$+0.20$~mm per simulated minute and an offset of $+0.18$~mm per newton
+of previous load. On the 300 trend-only cases contrast made just 59
+exact diagnoses. Of its 112 confident decisions, 68 were wrong. That
+failure motivated the follow-up.
+
+\newpage
+\section{Following the change within a trial}
+\label{sec:bracket}
+
+For optics and the rigid standard add $dt/60+hF_{\rm prev}$ to the mean,
+where $t$ is the simulated start time in seconds, $d$ is drift in mm per
+simulated minute and $h$ is memory in mm/N. The previous measured load
+starts at zero. The standard resets that load to zero. Revision advances
+the clock without changing it. Neither differential gauge has these
+optical offsets.
+
+The new \emph{bracket} schedule takes zero, full, zero, half, base gauge,
+spring gauge, standard and zero. Its unloaded means $z_0,z_{11},z_{49}$
+have previous loads $0,0.8,0$~N. Therefore the following contrasts
+eliminate the unknown intercept and separate the two effects.
+\begin{equation}
+ \widehat d=\frac{60}{49}(z_{49}-z_0),\qquad
+ \widehat h=\frac{z_{11}-z_0-(11/49)(z_{49}-z_0)}{0.8}.
+ \label{eq:zeros}
+\end{equation}
+The full fit uses 64 components by adding two indicators with independent
+prior probabilities 0.25 and narrow scales 0.005 in their respective
+units. Broad scales are 0.30 for $d$ and 0.25 for $h$. We require rank
+seven and group all sensor effects under one public label. At 54~s the
+procedure buys revision if curvature mass exceeds 0.25. Otherwise it
+stops on excess residuals or maximizes the sum of fractional variance
+reductions for $C,d,h$ per second over all affordable optical loads
+(0, 0.2, 0.4 or 0.8~N).
+
+\begin{table}[ht]
+\centering
+\caption{New signed dynamic variants, 1,800 per row. Column definitions
+follow Table~\ref{tab:standard}. The final row reuses the bracket
+observations and revision decision with the old static estimator.}
+\label{tab:dyn}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Procedure & Exact & Error/confident & Covered/issued & RMSE & Time\\
+\midrule
+Bracket & 1,711 & 0/1,503 & 1,747/1,785 & 0.38\% & 58.97\\
+Contrast & 740 & 239/874 & 1,030/1,179 & 1.25\% & 59.22\\
+Fixed & 481 & 166/537 & 765/825 & 0.39\% & 59.00\\
+Fixed, reordered & 1,008 & 222/893 & 1,435/1,665 & 2.90\% & 59.00\\
+Information gain & 675 & 176/672 & 825/1,037 & 1.28\% & 58.28\\
+Direct estimator & 565 & 46/225 & 924/1,065 & 2.11\% & 54.26\\
+Static refit & 390 & 90/361 & 570/644 & 0.73\% & 58.97\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We drew 100 apparatuses per nominal, specimen and support background.
+Each crossed the three optical switches. Signs were independent with
+uniform magnitudes $|d|\in[0.10,0.30]$ and $|h|\in[0.09,0.27]$.
+The six dynamic variants per apparatus gave a bracket gain over contrast
+of 53.94 percentage points (95\% paired interval 51.11 to 56.78),
+resampling whole apparatuses within background. Counting missing
+intervals as misses, bracket covered 1,747/1,800 and contrast 1,030/1,800.
+Their diagnostic abstentions were 74 and 691. The noisy reference
+itself differed from latent stiffness by 0.31\% on average in absolute
+relative terms.
+
+There was a cost. On the two stable variants per apparatus bracket
+recovered 576/600 versus 598/600 for contrast. On new realizations of
+the eleven combination families it recovered 1,070/1,100 versus
+1,088/1,100. The dynamic endpoint credits a single sensor label in every
+case. It cannot establish recognition of either effect separately.
+
+\newpage
+\section{Can the two sensor effects be distinguished?}
+\label{sec:individual}
+
+We kept the procedure fixed and drew 50 new apparatuses in each of
+eight backgrounds crossing specimen, support and curvature changes.
+Each apparatus supplied all eight optical combinations, with both gauges
+available. Signed magnitudes broadened to $|d|\in[0.05,0.35]$ and
+$|h|\in[0.045,0.315]$. For each effect the test contains 1,600 positives
+and 1,600 negatives, including other coincident causes. We threshold
+each marginal probability at 0.5 even if the public diagnosis is unresolved.
+The Brier score averages squared differences between probabilities
+and binary outcomes \cite{gneiting}.
+
+Our paired control uses only the first three unloaded readings in
+Eq.~\eqref{eq:zeros}. For $\sigma=0.040$~mm and $a=11/49$ independent
+errors give
+\begin{equation}
+ s_d=\sqrt{2}\,\sigma\,60/49,\qquad
+ s_h=\sigma\sqrt{1+(1-a)^2+a^2}/0.8.
+\end{equation}
+It calls a change when the absolute contrast exceeds 1.96 times its
+standard deviation. The two decisions share noise from $z_0,z_{49}$.
+Their covariance before thresholding is
+$\sigma^2(60/49)(1-2a)/0.8$. Multiplying marginal success rates would
+therefore be an unreliable way to obtain joint performance.
+
+\begin{table}[ht]
+\centering
+\caption{Individual effects. Balanced accuracy (BA) averages sensitivity
+and specificity. Intervals resample the 400 apparatuses within background.
+Brier scores apply to the probabilistic procedure.}
+\label{tab:binary}
+\small
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Effect & Method & Sensitivity & Specificity & BA [95\% interval] & Brier\\
+\midrule
+Drift & Bracket & 79.56\% & 99.44\% & 89.50 [87.78, 91.22]\% & 0.0787\\
+ & Zeros & 71.75\% & 96.50\% & 84.13 [81.75, 86.50]\% & ---\\
+Memory & Bracket & 80.06\% & 98.50\% & 89.28 [87.41, 91.00]\% & 0.0776\\
+ & Zeros & 70.00\% & 96.25\% & 83.13 [80.63, 85.63]\% & ---\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The paired gains in balanced accuracy were 5.38 percentage points for
+drift (95\% interval 3.59 to 7.19) and 6.16 for memory (4.16 to 8.16).
+The bracket procedure used a mean of 58.50 simulated seconds. It got
+both binary answers right on 2,559/3,200 variants (79.97\%, interval
+77.75 to 82.19\%), compared with 2,242/3,200 for the control.
+
+\begin{table}[ht]
+\centering
+\caption{Exploratory joint counts. Columns are the bracket procedure's
+two calls, regardless of a static scale shift.}
+\label{tab:joint}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Actual effects & Neither & Memory only & Drift only & Both\\
+\midrule
+Neither & 786 & 10 & 4 & 0\\
+Memory only & 149 & 646 & 0 & 5\\
+Drift only & 148 & 5 & 638 & 9\\
+Both & 33 & 141 & 137 & 489\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Missed effects dominate. In an exploratory split at the bottom quarter
+of each designed magnitude range, drift was detected on 131/404 positives
+with $|d|<0.125$ and memory on 138/404 with $|h|<0.1125$. These
+post hoc counts cannot set detection limits for a real sensor.
+
+\newpage
+\section{A separate check on recorded force measurements}
+
+Dera, Konopacka and Jarz\k{a}bek recorded a nickel microsensor through
+an AD7746 capacitance converter alongside a calibrated Megatron
+Elektronik KM1403 force transducer \cite{dera,data}. The capacitance
+series lacks timestamps. The source alignment used the release as
+a landmark. For a test that includes the release, we therefore estimate
+the clock again using only prefixes.
+
+From the 596 force rows and 459 capacitance codes we use the first
+240 and 180 respectively for calibration. We subtract initial force,
+interpret the integer subsecond time field as milliseconds and form
+the capacitance drop $x_i=(u_0-u_i)4.096/2^{23}$~pF from codes $u_i$.
+In each series we fit a constant, a rising line and a plateau as a
+continuous piecewise linear curve. Least squares selects two knots
+from sample times, with ten samples or more in each flat part and a
+separation of at least ten intervals.
+
+Mapping capacitance knots 26 and 153 to force times 4.208 and
+23.962~s gives an estimated sampling clock
+$t_i=0.163874+0.155543i$~s. Interpolating capacitance to 238 overlapping
+force times gives the frozen predictor
+$\widehat F=-0.016139+9.745485x$ in N. Coefficients are rounded here.
+After skipping force rows 240--319, we predict at the times of rows
+320--419 (zero-based). The code withholds their force values until
+the predictions are fixed. Investigators could see the full public
+series during development. These are 100 correlated comparisons in one
+recording. The same reference instrument contributed to calibration.
+
+\begin{table}[ht]
+\centering
+\caption{Sensitivity of recorded predictions to a hypothetical change
+in sensor timestamps during testing. The flag threshold is three times
+training RMSE, 0.171719~N. Its false-alarm probability is unknown.}
+\label{tab:clock}
+\small
+\begin{tabular}{@{}lrrc@{}}
+\toprule
+Assumed sensor time & RMSE (N) & Mean prediction minus reference (N) & Flag\\
+\midrule
+Fitted clock & 0.236070 & $+0.231524$ & Yes\\
+Subtract 1~s & 0.084960 & $+0.067845$ & No\\
+Add 1~s & 0.399530 & $+0.396015$ & Yes\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The perturbations in Table~\ref{tab:clock} are sensitivity checks.
+We do not infer either a one-second error or a preferred correction.
+The prefix also includes loads above 3~N where the authors discuss
+instability. A disagreement remains unresolved. A shared timing event
+before and after loading would constrain clock offset and rate.
+
+A separate software control edits copies of the two channels. For a
+predictor $A+Bx$ and offset $\delta$,
+\begin{equation}
+ A+B(x+\delta)-F=A+Bx-(F-B\delta).
+\end{equation}
+Adding 0.05~pF to the capacitance drop or subtracting about 0.487274~N
+from reference force yields the same residual to within $10^{-12}$~N.
+Both RMSEs are 0.720275~N. A residual alone cannot identify the edited
+channel. These are injected data faults. No intervention was made on
+the instrument.
+
+\newpage
+\section{Interpretation and operating limits}
+
+Changing a control can be more informative than repeating an endpoint.
+There are three distinct reasons. A base gauge breaks the invariance in
+Eq.~\eqref{eq:response}. Reading zero at different times and after
+different loads separates two nuisance effects by Eq.~\eqref{eq:zeros}.
+A timing mark can check whether two records are comparable in the first
+place. Only the first two interventions were simulated in the policy
+studies. A real timing check requires a new acquisition.
+
+The improvement in Table~\ref{tab:dyn} belongs to a complete procedure.
+Reordering the fixed purchases alone changed its performance. Fitting
+the old model to the new readings gave only 390 exact diagnoses. Neither
+comparison isolates a causal effect of a single term in
+Eq.~\eqref{eq:select}. High coverage among returned intervals can also
+conceal many missing estimates. For instance, the fixed procedure
+covered 765 of its 825 intervals in Table~\ref{tab:dyn}, hence just
+765 of 1,800 eligible cases.
+
+The time model assumes drift linear in charged time and exactly one
+previous load. Each simulated mechanical step starts from rest. Unknown
+relaxation, friction, angular projection, force uncertainty, correlated
+calibration errors and incomplete resets can violate those assumptions.
+The magnitude ranges and balanced backgrounds imply no field prevalences.
+The upper load of 0.8~N is a simulator setting. There is no physical safety
+rating, measured service time or human-operator validation here.
+
+An apparatus test would require a reviewed elastic range, an independent
+torque and angle reference, a base indicator, measured force direction,
+a shared trigger and an uncertainty budget including common errors
+\cite{gum}. A checker would randomize interventions, witness unloaded
+return and standard checks and remeasure reference stiffness before
+and after the block. A second operator would repeat assembly and
+representative cases. Failed resets, missing readings and unresolved
+discrepancies belong in that record.
+
+\section{Reproducibility and deviations}
+
+The \href{\dataurl/benchmarks/spring-v1}{archived study tables and raw readings}
+and \href{\dataurl}{source snapshot} at revision
+\texttt{98d99d3} include the seeds, procedure versions, budgets and
+reference draws. Policies were blinded in the simulation interface.
+The experimenters could inspect the code and the seeds are now public.
+The version history supplies a record of the design sequence without
+independent custody of the draws.
+
+The first study contains 41,600 policy runs on 4,900 variants of 2,400
+apparatuses. The protocol and rows include an extra fixed reordering
+for history cases, omitted from the plan's common selector list.
+The follow-up contains 21,000 policy runs and 3,500 same-reading refits.
+After 1,067 variants a grouped probability overshot one by roundoff.
+We bounded such roundoff within $10^{-12}$ and replayed the same draw.
+The earlier prefix matched byte for byte. On all eight variants of one
+apparatus, a residual guard stopped the run at 54~s before a further
+measurement. The plan called the final measurement a repeat. In fact
+the procedure could choose a first 0.2~N load, which it did on 12 of
+3,500 follow-up variants and 11 of 3,200 mechanism variants. All were
+retained. The three evaluations used disjoint base seeds.
+
+\newpage
+\section*{Data and code availability}
+
+The \href{\dataurl/benchmarks/spring-v1}{reproduction guide}
+lists commands for a read-only audit and for full regeneration of policy
+choices. The standard-library reader
+\href{https://github.com/nazeeh111/InstrumentZero/blob/98d99d3df29c880a6a547cbd2dbf988c2159b3cb/scripts/check_spring.py}{\texttt{scripts/check\_spring.py}}
+recounts the cases, subset errors, time costs and interval coverage
+from the released rows. The simulation runs used Python 3.12.13,
+NumPy 2.3.5 and SciPy 1.18.1. The recorded analysis derives from
+Figure~7 of the CC BY 4.0 dataset \cite{data}. Clock fitting, prediction
+splits and software perturbations are changes introduced here.
+
+\begingroup
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{7pt}
+\bibitem{atkinson}
+A.~C. Atkinson and V.~V. Fedorov.
+The design of experiments for discriminating between two rival models.
+\emph{Biometrika} \textbf{62}(1), 57--70 (1975).
+\doi{10.1093/biomet/62.1.57}.
+
+\bibitem{chaloner}
+K. Chaloner and I. Verdinelli.
+Bayesian experimental design: A review.
+\emph{Statistical Science} \textbf{10}(3), 273--304 (1995).
+\doi{10.1214/ss/1177009939}.
+
+\bibitem{mcnemar}
+M.~W. Fagerland, S. Lydersen and P. Laake.
+The McNemar test for binary matched-pairs data: Mid-p and asymptotic
+are better than exact conditional.
+\emph{BMC Medical Research Methodology} \textbf{13}, 91 (2013).
+\doi{10.1186/1471-2288-13-91}.
+
+\bibitem{efron}
+B. Efron.
+Bootstrap methods: Another look at the jackknife.
+\emph{The Annals of Statistics} \textbf{7}(1), 1--26 (1979).
+\doi{10.1214/aos/1176344552}.
+
+\bibitem{andersen}
+H.~C. Andersen.
+Rattle: A \textquotedblleft velocity\textquotedblright{} version of the
+shake algorithm for molecular dynamics calculations.
+\emph{Journal of Computational Physics} \textbf{52}(1), 24--34 (1983).
+\doi{10.1016/0021-9991(83)90014-1}.
+
+\bibitem{gneiting}
+T. Gneiting and A.~E. Raftery.
+Strictly proper scoring rules, prediction, and estimation.
+\emph{Journal of the American Statistical Association}
+\textbf{102}(477), 359--378 (2007).
+\doi{10.1198/016214506000001437}.
+
+\bibitem{dera}
+W.~J. Dera, H. Konopacka and D.~M. Jarz\k{a}bek.
+Development of a novel nickel-based metal force microsensor using
+bottom-up approach.
+\emph{Precision Engineering} \textbf{95}, 251--261 (2025).
+\doi{10.1016/j.precisioneng.2025.05.003}.
+
+\bibitem{data}
+W.~J. Dera, H. Konopacka and D.~M. Jarz\k{a}bek.
+Data for: Development of a novel nickel-based metal force microsensor
+using bottom-up approach.
+\emph{Mendeley Data}, version 1 (2026).
+\doi{10.17632/syjkdyzmxj.1}.
+
+\bibitem{gum}
+Joint Committee for Guides in Metrology.
+\emph{Evaluation of measurement data --- Guide to the expression of
+uncertainty in measurement}. JCGM 100:2008 (2008).
+\doi{10.59161/JCGM100-2008E}.
+\end{thebibliography}
+\endgroup
+\end{document}

@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "instrumentzero"
 version = "0.3.1.dev0"
-description = "A local signal simulation studio with typed graphs, host/edge placement and reproducible numerical evidence"
+description = "Choose measurements for simulated spring diagnosis, replay recorded experiments and compare signal-processing strategies"
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"

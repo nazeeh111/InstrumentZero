@@ -14,7 +14,9 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - run: python -m pip install -e '.[dev]'
-      - run: python -m ruff check src tests scripts data/reproduce.py
+      - run: python -m ruff check src tests scripts examples/arena data/reproduce.py
+      - name: Require the compiler for the offline Rust participant test
+        run: rustc --version
       - run: python -m pytest -q
       - run: python data/reproduce.py
       - run: python data/calibrated-v2/verify.py
@@ -37,6 +39,10 @@ jobs:
       - run: cd /tmp && instrumentzero edge simulate --scenario silence --seconds 4
       - name: Replay the archived force comparison and two fresh simulator resets
         run: |
+          instrumentzero arena verify examples/arena/mount-42.json
+          python examples/arena/blind_trial.py --replay examples/arena/closed-trial.json
+          python examples/arena/blind_trial.py --out "$RUNNER_TEMP/fresh-trial.json"
+          instrumentzero arena verify "$RUNNER_TEMP/fresh-trial.json"
           instrumentzero arena replay --out "$RUNNER_TEMP/recording.json"
           instrumentzero arena verify "$RUNNER_TEMP/recording.json"
           python scripts/check_spring.py

@@ -1,0 +1,189 @@
+{
+  "source_kind": "simulation",
+  "phase": "development",
+  "seed": 42,
+  "kind": "standard",
+  "policy": "contrast",
+  "records": [
+    {
+      "action": "zero",
+      "value_mm": -0.01762675587001891,
+      "force_n": 0.0,
+      "sigma_mm": 0.04,
+      "cost_s": 5,
+      "end_s": 5,
+      "raw_mm": [
+        -0.049695931569564686,
+        -0.06569466255780915,
+        -0.002112886176390831,
+        0.046996456823689026
+      ],
+      "calibration_version": "sim-arc-v1"
+    },
+    {
+      "action": "mid",
+      "value_mm": 6.045832200075692,
+      "force_n": 0.4,
+      "sigma_mm": 0.04,
+      "cost_s": 5,
+      "end_s": 10,
+      "raw_mm": [
+        6.023010180448689,
+        6.162307453084688,
+        5.966212794569368,
+        6.031798372200021
+      ],
+      "calibration_version": "sim-arc-v1"
+    },
+    {
+      "action": "high",
+      "value_mm": 12.228700590135329,
+      "force_n": 0.8,
+      "sigma_mm": 0.04,
+      "cost_s": 6,
+      "end_s": 16,
+      "raw_mm": [
+        12.257058746177414,
+        12.203079243154527,
+        12.250796031647381,
+        12.203868339561993
+      ],
+      "calibration_version": "sim-arc-v1"
+    },
+    {
+      "action": "mount",
+      "value_mm": 2.186444656149603,
+      "force_n": 0.8,
+      "sigma_mm": 0.025,
+      "cost_s": 9,
+      "end_s": 25,
+      "raw_mm": [
+        2.1782046696590007,
+        2.1828502769692517,
+        2.1786753240061008,
+        2.2060483539640576
+      ],
+      "calibration_version": "sim-arc-v1"
+    },
+    {
+      "action": "calibrate",
+      "value_mm": 10.006047278592149,
+      "force_n": null,
+      "sigma_mm": 0.03,
+      "cost_s": 8,
+      "end_s": 33,
+      "raw_mm": [
+        9.910637056837354,
+        10.046653279240191,
+        10.010549589693035,
+        10.056349188598016
+      ],
+      "calibration_version": "sim-arc-v1"
+    },
+    {
+      "action": "reference",
+      "value_mm": 9.995643387643401,
+      "force_n": 0.8,
+      "sigma_mm": 0.035,
+      "cost_s": 11,
+      "end_s": 44,
+      "raw_mm": [
+        10.005078298117954,
+        10.069731021801195,
+        9.899938937517149,
+        10.007825293137309
+      ],
+      "calibration_version": "sim-arc-v1"
+    },
+    {
+      "action": "reference",
+      "value_mm": 10.05900698522909,
+      "force_n": 0.8,
+      "sigma_mm": 0.035,
+      "cost_s": 11,
+      "end_s": 55,
+      "raw_mm": [
+        9.95221631201334,
+        10.0916985258214,
+        10.005188410755588,
+        10.18692469232603
+      ],
+      "calibration_version": "sim-arc-v1"
+    },
+    {
+      "action": "mid",
+      "value_mm": 6.083310017983608,
+      "force_n": 0.4,
+      "sigma_mm": 0.04,
+      "cost_s": 5,
+      "end_s": 60,
+      "raw_mm": [
+        6.191253934787088,
+        6.078585753216445,
+        5.9673678615983485,
+        6.09603252233255
+      ],
+      "calibration_version": "sim-arc-v1"
+    }
+  ],
+  "estimate": {
+    "diagnosis": "mount",
+    "confidence": 0.9641435109027974,
+    "stiffness_n_m": 79.89065022040535,
+    "interval_n_m": [
+      79.55513417353696,
+      80.22771798855965
+    ],
+    "probabilities": {
+      "specimen": 0.014131763806585219,
+      "sensor": 0.004666723058714283,
+      "mount": 0.9999999999999999,
+      "model": 0.018377249826212607
+    },
+    "reason": "Full-rank checks support this combination under the assumed noise model."
+  },
+  "spent_s": 60,
+  "result": {
+    "truth": "mount",
+    "stiffness_n_m": 79.74551913118074,
+    "explanation": "The moving support contributed extra travel.",
+    "source_kind": "simulation",
+    "reference": {
+      "source_kind": "simulated independent readout",
+      "force_n": [
+        0.0,
+        0.2,
+        0.4
+      ],
+      "raw_mm": [
+        [
+          -0.020999940874387536,
+          -0.017857766896086463,
+          -0.01947557942176854,
+          -0.015803004413553735
+        ],
+        [
+          2.495348972996923,
+          2.4795074325893562,
+          2.4905767915718453,
+          2.4866259341160983
+        ],
+        [
+          5.0087727574179315,
+          4.9904914246668834,
+          4.9983543150124365,
+          4.995043394397412
+        ]
+      ],
+      "stiffness_n_m": 79.8483539687368,
+      "compliance_se_mm_n": 0.05099019513592784
+    },
+    "correct": true,
+    "false_confident": false,
+    "relative_error": 0.001819927825485293,
+    "interval_covered": true,
+    "relative_width": 0.008434126736529178,
+    "interval_loss": 0.008434126736529178,
+    "score": 99.425161
+  }
+}

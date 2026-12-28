@@ -135,8 +135,11 @@ Every dynamic target includes the sensor label. This comparison cannot
 show which optical effect was recognized. The last row reuses bracket
 readings, giving 21,000 acquisition runs and 3,500 refits across all
 blocks. On eight variants of one setup the residual check ended the
-procedure after 54 s before an optional repeat. The plan described
-that repeat more broadly than the implementation. All eight are retained.
+procedure after 54 s before an optional observation. All eight are retained.
+The plan called the final observation a repeat. The frozen implementation
+could also buy a first 0.2 N reading. It did so on 12 of 3,500 follow-up
+variants and 11 of 3,200 mechanism variants. The stored action, cost
+and fit reflect the actual load.
 
 The [interrupted attempt](bracket) recorded 1,067 variants before a
 grouped probability exceeded one by floating-point roundoff. The

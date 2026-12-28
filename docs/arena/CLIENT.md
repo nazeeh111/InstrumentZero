@@ -40,6 +40,29 @@ and `arena replay`. For an archived comparison, pass `--data-dir data`
 from the repository root. For an outside service submission, verify a
 closed operator audit. A participant status response alone is insufficient.
 
+## Replay a disclosed evaluation case
+
+The supplied [final-case script](../../examples/arena/blind_trial.py) runs
+the bracket procedure over the local service. The client sees no answer
+during the trial. After submission the operator side releases an audit.
+The script recomputes the full action path and stiffness estimate and
+checks the numerical derivative of the independent simulated fixture.
+The point score uses the simulator's exact small-angle stiffness.
+
+~~~sh
+python examples/arena/blind_trial.py --replay examples/arena/closed-trial.json
+python examples/arena/blind_trial.py --out new-trial.json
+python examples/arena/blind_trial.py --replay new-trial.json
+~~~
+
+The stored example is now public. A new run can have a different outcome,
+including a correct refusal to estimate stiffness. This demonstration
+isolates the policy inputs on a trusted machine. For an independent
+evaluation, keep the ticket and database on different machines, withhold
+the audit until the planned release and use the service procedure below.
+There is also a [Rust participant](../../examples/arena/rust/) that uses
+the same client and supplies its own diagnosis.
+
 ## Work through a trial
 
 Keep the private database and the participant capability in separate locations
