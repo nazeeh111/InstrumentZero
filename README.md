@@ -4,7 +4,7 @@
 
 InstrumentZero is a local lab for choosing measurements. Give a policy **60 simulated seconds** to find out whether the spring changed, the support moved, the sensor drifted or the model missed something. Take each measurement yourself, compare eight strategies, or write a policy in [Python](examples/arena/independent_policy.py) or [Rust](examples/arena/rust).
 
-[Try a trial without installing](docs/arena/WALKTHROUGH.md) · [Run the Lab](#run-the-lab) · [Write a policy](docs/arena/CLIENT.md) · [Read the paper](paper/spring-diagnosis.pdf) · [Check the data](benchmarks/spring-v1) · [Lab and Edge guides](docs/WORKFLOWS.md)
+[Try a trial without installing](docs/arena/WALKTHROUGH.md) · [Run the Lab](#run-the-lab) · [Write a policy](docs/arena/CLIENT.md) · [Read the papers](paper/README.md) · [Check the data](benchmarks/spring-v1) · [Lab and Edge guides](docs/WORKFLOWS.md)
 
 <picture>
   <source media="(max-width: 600px)" srcset="docs/arena/assets/twins-mobile.png">
@@ -98,7 +98,7 @@ The answer depends on what changes. These are **exact diagnoses in simulation**.
 | 600 stable controls | Bracket **576** · contrast **598** | Modeling extra effects cost accuracy here. |
 | 800 cases with both effects present | Bracket identified both in **489** | A general sensor alarm can miss which effects are active. |
 
-The [results and raw readings](benchmarks/spring-v1) include other baselines, wrong confident decisions, interval coverage, cost and one interrupted run. [The paper](paper/spring-diagnosis.pdf) explains the design. [LaTeX source](paper/main.tex) · [Submission archive](paper/spring-diagnosis-arxiv.tar.gz) · [Rebuild instructions](paper/README.md)
+The [results and raw readings](benchmarks/spring-v1) include other baselines, wrong confident decisions, interval coverage, cost and one interrupted run. See the [experimental design](paper/spring-diagnosis.pdf) and [rebuild instructions](paper/README.md).
 
 ```sh
 python scripts/check_spring.py
@@ -115,6 +115,13 @@ In a [separate study](benchmarks/spring-v1/relaxation), the apparatus retained p
   <source media="(max-width: 600px)" srcset="docs/arena/assets/memory-mobile.png">
   <img src="docs/arena/assets/memory.png" width="960" alt="Original, order-only, fit-only and combined policies made 269, 110, 46 and 13 false drift calls. They detected 223, 204, 83 and 146 actual trends. Each count is out of 320 simulated cases.">
 </picture>
+
+## Research papers
+
+| Manuscript | Files |
+| --- | --- |
+| Separating spring compliance from support motion and optical drift under a measurement budget | [PDF](paper/spring-diagnosis.pdf) · [LaTeX](paper/main.tex) · [arXiv source](paper/spring-diagnosis-arxiv.tar.gz) |
+| When load memory mimics sensor drift in a short spring experiment | [PDF](paper/load-memory/load-memory.pdf) · [LaTeX](paper/load-memory/main.tex) · [arXiv source](paper/load-memory/load-memory-arxiv.tar.gz) |
 
 ## From an ordinary question to a measurement
 

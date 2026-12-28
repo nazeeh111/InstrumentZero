@@ -48,6 +48,7 @@ jobs:
           instrumentzero arena verify "$RUNNER_TEMP/recording.json"
           python scripts/check_spring.py
           python scripts/check_relaxation.py
+          python scripts/history_witness.py --check benchmarks/spring-v1/relaxation/witness.json
           cd "$RUNNER_TEMP"
           instrumentzero arena demo --kind mixed --policy bracket --seed 117 --out reset.json
           instrumentzero arena verify reset.json

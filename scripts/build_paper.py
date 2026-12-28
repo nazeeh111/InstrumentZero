@@ -18,8 +18,7 @@ import tempfile
 from pathlib import Path
 
 PAPER = Path(__file__).resolve().parents[1] / "paper"
-ARCHIVE = PAPER / "spring-diagnosis-arxiv.tar.gz"
-PDF = PAPER / "spring-diagnosis.pdf"
+PAPERS = {"spring-diagnosis": PAPER, "load-memory": PAPER / "load-memory"}
 
 
 def bundle(source):
@@ -71,22 +70,27 @@ def compile_bundle(payload):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--paper", choices=PAPERS, default="spring-diagnosis")
     parser.add_argument("--check", action="store_true", help="Check the committed source archive")
     parser.add_argument("--exact", action="store_true", help="Require PDF byte equality in check mode")
     args = parser.parse_args()
     if args.exact and not args.check:
         parser.error("--exact requires --check")
-    source = (PAPER / "main.tex").read_bytes()
-    payload = ARCHIVE.read_bytes() if args.check else bundle(source)
+    directory = PAPERS[args.paper]
+    archive = directory / (args.paper + "-arxiv.tar.gz")
+    pdf = directory / (args.paper + ".pdf")
+    source = (directory / "main.tex").read_bytes()
+    payload = archive.read_bytes() if args.check else bundle(source)
     if unpack(payload) != source:
-        raise SystemExit("Bundled source differs from paper/main.tex")
+        source_path = (directory / "main.tex").relative_to(PAPER.parent)
+        raise SystemExit(f"Bundled source differs from {source_path}")
     data = compile_bundle(payload)
     if args.check:
-        if not PDF.is_file() or (args.exact and data != PDF.read_bytes()):
+        if not pdf.is_file() or (args.exact and data != pdf.read_bytes()):
             raise SystemExit("Missing PDF or different build with --exact. Check TeX versions.")
     else:
-        ARCHIVE.write_bytes(payload)
-        PDF.write_bytes(data)
+        archive.write_bytes(payload)
+        pdf.write_bytes(data)
     print("Bundle SHA-256", hashlib.sha256(payload).hexdigest())
     print("Rebuilt PDF SHA-256", hashlib.sha256(data).hexdigest())
 

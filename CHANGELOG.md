@@ -10,7 +10,7 @@
   [offline grader](docs/arena/GRADING.md) compares participant submissions
   with every built-in on the same hidden simulation cases.
 - Publish [four simulation studies](benchmarks/spring-v1), a RATTLE
-  comparison, a held-out recorded force check and a [paper](paper).
+  comparison, a held-out recorded force check and [two papers](paper).
 - Preserve the [earlier workflows](docs/WORKFLOWS.md) for ringdown,
   stiffness sessions, recorded signals and Edge simulation. The published
   v0.3.0 release predates these spring benchmark commands.

@@ -1,4 +1,9 @@
-# Separating spring compliance from support motion and optical drift under a measurement budget
+# Research papers
+
+1. [Spring diagnosis under an acquisition budget](spring-diagnosis.pdf) covers specimen, mount, sensor and model changes, the RATTLE comparison and a recorded force replay.
+2. [When load memory mimics sensor drift](load-memory/load-memory.pdf) tests longer-lived effects and gives a condition under which a gauge and a standard can distinguish the mean responses. [Source and checks](load-memory/README.md)
+
+## Separating spring compliance from support motion and optical drift under a measurement budget
 
 [Read the paper](spring-diagnosis.pdf) · [LaTeX](main.tex) · [Source archive](spring-diagnosis-arxiv.tar.gz) · [Methods and evidence](../benchmarks/spring-v1/README.md)
 
@@ -21,9 +26,10 @@ From the repository root, run
 
 ```sh
 python scripts/build_paper.py --check
+python scripts/build_paper.py --paper load-memory --check
 ```
 
-The check reads the shipped archive, compares the source byte for byte
+Each command reads its shipped archive, compares the source byte for byte
 with `main.tex` and runs pdfLaTeX three times in a temporary directory.
 It fails on unresolved references, missing glyphs or overfull boxes. Use
 `--check --exact` to compare PDF bytes with the same toolchain (the
@@ -36,7 +42,8 @@ table boundaries, references and page breaks at reading size.
 
 ```sh
 mkdir -p outputs/paper-review
-pdftoppm -png -r 135 paper/spring-diagnosis.pdf outputs/paper-review/page
+pdftoppm -png -r 135 paper/spring-diagnosis.pdf outputs/paper-review/spring
+pdftoppm -png -r 135 paper/load-memory/load-memory.pdf outputs/paper-review/history
 ```
 
 The archive is prepared for submission. No submission, acceptance,

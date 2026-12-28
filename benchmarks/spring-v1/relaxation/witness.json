@@ -1,0 +1,51 @@
+{
+  "analysis": "exploratory after release",
+  "archive_sha256": "67771dd61c6b2e67f1cdf9fbfab1e060a1507a407c9f80f502b4a85ecab6385a",
+  "changed_last_decision": 70,
+  "counts": {
+    "duration": {
+      "cases": 640,
+      "positive": 288,
+      "programmed_positive": 296,
+      "same_sign": 492
+    },
+    "none": {
+      "cases": 640,
+      "positive": 286
+    },
+    "persistent": {
+      "cases": 640,
+      "positive": 278,
+      "programmed_positive": 296,
+      "same_sign": 518
+    },
+    "previous": {
+      "cases": 640,
+      "positive": 286,
+      "programmed_positive": 296,
+      "same_sign": 318
+    },
+    "two_rates": {
+      "cases": 640,
+      "positive": 288,
+      "programmed_positive": 296,
+      "same_sign": 484
+    }
+  },
+  "nominal_12s": {
+    "expected_mm2": 0.9856570333584685,
+    "gain": 1.0,
+    "memory_mm_per_n": 0.18,
+    "sd_mm2": 1.0384688278987502,
+    "state_41_n": 1.78027165720349,
+    "state_49_n": 0.914021945336794,
+    "travel_mm": 10.8
+  },
+  "primary_pairs": 320,
+  "public_outcome_when_false_drift": {
+    "correct": 229,
+    "incorrect": 1,
+    "unresolved": 39
+  },
+  "source_kind": "simulation"
+}

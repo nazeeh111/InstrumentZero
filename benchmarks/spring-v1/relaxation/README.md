@@ -67,16 +67,34 @@ Mechanism tests use marginal probabilities at 0.5 on *all* cases, including
 abstentions. Stiffness RMSE is the square root of mean squared relative
 error among estimates. All 640 cases per law are eligible for estimation.
 
+## A check on the three zero readings
+
+The [paper](../../../paper/load-memory/load-memory.pdf) shows how a persistent
+response with no drift can imitate drift in three zero readings. The full
+sequence adds a test using both gauges and the standard. Under the stated
+law its noiseless sign tells the direction of the residual load effect.
+
+In an [exploratory analysis](witness.json) after release, the sign
+agreed with the programmed direction in 518/640 persistent cases and
+318/640 one-step cases. The duration control also gave 492/640. This
+distinguishes a failure of the one-step prediction from evidence that
+uniquely identifies the cause. Of 269 false drift calls, 229 still had
+the correct public label, 39 were unresolved and one had an incorrect
+label. The last purchase or stop changed between conditions in 70/320
+primary pairs. The reported difference includes this adaptation.
+
 ## Reproduce the test
 
-Run the first command from the repository root with Python 3.11+.
-It checks the file hashes, independently integrates the held loads,
+Run these commands from the repository root with Python 3.11+.
+The first checks file hashes, independently integrates the held loads,
 reconstructs each raw sample from its noise stream and recomputes the
 counts and errors without importing the simulation or policy code.
 It also prints the noiseless calculation behind the three-zero example.
+The second checks the exploratory counts.
 
 ```sh
 python scripts/check_relaxation.py
+python scripts/history_witness.py --check benchmarks/spring-v1/relaxation/witness.json
 ```
 
 With the package installed, regenerate the **2,520 candidate orders**

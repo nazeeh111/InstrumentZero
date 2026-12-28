@@ -1,0 +1,612 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs}
+\usepackage[margin=26mm,footskip=12mm]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{12,70,92}
+\usepackage[colorlinks,allcolors=ink,pdfauthor={Nazeeh Abdul-Hadi},
+pdftitle={When load memory mimics sensor drift in a short spring experiment}]{hyperref}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\newcommand{\designurl}{https://github.com/nazeeh111/InstrumentZero/tree/9dc9dee0ac0d72903eab9a28ea88fed4fe8b7bda}
+\newcommand{\resultsurl}{https://github.com/nazeeh111/InstrumentZero/tree/0105347d01769ac7db1b9775094c49876dbd1ac3/benchmarks/spring-v1/relaxation}
+\setlength{\parskip}{2.5pt}
+\setlength{\emergencystretch}{1em}
+\setlength{\abovecaptionskip}{2pt}
+\setlength{\belowcaptionskip}{5pt}
+\renewcommand{\arraystretch}{1.11}
+\raggedbottom
+\title{\Large\bfseries When load memory mimics sensor drift\\in a short spring experiment}
+\author{Nazeeh Abdul-Hadi}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1em}
+\begin{abstract}
+Unloaded measurements can help separate a sensor's time trend from its
+response to the last load. The separation can fail when earlier loads
+still matter. We give an exact equivalence between two history laws on
+three unloaded readings. With no actual time drift, a 12~s relaxation
+and an offset of 0.18~mm per newton of pulse amplitude produce an
+apparent trend of 0.2015~mm per simulated minute. We then evaluate
+four procedures on 3,200 matched simulated variants of 160 apparatuses.
+With the latest exposure matched, retaining older pulses raised false
+drift calls from 11 to 269 out of 320. Changing the order and averaging
+over response laws reduced that count to 13. The cost was lower drift
+sensitivity, with 146 instead of 223 detections out of 320.
+All amplitudes, time constants and acquisition costs are simulated.
+The analysis concerns diagnosis under misspecification, with no
+calibration claim about a real sensor.
+\end{abstract}
+
+\section{Why zero can change after unloading}
+
+A short measurement sequence often checks zero before loading and again
+after unloading. If zero has changed, a natural question is whether the
+readout has drifted with time. Another possibility is that the apparatus
+is still responding to the earlier load. The distinction matters for the
+next experiment. Waiting can reduce a transient but can increase the
+effect of a time trend.
+
+Experiments on load cells provide a reason to study responses on more
+than one time scale. Bartel and Yaniv fitted sums of exponential terms
+to creep and recovery in 65 load cells~\cite{bartel}. Their experiment
+and time scales differ from ours. We use a designed optical offset and
+do not estimate a response time from their observations.
+
+We consider a simulated spring subject to bounded forces. A policy has
+60 simulated seconds to measure displacement, check calibration and
+revise a model. The reference procedure uses an offset proportional
+to the previous load. We first exhibit an exact ambiguity in the zero
+checks. We then ask how often a procedure using \emph{all} readings
+calls drift when memory is present but drift is absent. The two questions are
+different because the loaded readings can break the ambiguity.
+
+The primary comparison varies older exposures while holding the response
+to the latest pulse fixed. A second comparison varies the measurement
+order and the set of memory laws used for inference. The effects we
+measure are conditional on the simulated histories.
+
+\newpage
+\section{A controlled change in the memory law}
+
+At force $F$ in N, the spring's travel relative to its support is
+$s(F)=CF+QF^2$ in mm. The mount adds $MF$. The target is the
+zero-load tangent stiffness $k=1000/C$ in N/m. At the start of action $j$,
+at time $t_j$ in simulated seconds, the optical mean is
+\begin{equation}
+ y_j=b+g\{s(F_j)+MF_j\}+d\,t_j/60+h x_j+\epsilon_j .
+ \label{eq:mean}
+\end{equation}
+Here $b$ and $g$ are zero and gain, $d$ is optical drift in mm per simulated
+minute, $h$ is the offset per unit of effective load in mm/N and $x_j$
+is the effective previous load in N. Timestamps themselves are exact. Four independent Gaussian samples
+give each mean. The standard deviations in Table~\ref{tab:menu} apply
+to the means. The 10~mm standard replaces the expression in braces by
+10. It is read optically while the spring is unloaded. Both independent
+gauges load the apparatus and are insensitive to the optical offset.
+
+\begin{table}[ht]
+\centering
+\caption{Measurement menu. All costs and standard deviations are
+assumptions. Forces are exact. A model revision allows appreciable
+curvature when estimating stiffness.}
+\label{tab:menu}
+\small
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Action & Force (N) & SD (mm) & Cost (s)\\
+\midrule
+Optical zero, low or half load & 0, 0.2 or 0.4 & 0.040 & 5\\
+Optical full load & 0.8 & 0.040 & 6\\
+Rigid optical standard & 0 & 0.030 & 8\\
+Base gauge, mean $0.8M$ & 0.8 & 0.025 & 9\\
+Spring gauge, mean $s(0.8)$ & 0.8 & 0.035 & 11\\
+Revise model, no reading & --- & --- & 4\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Matching a pulse}
+
+The one-step law takes $x_j=F_{j-1}$ with initial load zero. Instead,
+let a load be held for the duration $u_j$ charged for its measurement.
+A first-order linear response starting at $x_1=0$ gives the update
+\begin{equation}
+ x_{j+1}=e^{-u_j/\tau}x_j+
+ F_j\frac{1-e^{-u_j/\tau}}{1-e^{-6/\tau}},\qquad \tau>0.
+ \label{eq:state}
+\end{equation}
+We chose the gain so that a single 6~s pulse starting from rest leaves
+$x_{j+1}=F_j$ for every $\tau$. Steady-state gains do vary. This choice
+controls the optical displacement immediately after the initial full
+load. It does not equalize integrated energy or peak offset over a trial.
+
+In the \emph{duration control} we keep the second term of
+Eq.~\eqref{eq:state} and discard the first at every update. This
+preserves the effect of the latest exposure, including longer gauge
+readings. It removes the contribution of earlier pulses. Our primary
+pair uses $\tau=12$~s in both laws. Additional conditions are memory
+absent ($h=0$), the one-step law and the mean of two states evolving
+independently with $\tau=2$ and $30$~s. Revision is terminal in the
+tested schedules whenever selected.
+
+\newpage
+\section{A spurious drift with the same three zero readings}
+
+The original order takes zero, full load, zero, half load, base gauge,
+spring gauge, standard and zero. Let $z_t$ denote an unloaded reading
+at its start time $t\in\{0,11,49\}$. For any initial six-second pulse
+of 0.8~N in this design the corresponding history states are $0,0.8,X$.
+Here $X=x(49)$ depends on the history law. Under the one-step law or
+the duration control $X=0$. Under persistence $X$ need not vanish.
+
+\paragraph{Equivalence on the unloaded readings.}
+The joint law of $(z_0,z_{11},z_{49})$ under Eq.~\eqref{eq:state} at
+$(b,d,h)$ equals the joint law under the one-step model at $(b,d^*,h^*)$,
+where
+\begin{equation}
+ d^*=d+\frac{60}{49}hX,\qquad
+ h^*=h\left(1-\frac{11X}{49\cdot0.8}\right).
+ \label{eq:alias}
+\end{equation}
+Indeed $z_0$ fixes the same intercept in both mean vectors.
+Equating the two expected values at 49~s determines $d^*$. Equating
+the means at 11~s then gives $h^*$. The independent Gaussian errors
+have the same variances. Equality in distribution follows. Thus the
+three zeros alone cannot decide between these two explanations when
+both parameter triples are allowed.
+
+\paragraph{How large is $X$?}
+For the full recurrence let $F(t)$ be the held force. At the last zero,
+\begin{equation}
+ X(\tau)=
+ \frac{\int_0^{49} F(49-v)e^{-v/\tau}\,dv}{\int_0^{6}e^{-v/\tau}\,dv}.
+ \label{eq:age}
+\end{equation}
+The active intervals in pulse age $v$ are $[8,19]$, $[19,28]$,
+$[28,33]$ and $[38,44]$ with forces $0.8,0.8,0.4,0.8$~N respectively.
+All ages in the numerator with positive weight exceed every age in
+the denominator. The logarithmic derivative of the ratio is the
+difference of the corresponding weighted mean ages divided by
+$\tau^2$. It is strictly positive. As $\tau$ grows from zero to
+infinity, $X$ grows from zero to $22.8/6=3.8$~N. This argument concerns
+the specified pulse normalization and order.
+
+\begin{table}[ht]
+\centering
+\caption{Noiseless apparent coefficients for $d=0$ and $h=0.18$~mm/N.
+$X$ is an effective load after filtering. The applied force stays below
+or at 0.8~N.}
+\label{tab:coeff}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Recovery time (s) & 4 & 8 & 12 & 18 & 36\\
+\midrule
+$X$ (N) & 0.1388 & 0.5296 & 0.9140 & 1.3830 & 2.2122\\
+$d^*$ (mm/min) & 0.0306 & 0.1167 & 0.2015 & 0.3048 & 0.4876\\
+$h^*/h$ & 0.9610 & 0.8514 & 0.7435 & 0.6119 & 0.3792\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At $\tau=12$~s, 0.1645~mm of memory remains at the third zero. Interpreting
+it as drift absorbs about one quarter of the actual memory coefficient.
+The loaded and standard readings have different force histories. They
+are additional tests of the equivalence, which we claim only for
+the three unloaded observations.
+
+
+\newpage
+\section{How the gauges and a standard break the equivalence}
+
+All expectations and covariances in this section condition on fixed
+apparatus parameters and the original measurement order. Let $H$ be
+the optical full-load reading at 5~s, $S$ the standard at
+41~s, and $\widetilde T$ the sum of the two gauge readings. Its
+expectation $T=s(0.8)+0.8M$ is positive. Set $a=30/49$ and $c=5/49$.
+Eliminate the common zero and linear time trend using
+\begin{equation}
+ A=H-z_0-c(z_{49}-z_0),\qquad
+ B=S-z_{11}-a(z_{49}-z_0).
+\end{equation}
+Define $D=\widetilde T B-10 A$ in mm$^2$, where 10 is the standard
+length in mm. This cross-product avoids dividing by noisy travel.
+For the one-step law $E[A]=gT$ and $E[B]=10g$, so $E[D]=0$ because
+the gauge noise is independent of the optical readings.
+
+\paragraph{A sign test in the absence of noise.}
+Under persistence let $Z=x(41)$ and $X=x(49)$. Then
+\begin{equation}
+ E[D]=h\{T(Z-0.8-aX)+10cX\}.
+ \label{eq:witness}
+\end{equation}
+For every finite $\tau>0$ the expression in braces is strictly positive.
+To see why, write $q=e^{-1/\tau}$ so that $X=q^8Z$. The two gauges
+hold 0.8~N continuously for the last 20~s before the standard. The
+contribution from these gauges alone gives
+\[
+ Z\ge 0.8\,\frac{1-q^{20}}{1-q^6}.
+\]
+Now $(1-q^{20})(1-aq^8)>1-q^6$ is equivalent to
+\[
+ \frac{1-q^{14}}{1-q^{20}}>a q^2 .
+\]
+The left side is at least $14/20$ by comparing the averages of the
+first 14 and 20 terms of the decreasing geometric series. The right
+side is below $30/49$. Thus $Z-0.8-aX>0$. Nonzero $h$ implies that
+the \emph{full} mean vector cannot match any one-step law, even if its
+gain and spring parameters are adjusted. This conclusion uses both
+gauge means and the standard.
+
+\paragraph{Precision and scope.}
+Write $v_T,v_A,v_B$ for the three variances. Independence of the gauges
+from $(A,B)$ gives
+\begin{align}
+ \operatorname{Var}D={}&(T^2+v_T)v_B+v_T E[B]^2+100v_A
+             -20T\operatorname{Cov}(A,B),\\
+ \operatorname{Cov}(A,B)={}&0.040^2a(2c-1).
+\end{align}
+At $T=10.8$, $g=1$, $h=0.18$ and $\tau=12$~s, the mean is 0.986
+and the standard deviation 1.038~mm$^2$. In an exploratory check after
+the study, the sign of $D$ matched that of $h$ in 518/640 persistent
+cases and 318/640 one-step cases. Even the duration control gave 492/640.
+Its longer final gauge pulse raises $Z$ above 0.8 while $X=0$.
+The contrast can challenge the one-step law without identifying
+persistence uniquely.
+
+\newpage
+\section{Ordering the measurements before seeing the data}
+
+We restrict attention to permutations of the eight original measurements
+with zero first. The two additional zeros are interchangeable. There
+are $7!/2!=2{,}520$ distinct orders. Each costs 54~s, leaving 6~s for
+revision, one more optical reading or an early stop.
+
+\subsection{A worst-direction design}
+
+For an order $a$, let $J_a$ be the nominal Jacobian of the means with
+respect to $(b,C,M,Q,g)$, evaluated at $(0,12.5,1,0,1)$. Let $R$ be
+the diagonal observation covariance and $P_a$ the orthogonal projector
+onto the columns of $R^{-1/2}J_a$. For each assumed law $\ell$, define
+$Z_{a,\ell}$ with columns $t/60$ and $x_\ell$ for the optical rows,
+including the standard, and zeros for the two differential gauges.
+We form
+\begin{align}
+ W_{a,\ell}&=(I-P_a)R^{-1/2}Z_{a,\ell}\operatorname{diag}(0.20,0.18),\\
+ \Phi(a)&=\min_{\ell}\lambda_{\min}(W_{a,\ell}^{\mathsf T}W_{a,\ell}).
+ \label{eq:design}
+\end{align}
+Projection removes all changes a local static fit could mimic.
+Scaling represents typical changes in the two different units. The
+minimum eigenvalue measures the weakest visible direction for a fixed
+law, the principle behind $E$-optimal design~\cite{dette}. We maximize
+the worst value over a discrete set of laws by enumeration, breaking
+ties at ten decimals lexicographically by action identifier.
+
+\begin{table}[ht]
+\centering
+\caption{Minimum eigenvalues for the two orders under the design laws.
+Each order contains exactly the same measurements.}
+\label{tab:order}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Order & One step & 4 s & 8 s & 18 s & 36 s\\
+\midrule
+Original & 11.596 & 9.731 & 6.063 & 2.308 & 0.995\\
+Maximin & 6.932 & 8.439 & 8.955 & 6.770 & 3.961\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two schedules tie at the specified precision. The selected order takes zero, base gauge, spring gauge, standard, half
+load, zero, zero and full load. Its consecutive zeros at 38 and 43~s
+observe recovery after unloading. Under the one-step law, the earlier
+order has a larger minimum eigenvalue. Under the 36~s law, the selected
+order raises the smallest eigenvalue by nearly a factor of four.
+This local calculation does not compare two different laws fitted
+with different nuisance parameters.
+
+\subsection{Two inference procedures}
+
+Both procedures fit Gaussian mixtures. Four binary change indicators
+control spring compliance, optical gain and zero together, support
+compliance and curvature. Two more indicators represent drift and
+memory. The one-step fit uses 64 components. The second procedure
+averages over the five laws in Table~\ref{tab:order}, giving each the
+same prior weight and using all 320 components in the normalization.
+This is approximate Bayesian model averaging~\cite{bma}. The test
+times of 12~s and the two-rate combination are absent from the bank.
+
+\newpage
+\section{What the four procedures do}
+
+Each measurement order is paired with each estimator. We call the
+original order and one-step estimator \emph{bracket}. Changing just
+the order gives \emph{order only}. Retaining the original order with
+model averaging gives \emph{fit only}. Combining the two changes gives
+\emph{decay}. An estimator can affect the last purchase as well as
+the final diagnosis.
+
+\subsection{Fitting and deciding}
+
+The component means in the order $(b,C,M,Q,g,d,h)$ are
+$(0,12.5,1,0,1,0,0)$. For each binary indicator, a broader Gaussian
+scale represents a change. Presence probabilities are 0.32 for the
+four static indicators and 0.25 for each history indicator. The scales
+are in the units of Eq.~\eqref{eq:mean}.
+\[
+\begin{array}{lrrrrrrr}
+ & b & C & M & Q & g & d & h\\ \hline
+ \text{Narrow}&0.012&0.045&0.024&0.025&0.0015&0.005&0.005\\
+ \text{Broad}&0.22&2.2&1.7&2.8&0.085&0.30&0.25
+\end{array}
+\]
+For each component $i$ we perform five Gauss--Newton updates using
+the same original Gaussian prior. Write $\beta_i$ for the standardized
+coefficient displacement and $A_i$ for the last linearized Jacobian,
+with columns scaled by the prior standard deviations and rows whitened
+by measurement noise. For prior mass $\pi_i$ and final squared
+whitened residual $S_i$ we use weights
+\begin{equation}
+ w_i\propto\pi_i\det(I+A_i^{\mathsf T}A_i)^{-1/2}
+ \exp\big[-(S_i+\|\beta_i\|^2)/2\big].
+\end{equation}
+The multiplicative gain makes this a local approximation. A drift or
+memory call requires at least 0.5 marginal support. The public decision
+groups static sensor changes, drift and memory under one sensor flag.
+A correct public flag can conceal a wrong mechanism.
+
+After eight measurements we buy revision for curvature support above
+0.25. Otherwise we stop for gross lack of fit, or choose an optical
+load to maximize
+\begin{equation}
+ \frac{1}{u}\sum_{v\in\{C,d,h\}}
+ \frac{\operatorname{Cov}(v,Y)^2}{\operatorname{Var}(v)\operatorname{Var}(Y)}.
+\end{equation}
+Here $Y$ is the predicted next reading including noise. The original fit
+linearizes at the mixture mean. The new fit combines linearized
+within-component and between-component moments. The candidate forces
+are $0,0.2,0.4,0.8$~N.
+
+The diagnostic rule withholds stiffness under rank deficiency, unhandled
+curvature, a nonpositive lower compliance bound or gross lack of fit.
+Rank seven is required under each assumed law. A residual rejection
+requires the broad model for every assumed law to have a nominal
+chi-squared tail below 0.001 with positive residual degrees of freedom.
+The guard has no sequential error guarantee. We invert the median and
+central 95\% compliance interval, retaining narrow curvature components
+only until revision. The public cause set is withheld below 0.65 joint
+support. Mechanism calls include these abstentions.
+
+\newpage
+\section{Paired evaluation}
+
+We drew 20 apparatuses in each of the eight backgrounds crossing changes
+in the specimen, support and curvature. For each apparatus we toggled
+a static optical shift and a linear drift and tested the five generating
+laws. This gives 20 variants per apparatus and 3,200 total. All four
+procedures start afresh on every variant. The noise for a given action
+and occurrence is common across the variants and procedures for that
+apparatus. Its effect on inference can still depend on the action order.
+A procedure receives only its own released observations and affordable
+actions. Investigators know the design.
+
+Baseline $(C,M,b,g)$ values are centered at $(12.5,1,0,1)$ with uniform
+deviations of half-widths $0.06,0.03,0.012,0.001$, respectively.
+The specimen change has magnitude 1.15 to 3.0, the support change
+adds 0.75 to 2.35, and curvature changes $Q$ from zero to a magnitude
+of 1.4 to 3.8. The static optical switch changes both zero and gain
+with respective magnitudes of 0.09 to 0.32 and 0.035 to 0.105.
+The trend switch gives $|d|$ from 0.05 to 0.35. The same $|h|$ from
+0.045 to 0.315 applies to all four nonzero memory laws. Changed
+magnitudes are uniform with independent random signs except for the
+positive support increment.
+
+\subsection{Primary comparison}
+
+Under each memory law there are 320 drift-negative and 320 drift-positive
+cases. The prespecified difference is the fraction of false drift calls
+under persistence minus the fraction under the duration control, using
+the original bracket procedure. Within each apparatus we average the
+two paired differences with and without the static shift. We bootstrap
+whole apparatuses within mechanical background 10,000 times and report
+the percentile interval~\cite{efron}. Pairing avoids treating the 320
+observations as independent.
+
+With persistence the bracket called drift in 269/320 drift-negative
+cases (84.06\%). The duration control gave 11/320 (3.44\%).
+The paired difference was $+80.63$ percentage points (95\% interval
+$+75.31$ to $+85.63$). The control keeps the last-pulse contribution
+unchanged at a given step. If a procedure chooses a different final
+load after the histories diverge, its outcome includes that adaptation.
+
+\begin{table}[ht]
+\centering
+\caption{False drift calls among the 320 drift-negative cases in each
+row. Columns cross order and inference changes. No public abstention
+removes a mechanism prediction. Only the difference specified above
+was designated primary.}
+\label{tab:false}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Generating law & Bracket & Order only & Fit only & Decay\\
+\midrule
+No memory & 3 & 7 & 2 & 5\\
+Previous load & 2 & 7 & 2 & 9\\
+Duration control & 11 & 15 & 5 & 13\\
+Persistent (12 s) & 269 & 110 & 46 & 13\\
+Two rates & 276 & 190 & 71 & 49\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The final action or stop following the eight common purchases differed
+in 70 of the 320 primary pairs. The contrast measures the response of the
+complete procedure. Changing order alone reduced the 269 false calls to 110. Model
+averaging in the old order reduced them to 46. The combined procedure
+made 13 false calls. The two-rate response also produced many false
+calls for the original procedure, even though it was not a single
+12~s exponential.
+
+\newpage
+\section{What the paired comparison leaves out}
+
+A method can reduce false drift calls by avoiding all drift calls.
+We therefore examine detection when a trend is present, simultaneous
+recognition of both mechanisms and the separate public decision.
+
+\begin{table}[ht]
+\centering
+\caption{Drift detection counts among 320 positive cases and correct
+joint calls of both binary states among all 640 cases per law. Each
+cell gives the count for bracket followed by the count for decay.}
+\label{tab:true}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Law & Drift detected & Both calls correct & Exact public set\\
+\midrule
+No memory & 247 / 227 & 556 / 533 & 589 / 595\\
+Previous load & 240 / 197 & 415 / 338 & 580 / 567\\
+Duration control & 240 / 207 & 456 / 393 & 579 / 571\\
+Persistent (12 s) & 223 / 146 & 188 / 372 & 538 / 604\\
+Two rates & 230 / 142 & 182 / 317 & 592 / 602\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In the 12~s condition, decay reduced false calls by 80.00 percentage
+points relative to bracket (paired interval 74.38 to 85.31 points of
+reduction). It detected 146/320 true trends versus 223/320, a loss of
+24.06 percentage points (interval 13.74 to 34.38). Averaging sensitivity
+and specificity gave 70.78\% versus 42.81\%. The joint count increased
+by 184/640, but the new procedure still missed at least one binary
+answer on 268 cases. Under the original one-step law, it lost 77
+jointly correct calls.
+
+\subsection{Stiffness and diagnostic confidence}
+
+The public task requires the entire cause set. An abstention is a miss
+in this study because both gauges are present. All memory-positive cases
+include the sensor label, even when a policy assigns the wrong mechanism.
+The confidence counts below use the support of the reported joint set,
+with a cutoff of 0.90. Stiffness error uses the known simulated tangent
+parameter. A separate hidden fixture measures tangent compliance with
+fresh noise at 0, 0.2 and 0.4~N. It shares the simulated spring.
+
+\begin{table}[ht]
+\centering
+\caption{Full 12~s response, 640 cases per row. RMSE is root mean square
+fractional error among estimates. Coverage is the count of intervals
+covering $k$ divided by the number issued. Seconds measure mean action
+cost. All secondary outcomes are descriptive.}
+\label{tab:public}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Procedure & Exact & Wrong/confident & Covered/issued & RMSE & Seconds\\
+\midrule
+Bracket & 538 & 0/424 & 573/602 & 1.41\% & 58.43\\
+Order only & 388 & 49/360 & 460/595 & 3.81\% & 58.34\\
+Fit only & 607 & 0/518 & 627/638 & 0.90\% & 58.49\\
+Decay & 604 & 0/497 & 621/640 & 1.28\% & 58.49\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Counting absent intervals as misses, coverage was 621/640 for decay
+and 573/640 for bracket. Their abstention counts were 29 and 95.
+Order alone led to 49 wrong high-confidence diagnoses among 360
+confident answers. Model averaging in the original order had the
+most exact public diagnoses and smallest conditional stiffness error
+in this block, yet detected only 83 of 320 simulated trends.
+
+The support values are model dependent. A probability of 0.90 is
+a reporting threshold without a guaranteed error rate under a changed
+law. The complete record includes confidence bins, squared probability
+losses, conditional errors, interval widths and coverage among all
+eligible trials.
+
+\newpage
+\section{Implications and limits}
+
+Equation~\eqref{eq:alias} shows how a late unloaded reading that
+still contains the effects of older loads can be interpreted as
+drift. It identifies an ambiguity in three readings under a particular
+model. It does not imply that every observation in a longer experiment
+is ambiguous. Measuring two zeros close together after an intervention
+can test for recovery. A separate block varying the unloaded dwell
+while holding the preceding pulse fixed would provide a more direct
+test of the law.
+
+There is no single preferred procedure on these endpoints. Under
+persistence, a procedure can usually name the affected channel even
+while frequently missing the mechanism. Every trial in a memory-positive block has the sensor label.
+In an exploratory cross-tabulation, 229 of the original procedure's 269
+false drift calls had the correct public diagnosis. A further 39 were
+public abstentions and one had an incorrect public diagnosis.
+
+The normalization in Eq.~\eqref{eq:state} fixes the first
+response to a six-second pulse from rest. In the alternate order the
+gauges load the spring before the optical full load. The two orders
+therefore expose the system to different state trajectories even at
+the same acquisition cost. The 12~s comparison with the duration control
+is paired \emph{within} one order. No steady-state calibration transfers
+between these models. A real experiment would need separate force and
+time records, an independent displacement reference, load-direction
+checks and verified return to baseline. The simulated costs are not
+measurements of settling times.
+
+\section*{Reproduction}
+
+The study record places the \href{\designurl/docs/arena}{design at
+revision \texttt{9dc9dee}} before the final draw. No independent
+custodian witnessed the draw. An early development run stopped when
+the generator rejected an ineligible combination. We restricted
+development to nominal and single mechanical backgrounds. Development
+and final seeds occupy disjoint ranges. Published seeds permit replay
+and are no longer blind.
+The \href{\resultsurl}{archived tables and raw readings} include the
+plan, source digests, simulated references and all four decision paths.
+The experiment uses a simulator throughout. No physical intervention,
+operator replication or independent field evaluation occurred.
+
+\begingroup
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{5pt}
+\bibitem{bartel}
+T.~W. Bartel and S.~L. Yaniv.
+Creep and creep recovery response of load cells tested according to
+U.S. and international evaluation procedures.
+\emph{Journal of Research of the National Institute of Standards and
+Technology} \textbf{102}(3), 349--362 (1997).
+\doi{10.6028/jres.102.024}.
+
+\bibitem{dette}
+H. Dette and Y. Grigoriev.
+$E$-optimal designs for second-order response surface models.
+\emph{The Annals of Statistics} \textbf{42}(4), 1635--1656 (2014).
+\doi{10.1214/14-AOS1241}.
+
+\bibitem{bma}
+J.~A. Hoeting, D. Madigan, A.~E. Raftery and C.~T. Volinsky.
+Bayesian model averaging: A tutorial (with discussion).
+\emph{Statistical Science} \textbf{14}(4), 382--417 (1999).
+\doi{10.1214/ss/1009212519}.
+
+\bibitem{efron}
+B. Efron.
+Bootstrap methods: Another look at the jackknife.
+\emph{The Annals of Statistics} \textbf{7}(1), 1--26 (1979).
+\doi{10.1214/aos/1176344552}.
+\end{thebibliography}
+\endgroup
+\end{document}
