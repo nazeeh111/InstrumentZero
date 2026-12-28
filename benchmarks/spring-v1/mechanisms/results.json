@@ -1,0 +1,107 @@
+{
+  "bracket_minus_control": {
+    "drift": {
+      "interval": [
+        0.035937500000000004,
+        0.07187500000000001
+      ],
+      "value": 0.05375
+    },
+    "memory": {
+      "interval": [
+        0.0415625,
+        0.0815625
+      ],
+      "value": 0.0615625
+    }
+  },
+  "independent_apparatuses": 400,
+  "mean_simulated_seconds": 58.4959375,
+  "methods": {
+    "bracket": {
+      "drift": {
+        "balanced_accuracy": {
+          "interval": [
+            0.8778125,
+            0.9121875
+          ],
+          "value": 0.895
+        },
+        "brier": 0.07868826660171722,
+        "fn": 327,
+        "fp": 9,
+        "sensitivity": 0.795625,
+        "specificity": 0.994375,
+        "tn": 1591,
+        "tp": 1273
+      },
+      "joint_accuracy": {
+        "interval": [
+          0.7775000000000001,
+          0.821875
+        ],
+        "value": 0.7996875
+      },
+      "joint_correct": 2559,
+      "memory": {
+        "balanced_accuracy": {
+          "interval": [
+            0.8740625000000001,
+            0.9100000000000001
+          ],
+          "value": 0.8928125
+        },
+        "brier": 0.0775687976132942,
+        "fn": 319,
+        "fp": 24,
+        "sensitivity": 0.800625,
+        "specificity": 0.985,
+        "tn": 1576,
+        "tp": 1281
+      }
+    },
+    "zero_contrasts": {
+      "drift": {
+        "balanced_accuracy": {
+          "interval": [
+            0.8175,
+            0.865
+          ],
+          "value": 0.84125
+        },
+        "fn": 452,
+        "fp": 56,
+        "sensitivity": 0.7175,
+        "specificity": 0.965,
+        "tn": 1544,
+        "tp": 1148
+      },
+      "joint_accuracy": {
+        "interval": [
+          0.6718749999999999,
+          0.73
+        ],
+        "value": 0.700625
+      },
+      "joint_correct": 2242,
+      "memory": {
+        "balanced_accuracy": {
+          "interval": [
+            0.80625,
+            0.85625
+          ],
+          "value": 0.83125
+        },
+        "fn": 480,
+        "fp": 60,
+        "sensitivity": 0.7,
+        "specificity": 0.9625,
+        "tn": 1540,
+        "tp": 1120
+      }
+    }
+  },
+  "n": 3200,
+  "public_labels_correct": 2985,
+  "source_kind": "simulation"
+}

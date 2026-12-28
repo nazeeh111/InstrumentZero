@@ -1,0 +1,42 @@
+{
+  "source_kind": "simulation",
+  "stiffness_n_m": 80.0,
+  "force_n": 0.8,
+  "tangent_arc_mm": 10.0,
+  "rattle_arc_mm": 9.706987225634862,
+  "second_difference_mm": -0.21618222433170864,
+  "equilibrium_arc_mm": 9.706987225635608,
+  "absolute_equilibrium_error_mm": 7.460698725481052e-13,
+  "convergence": [
+    {
+      "step_s": 0.002,
+      "max_arc_error_mm": 0.027348840878870462,
+      "observed_order": null,
+      "max_radius_error_m": 1.3877787807814457e-17,
+      "max_radial_speed_m_s": 1.0842021724855044e-17
+    },
+    {
+      "step_s": 0.001,
+      "max_arc_error_mm": 0.006839222935310474,
+      "observed_order": 1.999575366648221,
+      "max_radius_error_m": 1.3877787807814457e-17,
+      "max_radial_speed_m_s": 1.0842021724855044e-17
+    },
+    {
+      "step_s": 0.0005,
+      "max_arc_error_mm": 0.0017094654239446783,
+      "observed_order": 2.0002871742891686,
+      "max_radius_error_m": 1.3877787807814457e-17,
+      "max_radial_speed_m_s": 1.0842021724855044e-17
+    },
+    {
+      "step_s": 0.00025,
+      "max_arc_error_mm": 0.00042734796812915476,
+      "observed_order": 2.00006207470586,
+      "max_radius_error_m": 1.3877787807814457e-17,
+      "max_radial_speed_m_s": 2.168404344971009e-17
+    }
+  ],
+  "conservative_max_energy_error_j": 4.185452542779591e-06,
+  "conservative_relative_energy_error": 0.0010463631356948976
+}

@@ -39,7 +39,7 @@ jobs:
         run: |
           instrumentzero arena replay --out "$RUNNER_TEMP/recording.json"
           instrumentzero arena verify "$RUNNER_TEMP/recording.json"
-          python scripts/verify_recovery.py
+          python scripts/check_spring.py
           cd "$RUNNER_TEMP"
           instrumentzero arena demo --kind mixed --policy bracket --seed 117 --out reset.json
           instrumentzero arena verify reset.json
