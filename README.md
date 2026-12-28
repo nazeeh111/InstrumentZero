@@ -57,6 +57,7 @@ instrumentzero arena verify comparison.json
 | Goal | Where to start |
 | --- | --- |
 | Choose the next action | [Client tutorial](docs/arena/CLIENT.md) and [complete independent estimator](examples/arena/independent_policy.py) |
+| Compare your own policy on the same hidden cases | [Paired grading](docs/arena/GRADING.md) and [example results](examples/arena/grade.json) |
 | Use another language | [Rust participant](examples/arena/rust) with a six-measurement policy and a Python transport |
 | Separate drift from the previous load | [Three unloaded checks](docs/arena/BRACKET.md) and [balanced test](docs/arena/SPECIFICITY.md) |
 | Check whether past loads can mimic drift | [Response over time](docs/arena/RELAXATION.md) and the [measurement order search](scripts/design_order.py) |
@@ -71,10 +72,11 @@ The [released example](examples/arena/closed-trial.json) combined a sensor chang
 
 ```sh
 python examples/arena/blind_trial.py --replay examples/arena/closed-trial.json
+instrumentzero arena grade --roster examples/arena/roster.json examples/arena/closed-trial.json --check examples/arena/grade.json
 python examples/arena/blind_trial.py --out new-trial.json
 ```
 
-The first command reconstructs the decisions and gauge reading. The second runs a fresh hidden case and releases its answer after submission. The policy is blinded. The machine running this example also controls the simulator.
+These commands reconstruct the decisions and gauge reading, verify the comparison with eight built-in procedures, then run a fresh hidden case. A new case releases its answer after submission. The policy is blinded. The machine running this example also controls the simulator.
 
 ### See a misleading drift alarm
 

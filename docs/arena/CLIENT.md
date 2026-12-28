@@ -41,6 +41,12 @@ and `arena replay`. For an archived comparison, pass `--data-dir data`
 from the repository root. For an outside service submission, verify a
 closed operator audit. A participant status response alone is insufficient.
 
+## Compare a participant with all built-in procedures
+
+After a block of final simulations closes, use the [paired grading guide](GRADING.md)
+to reproduce the participant scores and compare the eight built-ins on
+the same hidden apparatuses. Keep the original roster, including failures.
+
 ## Compare different assumptions about the sensor
 
 Run the same development case with and without the ability to remember

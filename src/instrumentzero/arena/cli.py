@@ -7,7 +7,7 @@ import sqlite3
 from pathlib import Path
 
 from ..publication import publish
-from . import commands
+from . import commands, grading
 from .conditions import EXPERIMENTS
 from .trial import ALL_POLICIES
 
@@ -16,6 +16,7 @@ def add_parser(sub):
     parser = sub.add_parser("arena", help="Diagnose a simulated spring or check an archived force recording")
     actions = parser.add_subparsers(dest="mode", required=True)
     commands.add_commands(actions)
+    grading.add_parser(actions)
     demo = actions.add_parser("run", help="Simulate a public development case")
     demo.add_argument("--policy", choices=ALL_POLICIES, default="contrast")
     demo.add_argument("--seed", type=int, default=42)
@@ -32,6 +33,8 @@ def add_parser(sub):
 
 
 def run(args):
+    if args.mode == "grade":
+        return grading.run(args)
     if args.mode not in {"run", "replay", "mechanics", "compare"}:
         try:
             commands.execute(args)

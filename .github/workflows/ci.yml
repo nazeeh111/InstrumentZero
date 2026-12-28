@@ -41,6 +41,7 @@ jobs:
         run: |
           instrumentzero arena verify examples/arena/mount-42.json
           python examples/arena/blind_trial.py --replay examples/arena/closed-trial.json
+          instrumentzero arena grade --roster examples/arena/roster.json examples/arena/closed-trial.json --check examples/arena/grade.json
           python examples/arena/blind_trial.py --out "$RUNNER_TEMP/fresh-trial.json"
           instrumentzero arena verify "$RUNNER_TEMP/fresh-trial.json"
           instrumentzero arena replay --out "$RUNNER_TEMP/recording.json"
