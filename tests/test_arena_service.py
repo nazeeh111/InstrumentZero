@@ -14,6 +14,7 @@ from instrumentzero.arena.commands import demo
 from instrumentzero.arena.queue import Broker
 from instrumentzero.arena.service import audit, start_simulation, verify_receipt
 from instrumentzero.arena.transport import encode, make_server, parse, remote, respond, serve_stream
+from instrumentzero.arena.verification import verify_demo
 from instrumentzero.cli import main
 
 ABSTAIN = dict(diagnosis="unresolved", confidence=0, stiffness_n_m=None, interval_n_m=None)
@@ -69,6 +70,16 @@ def test_demo_runs_policy_through_fresh_process_and_reset():
     assert a["trial"]["session"] != b["trial"]["session"]
     assert a["reset"]["at"] < b["reset"]["at"]
     assert "token" not in json.dumps(data)
+    assert verify_demo(data)["matched_after_reset"] is True
+
+    # The individual resets pass, but they cannot represent consecutive
+    # sessions on the same instrument. Change the event copies as well.
+    for receipt, offset in ((a, -0.06), (b, 0.06)):
+        receipt["reset"].update(zero_mm=offset, span_mm=10 + offset, return_mm=offset)
+        receipt["events"][0]["detail"]["reset"] = dict(receipt["reset"])
+        assert verify_receipt(receipt)["verified"]
+    with pytest.raises(ValueError, match="Between-trial drift"):
+        verify_demo(data)
 
 
 def test_client_server_no_answer_key_or_privileged_verbs(rig):

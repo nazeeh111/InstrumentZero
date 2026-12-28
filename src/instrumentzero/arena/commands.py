@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import argparse
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -15,6 +16,24 @@ from .service import audit, start_simulation, verify_receipt
 from .transport import encode, local, parse, serve
 from .trial import ALL_POLICIES
 
+_OPERATOR_REQUIRED = {
+    "inspect": set(),
+    "claim": {"session", "key", "version"},
+    "record": {"session", "key", "reading"},
+    "uncertain": {"session", "key", "evidence"},
+    "reconcile": {"session", "key", "evidence", "outcome"},
+    "abort": {"session", "evidence"},
+}
+
+
+class _Once(argparse.Action):
+    """Never silently replace a session, receipt or disposition with a later flag."""
+
+    def __call__(self, parser, namespace, values, option_string=None):
+        if getattr(namespace, self.dest, None) is not None:
+            raise argparse.ArgumentError(self, "supply this option only once")
+        setattr(namespace, self.dest, values)
+
 
 def add_commands(actions):
     demo = actions.add_parser("demo", help="Run a client through two independent simulation resets")
@@ -23,9 +42,11 @@ def add_commands(actions):
     play = actions.add_parser("play", help="Run or resume a policy locally with a participant ticket")
     send = actions.add_parser("send", help="Send one JSON command, such as a status or cancellation")
     op = actions.add_parser("operator", help="Inspect, claim or reconcile a supervised request locally")
-    export = actions.add_parser("audit", help="Export one closed trial from the supervisor database")
+    export = actions.add_parser(
+        "audit", help="Export one finished or aborted trial from the supervisor database"
+    )
     verify = actions.add_parser("verify", help="Replay a service receipt, Lab export or recorded comparison")
-    for p in (start, server, op, export):
+    for p in (start, server, export):
         p.add_argument("--store", type=Path, required=True)
     for p in (demo, start):
         p.add_argument("--kind", choices=SCENARIOS, default="standard")
@@ -50,13 +71,16 @@ def add_commands(actions):
     server.add_argument("--port", type=int, default=8766)
     play.add_argument("--wait-s", type=int, default=0, help="Maximum seconds to poll pending work")
     send.add_argument("command_json", help="Participant command as JSON. Do not include your ticket.")
-    op.add_argument("operation", choices=["inspect", "claim", "record", "uncertain", "reconcile", "abort"])
-    op.add_argument("--session")
-    op.add_argument("--key")
-    op.add_argument("--version")
-    op.add_argument("--reading", type=Path)
-    op.add_argument("--evidence")
-    op.add_argument("--outcome", choices=["discarded", "not_executed", "completed"])
+    op.add_argument("operation", choices=_OPERATOR_REQUIRED)
+    op.add_argument("--store", action=_Once, type=Path, required=True)
+    op.add_argument(
+        "--session", action=_Once, help="Required except for inspect, where it checks the active session."
+    )
+    op.add_argument("--key", action=_Once, help="Request key for claim, record, uncertain or reconcile.")
+    op.add_argument("--version", action=_Once, help="Calibration for claim or a completed reconciliation.")
+    op.add_argument("--reading", action=_Once, type=Path, help="Receipt JSON for record only.")
+    op.add_argument("--evidence", action=_Once, help="Evidence reference for uncertain, reconcile or abort.")
+    op.add_argument("--outcome", action=_Once, choices=["discarded", "not_executed", "completed"])
     export.add_argument("--session", required=True)
     verify.add_argument("file", type=Path)
     verify.add_argument(
@@ -113,10 +137,27 @@ def _client(args):
         return execute(Client(ticket, transport=request))
 
 
+def _check_operator_args(args):
+    required = _OPERATOR_REQUIRED[args.operation]
+    if args.operation == "reconcile" and args.outcome == "completed":
+        required = required | {"version"}
+    allowed = required | {"session"}
+    if args.reading is not None and args.operation != "record":
+        raise ValueError("Use operator record --reading to preserve a receipt before reconciliation.")
+    for name in ("session", "key", "version", "reading", "evidence", "outcome"):
+        if getattr(args, name) is None:
+            if name in required:
+                raise ValueError(f"Supply --{name} for operator {args.operation}.")
+        elif name not in allowed:
+            raise ValueError(f"Unexpected --{name} for this operator {args.operation} command.")
+
+
 def _operator(args, broker):
     sid, key = args.session, args.key
     if args.operation == "inspect":
         t = broker.current()
+        if sid is not None and (not t or t["id"] != sid):
+            raise ValueError("No active trial matches --session.")
         if not t:
             return {"active": False}
         return dict(
@@ -135,8 +176,6 @@ def _operator(args, broker):
     if args.operation == "claim":
         return operator.claim(broker, sid, key, args.version)
     if args.operation == "record":
-        if not args.reading:
-            raise ValueError("Supply --reading with a receipt.")
         return operator.record(broker, sid, key, _load(args.reading, 8192))
     if args.operation == "uncertain":
         return broker.uncertain(sid, key, args.evidence)
@@ -199,6 +238,8 @@ def execute(args):
         except (KeyError, TypeError, IndexError, AttributeError) as exc:
             raise ValueError("Malformed trial receipt.") from exc
     else:
+        if args.mode == "operator":
+            _check_operator_args(args)
         if not args.store.is_file():
             raise ValueError("No existing trial database.")
         broker = Broker(args.store)
@@ -208,5 +249,10 @@ def execute(args):
     if args.mode == "demo":
         result = {k: v for k, v in result.items() if k != "runs"}
     elif args.mode == "audit":
-        result = {"saved": True, "session": args.session, "source_kind": result["trial"]["source_kind"]}
+        result = {
+            "saved": True,
+            "session": args.session,
+            "status": result["trial"]["status"],
+            "source_kind": result["trial"]["source_kind"],
+        }
     print(json.dumps(result, allow_nan=False, indent=2))

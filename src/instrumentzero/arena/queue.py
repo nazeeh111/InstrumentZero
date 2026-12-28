@@ -75,6 +75,14 @@ def _valid(cal, version, now):
     return version == cal["version"] and cal["valid_from"] <= now < cal["expires"]
 
 
+def check_reset_pair(last, ended_at, reset):
+    """Apply the same between-trial bounds at admission and in offline replay."""
+    if reset["at"] <= ended_at:
+        raise ValueError("Measure reset after releasing the previous trial.")
+    if max(abs(reset[k] - last[k]) for k in ("zero_mm", "span_mm")) > 0.10:
+        raise ValueError("Between-trial drift exceeds reset limits.")
+
+
 def _check_reset(reset, cal, now, previous):
     at, zero, span, back = (_number(reset.get(k)) for k in ("at", "zero_mm", "span_mm", "return_mm"))
     if not 0 <= now - at <= 300 or at < cal["valid_from"]:
@@ -82,11 +90,7 @@ def _check_reset(reset, cal, now, previous):
     if max(abs(zero), abs(back)) > 0.08 or abs(span - zero - 10) > 0.12 or abs(back - zero) > 0.06:
         raise ValueError("Zero, span or return after unloading is outside reset limits.")
     if previous:
-        last = json.loads(previous["reset"])
-        if at <= previous["ended_at"]:
-            raise ValueError("Measure reset after releasing the previous trial.")
-        if max(abs(zero - last["zero_mm"]), abs(span - last["span_mm"])) > 0.10:
-            raise ValueError("Between-trial drift exceeds reset limits.")
+        check_reset_pair(json.loads(previous["reset"]), previous["ended_at"], reset)
 
 
 def _log(db, sid, key, event, at, **detail):
@@ -234,11 +238,11 @@ class Broker:
             return _snapshot(db, _trial(db, sid, _tag(owner)))
 
     def closed(self, sid):
-        """Supervisor readback, available only after submission is immutable."""
+        """Supervisor readback after a submission or an irrevocable abort."""
         with self._transaction() as db:
             trial = _trial(db, sid)
-            if trial["status"] != "finished":
-                raise ValueError("No completed submission for this trial.")
+            if trial["status"] not in ("finished", "aborted"):
+                raise ValueError("Close the trial before exporting an audit.")
             return _snapshot(db, trial)
 
     def events(self, sid):
@@ -380,6 +384,10 @@ class Broker:
                     if not last.get("matched"):
                         raise ValueError("Invalid execution receipt cannot be released for scoring.")
                     record = job["record"]
+                if record is None:
+                    raise ValueError(
+                        "Missing receipt. Use operator record --reading before reconciling as completed."
+                    )
                 raw = _json(record)
                 if not _matches(trial, job, _tag(version), record, now):
                     raise ValueError("Receipt or calibration cannot be verified.")

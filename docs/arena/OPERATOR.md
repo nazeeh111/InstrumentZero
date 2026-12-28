@@ -84,21 +84,54 @@ protocol before any acquisition.
    establish whether an effect occurred and record its disposition.
 
 ~~~sh
-instrumentzero arena operator claim --store .arena/rig.sqlite --session SID --key KEY --version CAL
-instrumentzero arena operator record --store .arena/rig.sqlite --session SID --key KEY --reading receipt.json
+instrumentzero arena operator claim --store .arena/rig.sqlite --session=SID --key=KEY --version CAL
+instrumentzero arena operator record --store .arena/rig.sqlite --session=SID --key=KEY --reading receipt.json
 instrumentzero arena operator inspect --store .arena/rig.sqlite
 ~~~
 
-When the worker has stopped and the state is uncertain, use
-`operator uncertain --session SID --key KEY --evidence INCIDENT` with the
-same store. After review use `operator reconcile` with the session, key,
-store, evidence and one disposition in `--outcome`. The choices are
-`completed` with a verified receipt and `--version CAL`,
-`not_executed` with positive evidence of no execution and no receipt,
-or `discarded` after making the rig quiescent. A discarded action retains
-its charge. Never override an invalid receipt. To close an abandoned
-slot after reconciliation use `operator abort --session SID --store
-.arena/rig.sqlite --evidence INCIDENT`.
+When the worker has stopped and the state is uncertain, mark the request
+with the incident reference. Inspect the journal before retrying any command.
+Supplying `--session` to `inspect` checks that the same session is still active.
+Use the equals sign as shown so an identifier beginning with a dash is
+read as a value.
+
+~~~sh
+instrumentzero arena operator uncertain --store .arena/rig.sqlite --session=SID --key=KEY --evidence INCIDENT
+instrumentzero arena operator inspect --store .arena/rig.sqlite --session=SID
+~~~
+
+If you recover a receipt that is missing from the journal, submit it with
+`record`. Only `record` accepts `--reading`. An uncertain request stays
+charged and the reading remains private until adjudication. After checking
+the receipt and calibration, authorize release with a separate command.
+
+~~~sh
+instrumentzero arena operator record --store .arena/rig.sqlite --session=SID --key=KEY --reading recovered.json
+instrumentzero arena operator reconcile --store .arena/rig.sqlite --session=SID --key=KEY --outcome completed --version CAL --evidence REVIEW
+~~~
+
+Use exactly one disposition. For either of the following alternatives,
+omit both `--reading` and `--version` and retain the evidence reference.
+
+* `--outcome not_executed` restores the charge only with positive evidence
+  of no execution and no receipt. A missing reply alone is insufficient.
+* `--outcome discarded` retains the charge and any quarantined receipt.
+  Use it after making the rig quiescent. Never override an invalid receipt.
+
+## Archive a closed session
+
+To abandon the whole session, resolve any running or uncertain request first.
+`abort` cancels any queued request and closes the session. It takes no request
+key. Export the private journal to a fresh path after either abort or finish.
+
+~~~sh
+instrumentzero arena operator abort --session=SID --store .arena/rig.sqlite --evidence INCIDENT
+instrumentzero arena audit --session=SID --store .arena/rig.sqlite --out .arena/SID.audit.json
+~~~
+
+Check the reported session and status. An aborted export uses
+`instrumentzero.aborted-trial/1` and preserves the incident history with
+no submission or score. It cannot pass `arena verify` as a completed trial.
 
 A human still has to restore, unload, recheck calibration and bracket each
 trial. Archive the full private audit, including calibration, interventions,

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from math import isclose
 
+from .queue import check_reset_pair
 from .recorded import replay
 from .scenarios import scenario
 from .scoring import prediction
@@ -110,15 +111,15 @@ def verify_archive(obj, data_dir):
 
 def verify_demo(obj):
     if (
-        obj["source_kind"] != "simulation"
+        set(obj) != {"source_kind", "policy", "matched_after_reset", "kind", "seed", "runs", "summary"}
+        or obj["source_kind"] != "simulation"
         or obj["policy"] not in ALL_POLICIES
         or obj["matched_after_reset"] is not True
+        or not isinstance(obj["runs"], list)
         or len(obj["runs"]) != 2
+        or any(set(run) != {"receipt", "verified"} for run in obj["runs"])
     ):
         raise ValueError("Invalid demonstration metadata.")
-    a, b = (run["receipt"] for run in obj["runs"])
-    if a["trial"]["session"] == b["trial"]["session"] or a["events"][-1]["at"] >= b["reset"]["at"]:
-        raise ValueError("A distinct trial after a fresh reset is required.")
     fresh = run_trial(scenario(obj["seed"], kind=obj["kind"]), obj["policy"])
     for run in obj["runs"]:
         trial = run["receipt"]["trial"]
@@ -127,14 +128,18 @@ def verify_demo(obj):
             trial["phase"] != "development"
             or trial["generator"]["seed"] != obj["seed"]
             or trial["generator"]["kind"] != obj["kind"]
-            or run["verified"] != report
-            or report != obj["summary"]
+            or not matches(report, run["verified"])
+            or not matches(report, obj["summary"])
             or not matches(prediction(fresh["estimate"]), trial["submission"])
             or not matches(fresh["records"], trial["records"])
             or not matches(fresh["result"], trial["result"])
         ):
             raise ValueError("Reset replay or policy mismatch.")
-    return dict(**obj["summary"], matched_after_reset=True)
+    a, b = (run["receipt"] for run in obj["runs"])
+    if a["trial"]["session"] == b["trial"]["session"] or a["events"][-1]["id"] + 1 != b["events"][0]["id"]:
+        raise ValueError("Two consecutive, distinct trials are required.")
+    check_reset_pair(a["reset"], a["events"][-1]["at"], b["reset"])
+    return dict(**report, matched_after_reset=True)
 
 
 def verify(obj, data_dir):

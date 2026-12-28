@@ -20,7 +20,8 @@ Expect a mount change, a charge of 60 simulated seconds and a matching
 score after reset. Inspect both trials in the file. The service measured a
 new simulated zero, 10 mm span and unloaded return before each intervention.
 The verifier checks the measurement sequence, calibration, event order,
-cost and score. A simulation receipt is reproducible, not authenticated.
+cost and score. It checks the zero and span differences between consecutive
+resets against the broker's 0.10 mm limit. These checks establish consistency.
 Anyone with the code can create a new example.
 
 The seven client policies include the [drift-aware bracket](BRACKET.md) and
@@ -82,7 +83,7 @@ commands. The operator can release a simulation receipt after closing the
 evaluation window, using the session identifier from start.
 
 ~~~sh
-instrumentzero arena audit --store .arena/rig.sqlite --session SESSION_ID --out final.json
+instrumentzero arena audit --store .arena/rig.sqlite --session=SESSION_ID --out final.json
 instrumentzero arena verify final.json
 ~~~
 

@@ -3,12 +3,13 @@
 from __future__ import annotations
 
 import hashlib
+import json
 import random
 import re
 import secrets
 
 from .protocol import BUDGET, MENU, available, check_seed, menu
-from .queue import Broker, _check_reset, _valid
+from .queue import Broker, _check_reset, _json, _matches, _number, _tag, _valid
 from .scenarios import scenario
 from .scoring import score, validate_evidence
 from .simulator import VERSION
@@ -169,144 +170,255 @@ def dispatch(broker, ticket, command):
     return _public(broker.session(sid, owner), job)
 
 
-def audit(broker, sid):
-    """Supervisor-only export. No credentials or owner digest are exported."""
-    # A closed trial is immutable. Fetch it before collecting the journal.
-    trial = broker.closed(sid)
-    jobs, events = broker.jobs(sid), broker.events(sid)
+def _audit_trial(trial):
     receipt = _public(trial)
-    receipt["result"] = score(trial["submission"], _reference(trial))
+    if trial["status"] == "finished" and receipt["result"] is None:
+        receipt["result"] = score(trial["submission"], _reference(trial))
     if trial["context"]["mode"] == "simulated":
         receipt["generator"] = dict(
             seed=trial["context"]["seed"], kind=trial["context"]["kind"], version=VERSION
         )
+    return receipt
+
+
+def audit(broker, sid):
+    """Supervisor-only export. No credentials or owner digest are exported."""
+    # A closed trial is immutable. Fetch it before collecting the journal.
+    trial = broker.closed(sid)
+    schema = (
+        "instrumentzero.aborted-trial/1"
+        if trial["status"] == "aborted"
+        else "instrumentzero.diagnostic-trial/1"
+    )
     return dict(
         **(
             {"supervised_setup": trial["context"]["setup"]}
             if trial["context"]["mode"] == "supervised"
             else {}
         ),
-        schema="instrumentzero.diagnostic-trial/1",
-        trial=receipt,
+        schema=schema,
+        trial=_audit_trial(trial),
         calibration=trial["calibration"],
         reset=trial["reset"],
-        jobs=jobs,
-        events=events,
+        jobs=broker.jobs(sid),
+        events=broker.events(sid),
         elapsed_s=trial["ended_at"] - trial["started_at"],
     )
 
 
+def _same(left, right):
+    """Compare JSON including booleans, which otherwise compare equal to 0 and 1."""
+    return json.dumps(left, sort_keys=True, allow_nan=False) == json.dumps(
+        right, sort_keys=True, allow_nan=False
+    )
+
+
+def _check_job(job, rows, cal):
+    """One queue reservation, then cancellation or a claim and its disposition."""
+    first, last = rows[0], rows[-1]
+    if (
+        first["event"] != "queued"
+        or not _same(first["detail"], dict(action=job["action"], cost_s=job["cost_s"]))
+        or last["event"] != job["status"]
+    ):
+        raise ValueError("Mismatched request or disposition.")
+    expected = dict(
+        sid=first["sid"],
+        key=first["key"],
+        action=job["action"],
+        cost_s=job["cost_s"],
+        status=last["event"],
+        queued_at=first["at"],
+        started_at=None,
+        ended_at=last["at"],
+        version=None,
+        observed_version=None,
+        record=None,
+    )
+    index = 1
+    while index < len(rows) and rows[index]["event"] == "claim_rejected":
+        index += 1
+    if last["event"] == "cancelled":
+        if index != len(rows) - 1 or last["detail"] != {"reason": "Participant cancellation"}:
+            raise ValueError("Invalid pre-execution cancellation.")
+    else:
+        if index >= len(rows) - 1 or rows[index]["event"] != "running":
+            raise ValueError("Missing execution claim.")
+        expected.update(started_at=rows[index]["at"], version=VERSION)
+        _check_disposition(expected, rows[index:], cal, job["record"])
+    if not _same(job, expected):
+        raise ValueError("Job differs from its event history.")
+
+
+def _check_disposition(job, rows, cal, record):
+    """A disputed reading can arrive once, before adjudication or on recovery."""
+    claim, last = rows[0], rows[-1]
+    if claim["detail"] != {"version": VERSION} or not _valid(cal, VERSION, claim["at"]):
+        raise ValueError("Invalid execution claim.")
+    status, detail = last["event"], last["detail"]
+    if len(rows) == 2:
+        if status != "completed" or not _same(detail, dict(version=VERSION, matched=True)):
+            raise ValueError("Expected a matched completion after the claim.")
+    else:
+        disputed = rows[1:-1]
+        if len(disputed) > 2 or any(r["event"] != "uncertain" for r in disputed):
+            raise ValueError("Invalid dispute history.")
+        if set(disputed[0]["detail"]) == {"reason"}:
+            _tag(disputed[0]["detail"]["reason"])
+            disputed = disputed[1:]
+        if disputed:
+            # Only an invalid receipt can itself initiate a dispute. A valid
+            # receipt after a stop remains quarantined until reconciliation.
+            capture = disputed[0]
+            if len(disputed) != 1 or set(capture["detail"]) != {"version", "matched"}:
+                raise ValueError("Invalid quarantined receipt.")
+            version = _tag(capture["detail"]["version"])
+            _json(record)
+            matched = capture["at"] >= rows[-3]["at"] and _matches(
+                {"calibration": cal}, job, version, record, capture["at"]
+            )
+            if (
+                capture["detail"]["matched"] is not matched
+                or (matched and len(rows) == 3)
+                or (not matched and status == "completed")
+                or status == "not_executed"
+            ):
+                raise ValueError("Disposition contradicts the quarantined receipt.")
+            job.update(ended_at=capture["at"], observed_version=version, record=record)
+        evidence = _tag(detail.get("evidence"))
+        if detail != dict(evidence=evidence, version=VERSION if status == "completed" else None):
+            raise ValueError("Invalid adjudication evidence or version.")
+    if status == "completed":
+        _json(record)
+        if not _matches({"calibration": cal}, job, VERSION, record, last["at"]):
+            raise ValueError("Invalid measurement time or version.")
+        job.update(observed_version=VERSION, record=record)
+
+
 def _check_events(receipt):
-    """Replay the private event order against the submitted job ledger."""
+    """Replay ordered events, including stops and late receipts during clock faults."""
     trial, jobs, events = receipt["trial"], receipt["jobs"], receipt["events"]
     cal, reset = receipt["calibration"], receipt["reset"]
-    if len(events) < 2 or len(jobs) != trial["attempts"] or len(jobs) > 64:
-        raise ValueError("Missing session events or inconsistent job count.")
+    if not isinstance(jobs, list) or not isinstance(events, list) or len(events) < 2 or len(jobs) > 64:
+        raise ValueError("Missing session events or invalid job list.")
     first, last = events[0], events[-1]
     if (
         first["event"] != "started"
         or last["event"] != "finished"
-        or first["detail"] != dict(version=VERSION, phase=trial["phase"], reset=reset)
-        or not _valid(cal, VERSION, first["at"])
-        or last["at"] - first["at"] != receipt["elapsed_s"]
+        or first["key"] is not None
+        or last["key"] is not None
+        or last["detail"] != {"reason": None}
+        or not _same(first["detail"], dict(version=VERSION, phase=trial["phase"], reset=reset))
+        or set(reset) != {"at", "zero_mm", "span_mm", "return_mm"}
+        or set(cal) != {"version", "valid_from", "expires"}
+        or not _number(cal["valid_from"]) <= _number(first["at"]) < _number(cal["expires"])
+        or _number(last["at"]) - first["at"] != _number(receipt["elapsed_s"])
     ):
         raise ValueError("Invalid session boundaries or calibration.")
     _check_reset(reset, cal, first["at"], None)
-    grouped = {job["key"]: [] for job in jobs}
-    index = 0
+    latest, start, index = first["at"], 1, 0
     for i, row in enumerate(events):
-        if row["sid"] != trial["session"] or (
-            i and (events[i - 1]["id"] + 1 != row["id"] or row["at"] < events[i - 1]["at"])
+        if (
+            set(row) != {"sid", "id", "key", "event", "detail", "at"}
+            or row["sid"] != trial["session"]
+            or type(row["id"]) is not int
+            or row["id"] <= 0
+            or row["id"] != first["id"] + i
+            or not isinstance(row["detail"], dict)
         ):
-            raise ValueError("Discontinuous or out-of-order event journal.")
+            raise ValueError("Discontinuous or malformed event journal.")
+        name, now = row["event"], _number(row["at"])
+        if now < latest and name not in ("claim_rejected", "cancelled", "uncertain"):
+            raise ValueError("Execution or release during a clock regression.")
+        if name == "claim_rejected":
+            version = _tag(row["detail"].get("version"))
+            if row["detail"] != {"version": version} or (now >= latest and _valid(cal, version, now)):
+                raise ValueError("Invalid rejected claim.")
+        latest = max(latest, now)
         if not 0 < i < len(events) - 1:
             continue
-        if index >= len(jobs) or jobs[index]["key"] != row["key"]:
+        if index >= len(jobs) or jobs[index]["key"] != _tag(row["key"]):
             raise ValueError("Events do not follow request order.")
-        grouped[row["key"]].append(row)
-        if row["event"] in ("cancelled", "completed", "discarded", "not_executed"):
+        if name in ("cancelled", "completed", "discarded", "not_executed"):
+            _check_job(jobs[index], events[start : i + 1], cal)
             index += 1
+            start = i + 1
     if index != len(jobs):
         raise ValueError("Unfinished job in closed trial.")
-    for job in jobs:
-        rows = grouped[job["key"]]
-        names = [r["event"] for r in rows]
-        if (
-            names[0] != "queued"
-            or rows[0]["at"] != job["queued_at"]
-            or rows[0]["detail"] != dict(action=job["action"], cost_s=job["cost_s"])
-            or names[-1] != job["status"]
-        ):
-            raise ValueError("Mismatched receipt.")
-        if job["status"] == "cancelled":
-            if (
-                job["started_at"] is not None
-                or job["record"] is not None
-                or any(name != "claim_rejected" for name in names[1:-1])
-            ):
-                raise ValueError("Invalid pre-execution cancellation.")
-            continue
-        claims = [r for r in rows if r["event"] == "running"]
-        if (
-            len(claims) != 1
-            or claims[0]["at"] != job["started_at"]
-            or not _valid(cal, claims[0]["detail"]["version"], job["started_at"])
-            or job["version"] != VERSION
-        ):
-            raise ValueError("Invalid execution claim.")
-        if job["status"] == "completed":
-            if (
-                not _valid(cal, VERSION, job["ended_at"])
-                or job["ended_at"] > rows[-1]["at"]
-                or job["ended_at"] < job["started_at"]
-                or rows[-1]["detail"].get("version") != VERSION
-            ):
-                raise ValueError("Invalid measurement time or version.")
-        elif "uncertain" not in names or not rows[-1]["detail"].get("evidence"):
-            raise ValueError("Missing evidence for disputed work.")
 
 
 def verify_receipt(receipt):
     """Recompute the public ledger, controls, sensor draws and score from a simulation receipt."""
+    try:
+        return _verify_receipt(receipt)
+    except (KeyError, TypeError, IndexError, AttributeError) as exc:
+        raise ValueError("Malformed trial receipt.") from exc
+
+
+def _verify_receipt(receipt):
+    if receipt.get("schema") == "instrumentzero.aborted-trial/1":
+        raise ValueError("Aborted trials have no submission or score to verify.")
     if receipt.get("schema") != "instrumentzero.diagnostic-trial/1":
         raise ValueError("Unsupported trial record.")
     trial = receipt["trial"]
     if trial["status"] != "finished" or trial["source_kind"] != "simulation":
         raise ValueError("Only completed simulation receipts have reproducible sensor draws.")
-    _check_events(receipt)
+    if set(receipt) != {
+        "schema",
+        "trial",
+        "calibration",
+        "reset",
+        "jobs",
+        "events",
+        "elapsed_s",
+    }:
+        raise ValueError("Unexpected simulation audit fields.")
     cfg = trial["generator"]
     if cfg["version"] != VERSION or receipt["calibration"]["version"] != VERSION:
         raise ValueError("Unknown calibration or simulation version.")
+    _check_events(receipt)
     case = scenario(cfg["seed"], trial["phase"], cfg["kind"])
     records, spent, seen = [], 0, set()
+    revised = False
     for job in receipt["jobs"]:
-        if job["sid"] != trial["session"] or job["key"] in seen:
-            raise ValueError("Wrong trial or repeated request key.")
+        if job["key"] in seen:
+            raise ValueError("Repeated request key.")
         seen.add(job["key"])
         action = job["action"]
-        if job["cost_s"] != MENU[action].cost_s or action not in available(records, case.gauges, spent):
+        if (
+            action not in available(records, case.gauges, spent)
+            or (revised and action == "revise")
+            or type(job["cost_s"]) is not int
+            or job["cost_s"] != MENU[action].cost_s
+        ):
             raise ValueError("Invalid menu or charge.")
         if job["status"] in ("cancelled", "not_executed"):
             continue
         if job["status"] == "completed":
             record = case.read(action, records, spent)
-            if job["record"] != record or job["version"] != VERSION or job["observed_version"] != VERSION:
+            if not _same(job["record"], record):
                 raise ValueError("Observed readings or calibration differ from the simulation.")
             records.append(record)
-        elif job["status"] != "discarded":
-            raise ValueError("Unexpected job disposition.")
+        revised |= action == "revise"
         spent += job["cost_s"]
     validate_evidence(trial["submission"], records)
-    result = score(trial["submission"], case.truth())
-    if (
-        records != trial["records"]
-        or spent != trial["spent_s"]
-        or trial["budget_s"] != BUDGET
-        or trial["remaining_s"] != BUDGET - spent
-        or spent > BUDGET
-        or result != trial["result"]
-    ):
-        raise ValueError("Measurements, cost or result do not match the receipt.")
+    expected = _audit_trial(
+        dict(
+            id=_tag(trial["session"]),
+            phase=trial["phase"],
+            status="finished",
+            attempts=len(seen),
+            context=dict(mode="simulated", seed=cfg["seed"], kind=cfg["kind"]),
+            budget_s=BUDGET,
+            spent_s=spent,
+            pending=None,
+            records=records,
+            submission=trial["submission"],
+        )
+    )
+    if not _same(trial, expected):
+        raise ValueError("Closed trial fields, measurements, cost or result do not match the receipt.")
+    result = expected["result"]
     return dict(
         source_kind="simulation",
         verified=True,

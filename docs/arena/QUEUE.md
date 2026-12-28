@@ -44,6 +44,14 @@ Before every new session, record unloaded zero, the 10 mm standard and the unloa
 
 Use `finish(sid, owner, submission)` to freeze a diagnosis. An identical submission can be read back safely. `abort(sid, reason)` can cancel a queued request. Neither operation releases a running or uncertain request. Preserve the database for review, including failed jobs and calibration versions. Use event IDs for ordering, especially if the host clock changed.
 
+## Archive and check a closed trial
+
+Run `instrumentzero arena audit --store .arena/rig.sqlite --session SID --out .arena/audit.json` with a fresh private output path. The export omits the participant token and owner digest. Keep it private because it can include simulator settings, operator declarations, quarantined readings and incident references. A stopped trial has schema `instrumentzero.aborted-trial/1`, status `aborted` and null submission and result. Its journal retains the abort reason and any cancellation of queued work. Active trials cannot be exported.
+
+For a finished simulation, `instrumentzero arena verify .arena/audit.json` checks the request order, claims, timing, disposition evidence, charges and closed menu. It regenerates each scored reading and the result. A recorded observation can never accompany a refund. After an interruption, the original capture time can precede the supervisor's decision. The journal records both times.
+
+Replay checks internal consistency. It cannot authenticate an incident reference, a discarded reading or the authorship of the file. Preserve the original database and external logs for that review. Aborted and supervised audits do not produce a verified simulation score.
+
 ## Try recovery without equipment
 
 This example writes a disposable SQLite file and supplies a **simulated** receipt. The worker loses its acknowledgment after obtaining a reading. The supervisor recovers the single receipt and checks that only one charge exists.
