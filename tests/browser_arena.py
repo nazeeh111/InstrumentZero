@@ -11,9 +11,9 @@ from threading import Thread
 
 from playwright.sync_api import expect, sync_playwright
 
-from instrumentzero.arena.protocol import POLICIES
 from instrumentzero.arena.simulator import make_case
-from instrumentzero.arena.trial import studio
+from instrumentzero.arena.trial import ALL_POLICIES, studio
+from instrumentzero.arena.verification import verify_workspace
 from instrumentzero.server import make_server
 
 
@@ -33,6 +33,7 @@ def export(page):
         page.locator("#download").click()
     payload = json.loads(saved.value.path().read_text())
     assert payload["evidence"] == "simulation"
+    assert verify_workspace(payload)["verified"]
     assert payload["response"] == studio(payload["request"])
     assert len(payload["choices"]) == len(payload["response"]["records"])
     return payload
@@ -71,7 +72,9 @@ def check(browser, url, width, directory):
     assert initial["request"]["actions"] == ["zero", "mid", "high"]
     assert initial["response"]["result"] is None
     assert "truth" not in json.dumps(initial)
-    assert set(page.locator("#policy option").evaluate_all("opts => opts.map(o => o.value)")) == set(POLICIES)
+    assert set(page.locator("#policy option").evaluate_all("opts => opts.map(o => o.value)")) == set(
+        ALL_POLICIES
+    )
 
     # An unrelated reply must leave the previous completed state exportable.
     def wrong_seed(route):
@@ -145,6 +148,42 @@ def check(browser, url, width, directory):
     assert ambiguous["response"]["estimate"]["stiffness_n_m"] is None
     expect(page.locator("#actual")).to_have_text("—")
     capture(page, directory, "ambiguous-" + str(width))
+    page.locator("#again").click()
+    page.locator("#seed").fill("42")
+    page.locator("#kind").select_option("carryover")
+    page.locator("#prefill").uncheck()
+    page.locator("#setup button[type=submit]").click()
+    expect(page.locator("#trial")).to_contain_text("Drift and previous load")
+    ready(page)
+    page.locator("#policy").select_option("bracket")
+    expect(page.locator("#history")).to_be_visible()
+    ready(page)
+    follow = score(page)
+    assert follow["request"]["kind"] == "carryover"
+    assert follow["request"]["actions"][:3] == ["zero", "high", "zero"]
+    assert follow["response"]["estimate"]["rank"] == 7
+    capture(page, directory, "bracket-" + str(width))
+    page.locator("#compare").click()
+    expect(page.locator("#results details")).to_have_count(len(ALL_POLICIES), timeout=40000)
+    page.locator("#results summary").nth(1).click()
+    expect(page.locator("#results details p").nth(1)).to_contain_text("Zero load")
+    assert page.locator("#comparison-dialog").evaluate("e => e.scrollWidth <= e.clientWidth")
+    capture(page, directory, "compare-" + str(width))
+    page.locator("#dismiss").click()
+    page.locator("#new").click()
+
+    def attach(payload):
+        page.locator("#file").set_input_files(
+            {"name": "saved.json", "mimeType": "application/json", "buffer": json.dumps(payload).encode()}
+        )
+
+    attach({**initial, "choices": []})
+    expect(page.locator("#open-status")).to_contain_text("Cannot reopen")
+    attach(initial)
+    expect(page.locator("#setup")).not_to_be_visible()
+    expect(page.locator("#remaining")).to_have_text("44 s left")
+    ready(page)
+    assert export(page) == initial
     assert not errors, errors
     page.close()
     print(f"Checked reset, score, export, recovery and ambiguity at {width}px")

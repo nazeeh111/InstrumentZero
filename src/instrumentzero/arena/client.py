@@ -70,6 +70,11 @@ class Client:
 
 
 def policy(name):
+    if name == "bracket":
+        from .bracket import decide
+
+        return decide
+
     def decide(records, choices):
         action, _ = choose(records, choices, name)
         return action or prediction(infer(records).estimate())

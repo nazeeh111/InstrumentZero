@@ -57,6 +57,7 @@
         <label for="policy">Selection policy</label>
         <select id="policy" disabled>
           <option value="contrast">Diagnostic contrast</option>
+          <option value="bracket">Bracket for drift</option>
           <option value="fixed">Fixed sequence</option>
           <option value="endpoints">Fixed endpoints</option>
           <option value="target">Target variance · optical</option>
@@ -98,6 +99,7 @@
         </dl>
         <p id="explanation"></p>
         <p id="scoring"></p>
+        <button id="compare" type="button">Compare all policies</button>
         <button id="again" class="primary">Start a new trial</button>
       </div>
       <details id="guide">
@@ -106,6 +108,7 @@
         <p>Take the suggested action, run the policy until it stops, or choose your own checks. You can pause and switch policies.</p>
         <p>Reset restores the seed and opening actions. To test a policy from scratch, start a new trial and uncheck the opening readings.</p>
         <p>Probabilities depend on the assumed model and noise. The interval describes estimated stiffness under those assumptions.</p>
+        <p>Expect drift? Start an empty trial and choose Bracket for drift. It checks zero after a load and again late in the trial.</p>
         <p>All costs are simulated. This exercise never connects to equipment.</p>
       </details>
     </section>
@@ -116,6 +119,7 @@
         <p id="reason"></p>
         <div id="probabilities"></div>
         <p class="note" id="interpretation"></p>
+        <p class="note" id="history" hidden></p>
         <div class="estimate">
           <div class="row"><h3>Spring stiffness</h3><span id="stiffness"></span></div>
           <div class="row"><span>Conditional 95% interval</span><span id="interval"></span></div>
@@ -194,15 +198,37 @@
   <dialog id="setup" aria-labelledby="setup-title">
     <form>
       <h2 id="setup-title">New simulated trial</h2>
+      <label for="kind">Simulation</label>
+      <select id="kind">
+        <option value="standard">Standard spring</option>
+        <option value="mixed">Mixed conditions · hidden effects</option>
+        <option value="carryover">Drift and previous load</option>
+        <option value="rattle">RATTLE · fixed-direction load</option>
+      </select>
       <label for="seed">Seed</label>
       <input id="seed" required type="number" min="0" max="2147483647" step="1" inputmode="numeric">
       <label class="check"><input id="prefill" type="checkbox" checked> Start with readings at 0, 0.4 and 0.8 N</label>
       <p>Opening steps count toward the budget. Starting replaces the current trial.</p>
+      <div id="open-box">
+        <input id="file" type="file" accept=".json,application/json" hidden>
+        <button id="open" type="button">Open saved JSON</button>
+        <p id="open-status" role="status">The local Lab verifies the readings before reopening.</p>
+      </div>
       <div class="row">
         <button id="cancel" type="button">Cancel</button>
         <button class="primary" type="submit">Start trial</button>
       </div>
     </form>
+  </dialog>
+  <dialog id="comparison-dialog" aria-labelledby="comparison-heading">
+    <div class="row">
+      <h2 id="comparison-heading">Same spring, different policies</h2>
+      <button type="button" id="dismiss">Close</button>
+    </div>
+    <p id="comparison-context"></p>
+    <p>Each policy starts empty with 60 simulated seconds. Select a row to see its measurements.</p>
+    <div id="results" aria-live="polite"></div>
+    <p>Scores reflect this seed only. A single case cannot establish which policy works best.</p>
   </dialog>
 </body>
 </html>

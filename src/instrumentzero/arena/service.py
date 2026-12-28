@@ -9,8 +9,9 @@ import secrets
 
 from .protocol import BUDGET, MENU, available, check_seed, menu
 from .queue import Broker, _check_reset, _valid
+from .scenarios import scenario
 from .scoring import score, validate_evidence
-from .simulator import VERSION, make_case
+from .simulator import VERSION
 
 OPERATIONS = {
     "status": set(),
@@ -54,7 +55,7 @@ def start_simulation(broker: Broker, *, phase="development", seed=None, kind="st
         raise ValueError("Final sessions draw a fresh seed on the server.")
     if seed is None:
         seed = secrets.randbelow(2**31)
-    case = make_case(check_seed(seed), phase, kind)
+    case = scenario(check_seed(seed), phase, kind)
     now = broker.clock()
     # A distinct baseline fixture precedes each blinded change. This verifies
     # the software's reset rules, not a physical return to zero.
@@ -72,7 +73,7 @@ def start_simulation(broker: Broker, *, phase="development", seed=None, kind="st
 
 def _case(trial):
     context = trial["context"]
-    return make_case(context["seed"], trial["phase"], context["kind"])
+    return scenario(context["seed"], trial["phase"], context["kind"])
 
 
 def _reference(trial):
@@ -276,7 +277,7 @@ def verify_receipt(receipt):
     cfg = trial["generator"]
     if cfg["version"] != VERSION or receipt["calibration"]["version"] != VERSION:
         raise ValueError("Unknown calibration or simulation version.")
-    case = make_case(cfg["seed"], trial["phase"], cfg["kind"])
+    case = scenario(cfg["seed"], trial["phase"], cfg["kind"])
     records, spent, seen = [], 0, set()
     for job in receipt["jobs"]:
         if job["sid"] != trial["session"] or job["key"] in seen:

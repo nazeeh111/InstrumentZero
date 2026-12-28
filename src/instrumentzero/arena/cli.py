@@ -8,8 +8,8 @@ from pathlib import Path
 
 from ..publication import publish
 from . import commands
-from .protocol import POLICIES
-from .simulator import KINDS
+from .scenarios import SCENARIOS
+from .trial import ALL_POLICIES
 
 
 def add_parser(sub):
@@ -17,19 +17,22 @@ def add_parser(sub):
     actions = parser.add_subparsers(dest="mode", required=True)
     commands.add_commands(actions)
     demo = actions.add_parser("run", help="Simulate a public development case")
-    demo.add_argument("--policy", choices=POLICIES, default="contrast")
+    demo.add_argument("--policy", choices=ALL_POLICIES, default="contrast")
     demo.add_argument("--seed", type=int, default=42)
-    demo.add_argument("--kind", choices=KINDS, default="standard")
+    demo.add_argument("--kind", choices=SCENARIOS, default="standard")
+    compare = actions.add_parser("compare", help="Compare all selectors on one development case")
+    compare.add_argument("--seed", type=int, default=42)
+    compare.add_argument("--kind", choices=SCENARIOS, default="standard")
     replay = actions.add_parser("replay", help="Predict held-out recorded force from raw capacitance")
     replay.add_argument("--data-dir", type=Path, default=Path("data"))
     physics = actions.add_parser("mechanics", help="Cross-check RATTLE against angular dynamics")
     physics.add_argument("--trajectory", action="store_true", help="Include all 1,001 simulated samples")
-    for command in (demo, replay, physics):
+    for command in (demo, replay, physics, compare):
         command.add_argument("--out", type=Path, help="Save JSON at a new path")
 
 
 def run(args):
-    if args.mode not in {"run", "replay", "mechanics"}:
+    if args.mode not in {"run", "replay", "mechanics", "compare"}:
         try:
             commands.execute(args)
         except sqlite3.Error as exc:
@@ -41,6 +44,10 @@ def run(args):
         from .recorded import replay
 
         result = replay(args.data_dir)
+    elif args.mode == "compare":
+        from .trial import compare
+
+        result = compare(args.seed, args.kind)
     elif args.mode == "mechanics":
         from .mechanics import trajectory, verify
 
@@ -48,10 +55,10 @@ def run(args):
         if args.trajectory:
             result["trajectory"] = trajectory()
     else:
-        from .simulator import make_case
+        from .scenarios import scenario
         from .trial import run_trial
 
-        case = make_case(args.seed, kind=args.kind)
+        case = scenario(args.seed, kind=args.kind)
         result = dict(
             source_kind="simulation",
             phase="development",

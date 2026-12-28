@@ -23,6 +23,22 @@ The verifier checks the measurement sequence, calibration, event order,
 cost and score. A simulation receipt is reproducible, not authenticated.
 Anyone with the code can create a new example.
 
+The seven client policies include the [drift-aware bracket](BRACKET.md) and
+[six original selectors](DIAGNOSIS.md). Use `--kind mixed` for a hidden mix of
+time dependence, previous-load effects, static changes and controls. The
+paired simulator comparison is available in the Lab and the CLI.
+
+~~~sh
+instrumentzero arena demo --kind mixed --policy bracket --seed 117 --out mixed.json
+instrumentzero arena compare --kind mixed --seed 117 --out comparison.json
+instrumentzero arena verify comparison.json
+~~~
+
+The verifier also accepts JSON from **Save JSON** in the Lab, `arena run`
+and `arena replay`. For an archived comparison, pass `--data-dir data`
+from the repository root. For an outside service submission, verify a
+closed operator audit. A participant status response alone is insufficient.
+
 ## Work through a trial
 
 Keep the private database and the participant capability in separate locations

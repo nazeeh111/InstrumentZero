@@ -18,8 +18,9 @@ const diagnosis = code => code.split("+").map(name => labels[name]).join(" + ");
 const measurement = (value, unit, digits) => value == null ? "—" : value.toFixed(digits) + " " + unit;
 // An approximate probability rounding to 100% would imply certainty.
 const probability = value => value >= .9995 ? ">99.9%" : value < .0005 ? "<0.1%" : (100 * value).toFixed(1) + "%";
-const preset = (seed, policy, prefill = true) => ({
-  request: { seed, policy, actions: prefill ? [...initial] : [], finish: false },
+const scenarios = { mixed: "Mixed conditions", standard: "Standard spring", carryover: "Drift and previous load", rattle: "RATTLE" };
+const preset = (seed, policy, prefill = true, kind = "standard") => ({
+  request: { seed, policy, kind, actions: prefill ? [...initial] : [], finish: false },
   prefill,
   choices: prefill ? initial.map(() => "opening") : [],
 });
@@ -37,7 +38,7 @@ function controls() {
   const locked = pending || playing || !data;
   const next = data?.recommendation.action;
   const stopped = !next || !setting(next)?.available;
-  for (const id of ["new", "again", "reset", "download", "policy", "finish"]) {
+  for (const id of ["new", "again", "reset", "download", "policy", "finish", "compare"]) {
     element(id).disabled = locked;
   }
   element("step").disabled = locked || stopped;
@@ -72,7 +73,7 @@ async function replay(candidate) {
     const data = await response.json();
     if (!response.ok) throw new Error(data.error || "The Lab could not replay this sequence.");
     if (data.source_kind !== "simulation" || data.seed !== candidate.request.seed ||
-        data.policy !== candidate.request.policy ||
+        data.policy !== candidate.request.policy || data.kind !== candidate.request.kind ||
         data.records.length !== candidate.request.actions.length ||
         data.records.some((r, i) => r.action !== candidate.request.actions[i] ||
           !data.actions.some(a => a.id === r.action && r.cost_s === a.cost_s)) ||
@@ -129,7 +130,8 @@ function describe() {
 
 function render() {
   const { seed, policy, records, budget_s, spent_s, remaining_s, recommendation, estimate, result } = trial.response;
-  element("trial").textContent = "Seed " + seed + (result ? " · Revealed" : " · Condition hidden");
+  element("trial").textContent = "Seed " + seed + (result ? " · Revealed" : " · Condition hidden") +
+    " · " + scenarios[trial.request.kind];
   element("allowance").textContent = budget_s + " s";
   element("budget").max = budget_s;
   element("budget").value = spent_s;
@@ -180,6 +182,10 @@ function render() {
   element("support").textContent = estimate.diagnosis === "unresolved" ? "" :
     probability(estimate.confidence) + " support";
   element("reason").textContent = estimate.reason;
+  const history = element("history");
+  history.hidden = policy !== "bracket";
+  history.textContent = history.hidden ? "" : "Within-trial drift " + probability(estimate.drift_probability) +
+    " · Previous-load effect " + probability(estimate.memory_probability);
   element("interpretation").textContent = records.some(r => r.value_mm != null)
     ? "Model probabilities can overlap. A high value alone cannot rule out other causes."
     : "These are the starting probabilities. No observations have been made.";
@@ -364,10 +370,12 @@ element("view").addEventListener("change", plot);
 new ResizeObserver(plot).observe(element("chart"));
 element("retry").addEventListener("click", () => replay(failed));
 element("finish").addEventListener("click", () => replay({ ...trial, request: { ...trial.request, finish: true } }));
-element("reset").addEventListener("click", () => replay(preset(trial.request.seed, trial.request.policy, trial.prefill)));
+element("reset").addEventListener("click", () => replay(preset(trial.request.seed, trial.request.policy, trial.prefill, trial.request.kind)));
 function configure() {
+  element("open-status").textContent = "The local Lab verifies the readings before reopening.";
   element("seed").value = crypto.getRandomValues(new Uint32Array(1))[0] >>> 1;
   element("prefill").checked = trial.prefill;
+  element("kind").value = trial.request.kind;
   element("setup").showModal();
 }
 element("new").addEventListener("click", configure);
@@ -376,16 +384,93 @@ element("cancel").addEventListener("click", () => element("setup").close());
 element("setup").querySelector("form").addEventListener("submit", event => {
   event.preventDefault();
   element("setup").close();
-  replay(preset(element("seed").valueAsNumber, trial.request.policy, element("prefill").checked));
+  replay(preset(element("seed").valueAsNumber, trial.request.policy, element("prefill").checked, element("kind").value));
 });
 element("download").addEventListener("click", () => {
-  const file = { format: "instrumentzero-arena-v1", evidence: "simulation", ...trial };
+  const file = { format: "instrumentzero-arena-v2", evidence: "simulation", ...trial };
   const link = document.createElement("a");
   link.href = URL.createObjectURL(new Blob([JSON.stringify(file, null, 2) + "\n"], { type: "application/json" }));
-  link.download = "instrumentzero-trial-" + trial.request.seed + ".json";
+  link.download = "instrumentzero-" + trial.request.kind + "-" + trial.request.seed + ".json";
   link.click();
   setTimeout(() => URL.revokeObjectURL(link.href), 1000);
 });
+async function postJSON(path, payload) {
+  const response = await fetch(path, {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload), signal: AbortSignal.timeout(30000),
+  });
+  const data = await response.json();
+  if (!response.ok) throw new Error(data.error || "The Lab could not finish the request.");
+  return data;
+}
+
+let openGeneration = 0;
+element("setup").addEventListener("close", () => {
+  openGeneration++;
+  element("open").disabled = false;
+});
+element("open").addEventListener("click", () => element("file").click());
+element("file").addEventListener("change", async event => {
+  const [file] = event.target.files;
+  event.target.value = "";
+  if (!file) return;
+  const generation = ++openGeneration;
+  element("open").disabled = true;
+  element("open-status").textContent = "Verifying readings and choices…";
+  try {
+    if (file.size > 524288) throw new Error("Choose a Lab JSON file under 512 KiB.");
+    const saved = JSON.parse(await file.text());
+    const check = await postJSON("/api/arena/verify", saved);
+    if (generation !== openGeneration || !element("setup").open) return;
+    if (!check.verified || check.source_kind !== "simulation") throw new Error("Trial did not verify.");
+    element("setup").close();
+    await replay({ request: { kind: "standard", ...saved.request }, prefill: saved.prefill, choices: saved.choices });
+  } catch (error) {
+    if (generation === openGeneration) element("open-status").textContent = "Cannot reopen. " + error.message;
+  } finally {
+    if (generation === openGeneration) element("open").disabled = false;
+  }
+});
+
+element("dismiss").addEventListener("click", () => element("comparison-dialog").close());
+element("compare").addEventListener("click", async () => {
+  if (pending || !trial?.response.result) return;
+  const snapshot = trial;
+  const { seed, kind } = snapshot.request;
+  const panel = element("results");
+  element("comparison-context").textContent = "Simulation · Seed " + seed + " · " + scenarios[kind];
+  panel.textContent = "Running each policy…";
+  element("comparison-dialog").showModal();
+  try {
+    const reply = await postJSON("/api/arena/compare", { seed, kind });
+    if (snapshot !== trial || !element("comparison-dialog").open) return;
+    if (reply.seed !== seed || reply.kind !== kind || reply.source_kind !== "simulation" ||
+        reply.truth !== snapshot.response.result.truth) throw new Error("Response mismatch.");
+    const fragment = document.createDocumentFragment();
+    for (const row of reply.comparisons) {
+      const details = document.createElement("details");
+      const summary = document.createElement("summary");
+      const name = document.createElement("strong");
+      name.textContent = Array.from(element("policy").options).find(o => o.value === row.policy).textContent;
+      const cost = document.createElement("span");
+      cost.textContent = row.spent_s + " s";
+      const score = document.createElement("span");
+      score.textContent = row.score.toFixed(2) + " / 100";
+      const result = document.createElement("small");
+      result.textContent = diagnosis(row.submission.diagnosis) + (row.correct ? " · Matched" : " · Missed") +
+        " · " + measurement(row.submission.stiffness_n_m, "N/m", 2);
+      summary.append(name, cost, score, result);
+      const path = document.createElement("p");
+      path.textContent = row.actions.map(id => setting(id).label).join(" → ") || "No measurements requested.";
+      details.append(summary, path);
+      fragment.append(details);
+    }
+    panel.replaceChildren(fragment);
+  } catch (error) {
+    if (snapshot === trial) panel.textContent = "Comparison unavailable. " + error.message;
+  }
+});
+
 document.addEventListener("click", event => {
   if (!element("nav").contains(event.target)) element("nav").open = false;
 });

@@ -45,6 +45,24 @@ recoverable from the [simulator](../../src/instrumentzero/arena/simulator.py).
 The [policy code](../../src/instrumentzero/arena/policies.py) and
 [scoring rule](../../src/instrumentzero/arena/scoring.py) explain the choices and points.
 
+## Try drift or load memory
+
+Select **New trial**, then **Drift and previous load** and seed 42. Clear the
+opening-readings checkbox. Choose **Bracket for drift** and run the policy.
+The unloaded readings before, immediately after and late in the sequence
+make the time and previous-load terms separately estimable. **Mixed
+conditions** hides which of those terms, if either, is active. The
+[RATTLE option](MECHANICS.md) exercises a different force direction.
+
+After revealing a result choose **Compare all policies**. Each policy starts
+with an empty history and the same 60-second limit. Expand any row to read its
+action sequence. A manual run or one started with opening readings may differ.
+
+To continue a saved session choose **New trial → Open saved JSON**. The
+local Lab recomputes the sequence and checks the saved readings and declared
+policy choices. If the file does not match, the current trial survives. A
+manual attribution cannot authenticate the person who chose an action.
+
 ## Check the browser workflow
 
 With Chrome, the package and Python Playwright installed, run

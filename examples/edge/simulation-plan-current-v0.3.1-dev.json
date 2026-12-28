@@ -188,7 +188,7 @@
     "src/instrumentzero/export.py": "0230d2e4badd6c904fec95b68b9f73904422f7e66548589a0509b2a78c07a29c",
     "src/instrumentzero/publication.py": "60fd446ca6941bc1d816dad7c1bc5f8048bd44b580c553961c7744a9a3e60f4f",
     "src/instrumentzero/replay.py": "677d667631d15b9b6f0bd859296c4e9a123a5d0e367cf9833fae8eb7b741a91a",
-    "src/instrumentzero/server.py": "6bb6c1f78dd1c315983218e4ee4e60aef7e50ef1b1a1cf23959bdeccde94d3ec",
+    "src/instrumentzero/server.py": "9e37c161141e03a8ed9f0a48643f0451c15025d6b0f9f116cdbb8f427caaadde",
     "src/instrumentzero/spec.py": "170cfbec471b50765eead94a21b890cfe0a289b6c8e41c526dd073e0a3c5675f",
     "src/instrumentzero/web/acquisition.js": "fd4d6ff6ba99a008b121b7151f6da1abf14dcec6ce8e12a5b8bfdc1d06d93278",
     "src/instrumentzero/web/app.js": "c316fc9886523cf0ad0e31e849f25f841b638eb621f7d73cd2af40bcff2519a2",

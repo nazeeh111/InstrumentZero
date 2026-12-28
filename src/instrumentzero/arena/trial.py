@@ -2,11 +2,14 @@
 
 from __future__ import annotations
 
+from . import bracket
 from .inference import infer
 from .policies import choose
 from .protocol import BUDGET, POLICIES, available, check_seed, menu
+from .scenarios import SCENARIOS, scenario
 from .scoring import prediction, score
-from .simulator import make_case
+
+ALL_POLICIES = (*POLICIES, "bracket")
 
 
 def run_trial(case, policy):
@@ -14,13 +17,15 @@ def run_trial(case, policy):
     records = []
     while True:
         choices = available(records, case.gauges)
-        action, _ = choose(records, choices, policy)
+        action, _ = (
+            bracket.choose(records, choices) if policy == "bracket" else choose(records, choices, policy)
+        )
         if action is None:
             break
         if action not in choices:
             raise ValueError("Policy selected an unavailable action.")
         records.append(case.read(action, records))
-    estimate = infer(records).estimate()
+    estimate = bracket.estimate(records) if policy == "bracket" else infer(records).estimate()
     return dict(
         policy=policy,
         records=records,
@@ -31,18 +36,20 @@ def run_trial(case, policy):
 
 
 def studio(payload):
-    if not isinstance(payload, dict) or set(payload) != {"seed", "policy", "actions", "finish"}:
+    if not isinstance(payload, dict) or set(payload) - {"kind"} != {"seed", "policy", "actions", "finish"}:
         raise ValueError("Supply seed, policy, actions and finish.")
     seed = check_seed(payload["seed"])
+    kind = payload.get("kind", "standard")
     policy, actions, finished = payload["policy"], payload["actions"], payload["finish"]
     if (
         type(finished) is not bool
-        or policy not in POLICIES
+        or policy not in ALL_POLICIES
+        or kind not in SCENARIOS
         or not isinstance(actions, list)
         or len(actions) > 13
     ):
         raise ValueError("Invalid policy, action list or finish flag.")
-    case = make_case(seed)
+    case = scenario(seed, kind=kind)
     records = []
     for action in actions:
         if not isinstance(action, str):
@@ -50,13 +57,18 @@ def studio(payload):
         records.append(case.read(action, records))
     spent = sum(r["cost_s"] for r in records)
     choices = [] if finished else available(records, case.gauges)
-    post = infer(records)
-    estimate = post.estimate()
-    next_action, reason = (
-        (None, "Trial closed.") if finished else choose(records, choices, policy, posterior=post)
-    )
+    if policy == "bracket":
+        estimate = bracket.estimate(records)
+        next_action, reason = bracket.choose(records, choices)
+    else:
+        post = infer(records)
+        estimate = post.estimate()
+        next_action, reason = choose(records, choices, policy, posterior=post)
+    if finished:
+        next_action, reason = None, "Trial closed."
     return dict(
         source_kind="simulation",
+        kind=kind,
         seed=seed,
         policy=policy,
         budget_s=BUDGET,
@@ -67,4 +79,30 @@ def studio(payload):
         estimate=estimate,
         recommendation=dict(action=next_action, reason=reason),
         result=score(prediction(estimate), case.truth()) if finished else None,
+    )
+
+
+def compare(seed, kind):
+    """Run every public policy from empty history on a single public-seed case."""
+    case = scenario(seed, kind=kind)
+    rows = []
+    for policy in ALL_POLICIES:
+        result = run_trial(case, policy)
+        rows.append(
+            dict(
+                policy=policy,
+                spent_s=result["spent_s"],
+                actions=[r["action"] for r in result["records"]],
+                submission=prediction(result["estimate"]),
+                correct=result["result"]["correct"],
+                score=result["result"]["score"],
+            )
+        )
+    return dict(
+        source_kind="simulation",
+        kind=kind,
+        seed=seed,
+        budget_s=BUDGET,
+        truth=case.condition,
+        comparisons=rows,
     )

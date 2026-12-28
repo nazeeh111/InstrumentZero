@@ -35,7 +35,15 @@ jobs:
       - run: python -m pip install --force-reinstall dist/*.whl
       - run: cd /tmp && instrumentzero demo stiffness
       - run: cd /tmp && instrumentzero edge simulate --scenario silence --seconds 4
-      - name: Inspect the recorded fork in the installed Lab
+      - name: Replay the archived force comparison and two fresh simulator resets
+        run: |
+          instrumentzero arena replay --out "$RUNNER_TEMP/recording.json"
+          instrumentzero arena verify "$RUNNER_TEMP/recording.json"
+          python scripts/verify_recovery.py
+          cd "$RUNNER_TEMP"
+          instrumentzero arena demo --kind mixed --policy bracket --seed 117 --out reset.json
+          instrumentzero arena verify reset.json
+      - name: Inspect the installed Lab and spring workspace in Chrome
         if: matrix.python == '3.13'
         run: |
           python -m pip install --only-binary=:all: playwright==1.65.2

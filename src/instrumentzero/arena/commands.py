@@ -9,11 +9,11 @@ from tempfile import TemporaryDirectory
 from ..publication import publish
 from . import operator
 from .client import Client, policy
-from .protocol import POLICIES
 from .queue import Broker
+from .scenarios import SCENARIOS
 from .service import audit, start_simulation, verify_receipt
-from .simulator import KINDS
 from .transport import encode, local, parse, serve
+from .trial import ALL_POLICIES
 
 
 def add_commands(actions):
@@ -24,11 +24,11 @@ def add_commands(actions):
     send = actions.add_parser("send", help="Send one JSON command, such as a status or cancellation")
     op = actions.add_parser("operator", help="Inspect, claim or reconcile a supervised request locally")
     export = actions.add_parser("audit", help="Export one closed trial from the supervisor database")
-    verify = actions.add_parser("verify", help="Check a simulation receipt and reproduce its score")
+    verify = actions.add_parser("verify", help="Replay a service receipt, Lab export or recorded comparison")
     for p in (start, server, op, export):
         p.add_argument("--store", type=Path, required=True)
     for p in (demo, start):
-        p.add_argument("--kind", choices=KINDS, default="standard")
+        p.add_argument("--kind", choices=SCENARIOS, default="standard")
         p.add_argument("--seed", type=int, default=42 if p is demo else None)
     for p in (start, play, send):
         p.add_argument("--ticket", type=Path, required=True)
@@ -39,7 +39,7 @@ def add_commands(actions):
             "--local", type=Path, help="Local demonstration only. Launch service over pipes with this store."
         )
     for p in (demo, play):
-        p.add_argument("--policy", choices=POLICIES, default="contrast")
+        p.add_argument("--policy", choices=ALL_POLICIES, default="contrast")
     start.add_argument("--phase", choices=["development", "final"], default="development")
     start.add_argument(
         "--setup",
@@ -59,6 +59,9 @@ def add_commands(actions):
     op.add_argument("--outcome", choices=["discarded", "not_executed", "completed"])
     export.add_argument("--session", required=True)
     verify.add_argument("file", type=Path)
+    verify.add_argument(
+        "--data-dir", type=Path, default=Path("data"), help="Source directory for a recorded replay"
+    )
     for p in (demo, play, send, export):
         p.add_argument("--out", type=Path, required=p is export)
 
@@ -190,29 +193,9 @@ def execute(args):
     elif args.mode == "verify":
         try:
             payload = _load(args.file, 8 * 1024 * 1024)
-            if "runs" in payload:
-                if len(payload["runs"]) != 2:
-                    raise ValueError("A reset demonstration requires two runs.")
-                reports = [verify_receipt(c["receipt"]) for c in payload["runs"]]
-                first, second = (c["receipt"]["trial"] for c in payload["runs"])
-                if (
-                    reports[0] != reports[1]
-                    or first["records"] != second["records"]
-                    or first["submission"] != second["submission"]
-                    or first["session"] == second["session"]
-                    or first["generator"] != second["generator"]
-                    or first["generator"]["seed"] != payload["seed"]
-                    or first["generator"]["kind"] != payload["kind"]
-                    or payload["runs"][0]["receipt"]["events"][-1]["at"]
-                    >= payload["runs"][1]["receipt"]["reset"]["at"]
-                    or payload["summary"] != reports[0]
-                    or not payload["matched_after_reset"]
-                    or any(c["verified"] != reports[0] for c in payload["runs"])
-                ):
-                    raise ValueError("Reset replay mismatch.")
-                result = dict(**reports[0], matched_after_reset=True)
-            else:
-                result = verify_receipt(payload)
+            from .verification import verify
+
+            result = verify(payload, args.data_dir)
         except (KeyError, TypeError, IndexError, AttributeError) as exc:
             raise ValueError("Malformed trial receipt.") from exc
     else:

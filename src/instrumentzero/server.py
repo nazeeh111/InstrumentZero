@@ -131,6 +131,8 @@ def make_server(port: int = 8765, data_dir: Path | None = None) -> ThreadingHTTP
                 return self._send({"error": "Obtain /api/session and send X-InstrumentZero-Token."}, 403)
             try:
                 length = int(self.headers.get("Content-Length", "0"))
+                if urlsplit(self.path).path.startswith("/api/arena") and length > 512 * 1024:
+                    return self._send({"error": "Arena inputs must be at most 512 KiB."}, 413)
                 if not 0 < length <= 64 * 1024 * 1024:
                     return self._send({"error": "Request must be nonempty and at most 64 MiB."}, 413)
                 if self.headers.get("Content-Type", "").split(";")[0] != "application/json":
@@ -143,6 +145,14 @@ def make_server(port: int = 8765, data_dir: Path | None = None) -> ThreadingHTTP
                 if path == "/api/arena":
                     from .arena.trial import studio
                     output = studio(payload)
+                elif path == "/api/arena/compare":
+                    from .arena.trial import compare
+                    if set(payload) != {"seed", "kind"}:
+                        raise MeasurementError("Expected a seed and a simulation.")
+                    output = compare(payload["seed"], payload["kind"])
+                elif path == "/api/arena/verify":
+                    from .arena.verification import verify_workspace
+                    output = verify_workspace(payload)
                 elif path == "/api/edge/run":
                     from .edge.artifacts import export_run
                     from .edge.simulation import compare, generate
