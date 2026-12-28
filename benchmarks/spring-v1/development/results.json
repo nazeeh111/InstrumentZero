@@ -1,0 +1,3049 @@
+{
+  "blocks": {
+    "controls": {
+      "contrast": {
+        "abstention_rate": 0.16666666666666666,
+        "abstentions": 20,
+        "accuracy": 1.0,
+        "confidence_bins": [
+          {
+            "accuracy": null,
+            "low": 0,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": 1.0,
+            "low": 0.65,
+            "n": 1,
+            "reported": 0.7312794459796776
+          },
+          {
+            "accuracy": 1.0,
+            "low": 0.8,
+            "n": 9,
+            "reported": 0.873801954583621
+          },
+          {
+            "accuracy": 1.0,
+            "low": 0.9,
+            "n": 90,
+            "reported": 0.9480072512850368
+          }
+        ],
+        "confident": 90,
+        "correct": 120,
+        "coverage": 0.99,
+        "covered": 99,
+        "covered_per_eligible": 0.99,
+        "eligible": 100,
+        "error_if_confident": 0.0,
+        "estimates": 100,
+        "false_confident": 0,
+        "false_confident_rate": 0.0,
+        "mean_absolute_relative_error": 0.0016840395428975319,
+        "model_alarm_rate": 0.16666666666666666,
+        "n": 120,
+        "readings": 8.658333333333333,
+        "readout_mean_relative_error": 0.0040152271162120935,
+        "relative_error_vs_readout": 0.004366612921071075,
+        "relative_rmse": 0.002123269052628362,
+        "residual_rejection": 0.0,
+        "revisions": 0.18333333333333332,
+        "score": 99.48648233333333,
+        "seconds": 59.041666666666664,
+        "support_mse": 0.004871048590007307,
+        "width": 0.010967205186334787
+      },
+      "direct": {
+        "abstention_rate": 0.16666666666666666,
+        "abstentions": 20,
+        "accuracy": 0.9833333333333333,
+        "confidence_bins": [
+          {
+            "accuracy": 0.3333333333333333,
+            "low": 0,
+            "n": 3,
+            "reported": 0.5741374943433057
+          },
+          {
+            "accuracy": 1.0,
+            "low": 0.65,
+            "n": 15,
+            "reported": 0.7337157437269741
+          },
+          {
+            "accuracy": 1.0,
+            "low": 0.8,
+            "n": 27,
+            "reported": 0.8569386440195546
+          },
+          {
+            "accuracy": 1.0,
+            "low": 0.9,
+            "n": 55,
+            "reported": 0.9456973550326624
+          }
+        ],
+        "confident": 55,
+        "correct": 118,
+        "coverage": 0.97,
+        "covered": 97,
+        "covered_per_eligible": 0.97,
+        "eligible": 100,
+        "error_if_confident": 0.0,
+        "estimates": 100,
+        "false_confident": 0,
+        "false_confident_rate": 0.0,
+        "mean_absolute_relative_error": 0.004733400016285455,
+        "model_alarm_rate": 0.175,
+        "n": 120,
+        "readings": 6.666666666666667,
+        "readout_mean_relative_error": 0.0040152271162120935,
+        "relative_error_vs_readout": 0.0064460927271153025,
+        "relative_rmse": 0.007985283155985042,
+        "residual_rejection": null,
+        "revisions": 0.175,
+        "score": 97.42619031666666,
+        "seconds": 45.7,
+        "support_mse": 0.025306810576639745,
+        "width": 0.025206741611999883
+      },
+      "endpoints": {
+        "abstention_rate": 1.0,
+        "abstentions": 120,
+        "accuracy": 0.16666666666666666,
+        "confidence_bins": [
+          {
+            "accuracy": null,
+            "low": 0,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": null,
+            "low": 0.65,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": null,
+            "low": 0.8,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": null,
+            "low": 0.9,
+            "n": 0,
+            "reported": null
+          }
+        ],
+        "confident": 0,
+        "correct": 20,
+        "coverage": null,
+        "covered": 0,
+        "covered_per_eligible": 0.0,
+        "eligible": 100,
+        "error_if_confident": null,
+        "estimates": 0,
+        "false_confident": 0,
+        "false_confident_rate": 0.0,
+        "mean_absolute_relative_error": null,
+        "model_alarm_rate": 0.0,
+        "n": 120,
+        "readings": 11.0,
+        "readout_mean_relative_error": 0.0040152271162120935,
+        "relative_error_vs_readout": null,
+        "relative_rmse": null,
+        "residual_rejection": 0.0,
+        "revisions": 0.0,
+        "score": 16.666666666666668,
+        "seconds": 60.0,
+        "support_mse": null,
+        "width": null
+      },
+      "fixed": {
+        "abstention_rate": 0.16666666666666666,
+        "abstentions": 20,
+        "accuracy": 0.9916666666666667,
+        "confidence_bins": [
+          {
+            "accuracy": null,
+            "low": 0,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": 0.6666666666666666,
+            "low": 0.65,
+            "n": 3,
+            "reported": 0.7252011054893485
+          },
+          {
+            "accuracy": 1.0,
+            "low": 0.8,
+            "n": 12,
+            "reported": 0.851470404959988
+          },
+          {
+            "accuracy": 1.0,
+            "low": 0.9,
+            "n": 85,
+            "reported": 0.9463353191955667
+          }
+        ],
+        "confident": 85,
+        "correct": 119,
+        "coverage": 0.98,
+        "covered": 98,
+        "covered_per_eligible": 0.98,
+        "eligible": 100,
+        "error_if_confident": 0.0,
+        "estimates": 100,
+        "false_confident": 0,
+        "false_confident_rate": 0.0,
+        "mean_absolute_relative_error": 0.0018745053905726162,
+        "model_alarm_rate": 0.16666666666666666,
+        "n": 120,
+        "readings": 7.666666666666667,
+        "readout_mean_relative_error": 0.0040152271162120935,
+        "relative_error_vs_readout": 0.004325348232702093,
+        "relative_rmse": 0.002385717259236451,
+        "residual_rejection": 0.0,
+        "revisions": 1.0,
+        "score": 98.80215163333334,
+        "seconds": 55.666666666666664,
+        "support_mse": 0.010812315758831832,
+        "width": 0.013988463540146883
+      },
+      "information": {
+        "abstention_rate": 0.25,
+        "abstentions": 30,
+        "accuracy": 0.9166666666666666,
+        "confidence_bins": [
+          {
+            "accuracy": null,
+            "low": 0,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": null,
+            "low": 0.65,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": 1.0,
+            "low": 0.8,
+            "n": 11,
+            "reported": 0.8722603963453118
+          },
+          {
+            "accuracy": 1.0,
+            "low": 0.9,
+            "n": 79,
+            "reported": 0.937480905593304
+          }
+        ],
+        "confident": 79,
+        "correct": 110,
+        "coverage": 0.9777777777777777,
+        "covered": 88,
+        "covered_per_eligible": 0.88,
+        "eligible": 100,
+        "error_if_confident": 0.0,
+        "estimates": 90,
+        "false_confident": 0,
+        "false_confident_rate": 0.0,
+        "mean_absolute_relative_error": 0.0019625979319955324,
+        "model_alarm_rate": 0.16666666666666666,
+        "n": 120,
+        "readings": 8.433333333333334,
+        "readout_mean_relative_error": 0.0040152271162120935,
+        "relative_error_vs_readout": 0.004495747415747805,
+        "relative_rmse": 0.0024161673354143546,
+        "residual_rejection": 0.0,
+        "revisions": 0.175,
+        "score": 91.11909991666667,
+        "seconds": 57.84166666666667,
+        "support_mse": 0.005759702855438658,
+        "width": 0.012731700827640692
+      },
+      "no_separation": {
+        "abstention_rate": 0.16666666666666666,
+        "abstentions": 20,
+        "accuracy": 0.9916666666666667,
+        "confidence_bins": [
+          {
+            "accuracy": null,
+            "low": 0,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": 1.0,
+            "low": 0.65,
+            "n": 2,
+            "reported": 0.7165977220904578
+          },
+          {
+            "accuracy": 0.9285714285714286,
+            "low": 0.8,
+            "n": 14,
+            "reported": 0.8661737237078467
+          },
+          {
+            "accuracy": 1.0,
+            "low": 0.9,
+            "n": 84,
+            "reported": 0.9481109371242553
+          }
+        ],
+        "confident": 84,
+        "correct": 119,
+        "coverage": 0.99,
+        "covered": 99,
+        "covered_per_eligible": 0.99,
+        "eligible": 100,
+        "error_if_confident": 0.0,
+        "estimates": 100,
+        "false_confident": 0,
+        "false_confident_rate": 0.0,
+        "mean_absolute_relative_error": 0.0017857178644400604,
+        "model_alarm_rate": 0.16666666666666666,
+        "n": 120,
+        "readings": 8.65,
+        "readout_mean_relative_error": 0.0040152271162120935,
+        "relative_error_vs_readout": 0.004381967032992602,
+        "relative_rmse": 0.002245059759101877,
+        "residual_rejection": 0.008333333333333333,
+        "revisions": 0.18333333333333332,
+        "score": 98.886899775,
+        "seconds": 59.13333333333333,
+        "support_mse": 0.013924101445834829,
+        "width": 0.010933740774101969
+      },
+      "target": {
+        "abstention_rate": 1.0,
+        "abstentions": 120,
+        "accuracy": 0.16666666666666666,
+        "confidence_bins": [
+          {
+            "accuracy": null,
+            "low": 0,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": null,
+            "low": 0.65,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": null,
+            "low": 0.8,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": null,
+            "low": 0.9,
+            "n": 0,
+            "reported": null
+          }
+        ],
+        "confident": 0,
+        "correct": 20,
+        "coverage": null,
+        "covered": 0,
+        "covered_per_eligible": 0.0,
+        "eligible": 100,
+        "error_if_confident": null,
+        "estimates": 0,
+        "false_confident": 0,
+        "false_confident_rate": 0.0,
+        "mean_absolute_relative_error": null,
+        "model_alarm_rate": 0.0,
+        "n": 120,
+        "readings": 11.0,
+        "readout_mean_relative_error": 0.0040152271162120935,
+        "relative_error_vs_readout": null,
+        "relative_rmse": null,
+        "residual_rejection": 0.0,
+        "revisions": 0.0,
+        "score": 16.666666666666668,
+        "seconds": 60.0,
+        "support_mse": null,
+        "width": null
+      },
+      "target_joint": {
+        "abstention_rate": 0.275,
+        "abstentions": 33,
+        "accuracy": 0.8833333333333333,
+        "confidence_bins": [
+          {
+            "accuracy": null,
+            "low": 0,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": 1.0,
+            "low": 0.65,
+            "n": 1,
+            "reported": 0.7808513099062031
+          },
+          {
+            "accuracy": 0.9,
+            "low": 0.8,
+            "n": 10,
+            "reported": 0.8578358729174272
+          },
+          {
+            "accuracy": 1.0,
+            "low": 0.9,
+            "n": 76,
+            "reported": 0.9447409021817109
+          }
+        ],
+        "confident": 76,
+        "correct": 106,
+        "coverage": 0.9886363636363636,
+        "covered": 87,
+        "covered_per_eligible": 0.87,
+        "eligible": 100,
+        "error_if_confident": 0.0,
+        "estimates": 88,
+        "false_confident": 0,
+        "false_confident_rate": 0.0,
+        "mean_absolute_relative_error": 0.0017249563688931486,
+        "model_alarm_rate": 0.06666666666666667,
+        "n": 120,
+        "readings": 8.391666666666667,
+        "readout_mean_relative_error": 0.0040152271162120935,
+        "relative_error_vs_readout": 0.004232306175080883,
+        "relative_rmse": 0.002219827291055727,
+        "residual_rejection": 0.008333333333333333,
+        "revisions": 0.18333333333333332,
+        "score": 88.39013974999999,
+        "seconds": 58.6,
+        "support_mse": 0.014146234323004261,
+        "width": 0.010059536520332459
+      }
+    }
+  },
+  "contrast_minus": {},
+  "direction_by_stiffness": {},
+  "failures": 0,
+  "policy_runs": 960,
+  "source_kind": "simulation",
+  "strata": {
+    "controls/model": {
+      "contrast": {
+        "abstention_rate": 0.0,
+        "abstentions": 0,
+        "accuracy": 1.0,
+        "confidence_bins": [
+          {
+            "accuracy": null,
+            "low": 0,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": null,
+            "low": 0.65,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": 1.0,
+            "low": 0.8,
+            "n": 4,
+            "reported": 0.8768149881656684
+          },
+          {
+            "accuracy": 1.0,
+            "low": 0.9,
+            "n": 16,
+            "reported": 0.9456153178514962
+          }
+        ],
+        "confident": 16,
+        "correct": 20,
+        "coverage": 1.0,
+        "covered": 20,
+        "covered_per_eligible": 1.0,
+        "eligible": 20,
+        "error_if_confident": 0.0,
+        "estimates": 20,
+        "false_confident": 0,
+        "false_confident_rate": 0.0,
+        "mean_absolute_relative_error": 0.0022121073537300683,
+        "model_alarm_rate": 1.0,
+        "n": 20,
+        "readings": 8.95,
+        "readout_mean_relative_error": 0.003781316515200772,
+        "relative_error_vs_readout": 0.005291824481361601,
+        "relative_rmse": 0.0026506388236025025,
+        "residual_rejection": 0.0,
+        "revisions": 1.0,
+        "score": 99.12869665,
+        "seconds": 57.1,
+        "support_mse": 0.0055774337774483354,
+        "width": 0.01715527822001244
+      },
+      "direct": {
+        "abstention_rate": 0.0,
+        "abstentions": 0,
+        "accuracy": 1.0,
+        "confidence_bins": [
+          {
+            "accuracy": null,
+            "low": 0,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": 1.0,
+            "low": 0.65,
+            "n": 2,
+            "reported": 0.7273654952276001
+          },
+          {
+            "accuracy": 1.0,
+            "low": 0.8,
+            "n": 4,
+            "reported": 0.8449628879840394
+          },
+          {
+            "accuracy": 1.0,
+            "low": 0.9,
+            "n": 14,
+            "reported": 0.9488196705720405
+          }
+        ],
+        "confident": 14,
+        "correct": 20,
+        "coverage": 1.0,
+        "covered": 20,
+        "covered_per_eligible": 1.0,
+        "eligible": 20,
+        "error_if_confident": 0.0,
+        "estimates": 20,
+        "false_confident": 0,
+        "false_confident_rate": 0.0,
+        "mean_absolute_relative_error": 0.009310668203110172,
+        "model_alarm_rate": 1.0,
+        "n": 20,
+        "readings": 8.0,
+        "readout_mean_relative_error": 0.003781316515200772,
+        "relative_error_vs_readout": 0.011974967480664529,
+        "relative_rmse": 0.012084028300764263,
+        "residual_rejection": null,
+        "revisions": 1.0,
+        "score": 96.60058905,
+        "seconds": 58.0,
+        "support_mse": 0.01427738716113596,
+        "width": 0.061491094206706565
+      },
+      "endpoints": {
+        "abstention_rate": 1.0,
+        "abstentions": 20,
+        "accuracy": 0.0,
+        "confidence_bins": [
+          {
+            "accuracy": null,
+            "low": 0,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": null,
+            "low": 0.65,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": null,
+            "low": 0.8,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": null,
+            "low": 0.9,
+            "n": 0,
+            "reported": null
+          }
+        ],
+        "confident": 0,
+        "correct": 0,
+        "coverage": null,
+        "covered": 0,
+        "covered_per_eligible": 0.0,
+        "eligible": 20,
+        "error_if_confident": null,
+        "estimates": 0,
+        "false_confident": 0,
+        "false_confident_rate": 0.0,
+        "mean_absolute_relative_error": null,
+        "model_alarm_rate": 0.0,
+        "n": 20,
+        "readings": 11.0,
+        "readout_mean_relative_error": 0.003781316515200772,
+        "relative_error_vs_readout": null,
+        "relative_rmse": null,
+        "residual_rejection": 0.0,
+        "revisions": 0.0,
+        "score": 0.0,
+        "seconds": 60.0,
+        "support_mse": null,
+        "width": null
+      },
+      "fixed": {
+        "abstention_rate": 0.0,
+        "abstentions": 0,
+        "accuracy": 1.0,
+        "confidence_bins": [
+          {
+            "accuracy": null,
+            "low": 0,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": 1.0,
+            "low": 0.65,
+            "n": 1,
+            "reported": 0.7537416932052062
+          },
+          {
+            "accuracy": 1.0,
+            "low": 0.8,
+            "n": 4,
+            "reported": 0.8530230985774381
+          },
+          {
+            "accuracy": 1.0,
+            "low": 0.9,
+            "n": 15,
+            "reported": 0.9361538701616826
+          }
+        ],
+        "confident": 15,
+        "correct": 20,
+        "coverage": 1.0,
+        "covered": 20,
+        "covered_per_eligible": 1.0,
+        "eligible": 20,
+        "error_if_confident": 0.0,
+        "estimates": 20,
+        "false_confident": 0,
+        "false_confident_rate": 0.0,
+        "mean_absolute_relative_error": 0.002230379926544995,
+        "model_alarm_rate": 1.0,
+        "n": 20,
+        "readings": 8.0,
+        "readout_mean_relative_error": 0.003781316515200772,
+        "relative_error_vs_readout": 0.00510626788078985,
+        "relative_rmse": 0.0027304120641738357,
+        "residual_rejection": 0.0,
+        "revisions": 1.0,
+        "score": 99.0117275,
+        "seconds": 59.0,
+        "support_mse": 0.010545659423838314,
+        "width": 0.02168786183422787
+      },
+      "information": {
+        "abstention_rate": 0.0,
+        "abstentions": 0,
+        "accuracy": 1.0,
+        "confidence_bins": [
+          {
+            "accuracy": null,
+            "low": 0,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": null,
+            "low": 0.65,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": 1.0,
+            "low": 0.8,
+            "n": 5,
+            "reported": 0.8774934568799818
+          },
+          {
+            "accuracy": 1.0,
+            "low": 0.9,
+            "n": 15,
+            "reported": 0.9338167296264213
+          }
+        ],
+        "confident": 15,
+        "correct": 20,
+        "coverage": 1.0,
+        "covered": 20,
+        "covered_per_eligible": 1.0,
+        "eligible": 20,
+        "error_if_confident": 0.0,
+        "estimates": 20,
+        "false_confident": 0,
+        "false_confident_rate": 0.0,
+        "mean_absolute_relative_error": 0.0025450873474192675,
+        "model_alarm_rate": 1.0,
+        "n": 20,
+        "readings": 8.0,
+        "readout_mean_relative_error": 0.003781316515200772,
+        "relative_error_vs_readout": 0.0053166546874997165,
+        "relative_rmse": 0.0028844033617882155,
+        "residual_rejection": 0.0,
+        "revisions": 1.0,
+        "score": 98.96349065000001,
+        "seconds": 59.9,
+        "support_mse": 0.0072506406956200295,
+        "width": 0.021099672396383863
+      },
+      "no_separation": {
+        "abstention_rate": 0.0,
+        "abstentions": 0,
+        "accuracy": 1.0,
+        "confidence_bins": [
+          {
+            "accuracy": null,
+            "low": 0,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": null,
+            "low": 0.65,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": 1.0,
+            "low": 0.8,
+            "n": 4,
+            "reported": 0.87200277314381
+          },
+          {
+            "accuracy": 1.0,
+            "low": 0.9,
+            "n": 16,
+            "reported": 0.9443415478406663
+          }
+        ],
+        "confident": 16,
+        "correct": 20,
+        "coverage": 1.0,
+        "covered": 20,
+        "covered_per_eligible": 1.0,
+        "eligible": 20,
+        "error_if_confident": 0.0,
+        "estimates": 20,
+        "false_confident": 0,
+        "false_confident_rate": 0.0,
+        "mean_absolute_relative_error": 0.0022436094235673146,
+        "model_alarm_rate": 1.0,
+        "n": 20,
+        "readings": 9.0,
+        "readout_mean_relative_error": 0.003781316515200772,
+        "relative_error_vs_readout": 0.00532627461353583,
+        "relative_rmse": 0.002692157126733051,
+        "residual_rejection": 0.0,
+        "revisions": 1.0,
+        "score": 99.12712524999999,
+        "seconds": 57.0,
+        "support_mse": 0.005957763786055324,
+        "width": 0.01696611639524121
+      },
+      "target": {
+        "abstention_rate": 1.0,
+        "abstentions": 20,
+        "accuracy": 0.0,
+        "confidence_bins": [
+          {
+            "accuracy": null,
+            "low": 0,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": null,
+            "low": 0.65,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": null,
+            "low": 0.8,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": null,
+            "low": 0.9,
+            "n": 0,
+            "reported": null
+          }
+        ],
+        "confident": 0,
+        "correct": 0,
+        "coverage": null,
+        "covered": 0,
+        "covered_per_eligible": 0.0,
+        "eligible": 20,
+        "error_if_confident": null,
+        "estimates": 0,
+        "false_confident": 0,
+        "false_confident_rate": 0.0,
+        "mean_absolute_relative_error": null,
+        "model_alarm_rate": 0.0,
+        "n": 20,
+        "readings": 11.0,
+        "readout_mean_relative_error": 0.003781316515200772,
+        "relative_error_vs_readout": null,
+        "relative_rmse": null,
+        "residual_rejection": 0.0,
+        "revisions": 0.0,
+        "score": 0.0,
+        "seconds": 60.0,
+        "support_mse": null,
+        "width": null
+      },
+      "target_joint": {
+        "abstention_rate": 0.6,
+        "abstentions": 12,
+        "accuracy": 0.4,
+        "confidence_bins": [
+          {
+            "accuracy": null,
+            "low": 0,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": null,
+            "low": 0.65,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": 1.0,
+            "low": 0.8,
+            "n": 2,
+            "reported": 0.8669775896680947
+          },
+          {
+            "accuracy": 1.0,
+            "low": 0.9,
+            "n": 6,
+            "reported": 0.9329273872137444
+          }
+        ],
+        "confident": 6,
+        "correct": 8,
+        "coverage": 1.0,
+        "covered": 8,
+        "covered_per_eligible": 0.4,
+        "eligible": 20,
+        "error_if_confident": 0.0,
+        "estimates": 8,
+        "false_confident": 0,
+        "false_confident_rate": 0.0,
+        "mean_absolute_relative_error": 0.0028463007596265873,
+        "model_alarm_rate": 0.4,
+        "n": 20,
+        "readings": 9.0,
+        "readout_mean_relative_error": 0.003781316515200772,
+        "relative_error_vs_readout": 0.0050070760838090145,
+        "relative_rmse": 0.0033035993061330603,
+        "residual_rejection": 0.0,
+        "revisions": 1.0,
+        "score": 39.59136065,
+        "seconds": 57.0,
+        "support_mse": 0.008091832399521768,
+        "width": 0.018093531190669216
+      }
+    },
+    "controls/mount": {
+      "contrast": {
+        "abstention_rate": 0.0,
+        "abstentions": 0,
+        "accuracy": 1.0,
+        "confidence_bins": [
+          {
+            "accuracy": null,
+            "low": 0,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": null,
+            "low": 0.65,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": 1.0,
+            "low": 0.8,
+            "n": 1,
+            "reported": 0.899485128429232
+          },
+          {
+            "accuracy": 1.0,
+            "low": 0.9,
+            "n": 19,
+            "reported": 0.9580954619409865
+          }
+        ],
+        "confident": 19,
+        "correct": 20,
+        "coverage": 1.0,
+        "covered": 20,
+        "covered_per_eligible": 1.0,
+        "eligible": 20,
+        "error_if_confident": 0.0,
+        "estimates": 20,
+        "false_confident": 0,
+        "false_confident_rate": 0.0,
+        "mean_absolute_relative_error": 0.0013340737987196749,
+        "model_alarm_rate": 0.0,
+        "n": 20,
+        "readings": 8.0,
+        "readout_mean_relative_error": 0.004768079510939788,
+        "relative_error_vs_readout": 0.004379851070767904,
+        "relative_rmse": 0.001746269594066913,
+        "residual_rejection": 0.0,
+        "revisions": 0.05,
+        "score": 99.51624265000001,
+        "seconds": 59.75,
+        "support_mse": 0.00246752603902983,
+        "width": 0.008677702221537242
+      },
+      "direct": {
+        "abstention_rate": 0.0,
+        "abstentions": 0,
+        "accuracy": 1.0,
+        "confidence_bins": [
+          {
+            "accuracy": null,
+            "low": 0,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": 1.0,
+            "low": 0.65,
+            "n": 2,
+            "reported": 0.7408676157556691
+          },
+          {
+            "accuracy": 1.0,
+            "low": 0.8,
+            "n": 4,
+            "reported": 0.8617603613270739
+          },
+          {
+            "accuracy": 1.0,
+            "low": 0.9,
+            "n": 14,
+            "reported": 0.9435546549832224
+          }
+        ],
+        "confident": 14,
+        "correct": 20,
+        "coverage": 1.0,
+        "covered": 20,
+        "covered_per_eligible": 1.0,
+        "eligible": 20,
+        "error_if_confident": 0.0,
+        "estimates": 20,
+        "false_confident": 0,
+        "false_confident_rate": 0.0,
+        "mean_absolute_relative_error": 0.0030482942508797007,
+        "model_alarm_rate": 0.0,
+        "n": 20,
+        "readings": 8.0,
+        "readout_mean_relative_error": 0.004768079510939788,
+        "relative_error_vs_readout": 0.004362170424346695,
+        "relative_rmse": 0.0036491066831021548,
+        "residual_rejection": null,
+        "revisions": 0.0,
+        "score": 99.00547555,
+        "seconds": 54.0,
+        "support_mse": 0.013388567713736154,
+        "width": 0.015394625497677197
+      },
+      "endpoints": {
+        "abstention_rate": 1.0,
+        "abstentions": 20,
+        "accuracy": 0.0,
+        "confidence_bins": [
+          {
+            "accuracy": null,
+            "low": 0,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": null,
+            "low": 0.65,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": null,
+            "low": 0.8,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": null,
+            "low": 0.9,
+            "n": 0,
+            "reported": null
+          }
+        ],
+        "confident": 0,
+        "correct": 0,
+        "coverage": null,
+        "covered": 0,
+        "covered_per_eligible": 0.0,
+        "eligible": 20,
+        "error_if_confident": null,
+        "estimates": 0,
+        "false_confident": 0,
+        "false_confident_rate": 0.0,
+        "mean_absolute_relative_error": null,
+        "model_alarm_rate": 0.0,
+        "n": 20,
+        "readings": 11.0,
+        "readout_mean_relative_error": 0.004768079510939788,
+        "relative_error_vs_readout": null,
+        "relative_rmse": null,
+        "residual_rejection": 0.0,
+        "revisions": 0.0,
+        "score": 0.0,
+        "seconds": 60.0,
+        "support_mse": null,
+        "width": null
+      },
+      "fixed": {
+        "abstention_rate": 0.0,
+        "abstentions": 0,
+        "accuracy": 1.0,
+        "confidence_bins": [
+          {
+            "accuracy": null,
+            "low": 0,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": null,
+            "low": 0.65,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": 1.0,
+            "low": 0.8,
+            "n": 2,
+            "reported": 0.8808016583284601
+          },
+          {
+            "accuracy": 1.0,
+            "low": 0.9,
+            "n": 18,
+            "reported": 0.9591208697438002
+          }
+        ],
+        "confident": 18,
+        "correct": 20,
+        "coverage": 1.0,
+        "covered": 20,
+        "covered_per_eligible": 1.0,
+        "eligible": 20,
+        "error_if_confident": 0.0,
+        "estimates": 20,
+        "false_confident": 0,
+        "false_confident_rate": 0.0,
+        "mean_absolute_relative_error": 0.0016332940171867,
+        "model_alarm_rate": 0.0,
+        "n": 20,
+        "readings": 8.0,
+        "readout_mean_relative_error": 0.004768079510939788,
+        "relative_error_vs_readout": 0.004043695954503534,
+        "relative_rmse": 0.0022072102815540074,
+        "residual_rejection": 0.0,
+        "revisions": 1.0,
+        "score": 99.42827995,
+        "seconds": 59.0,
+        "support_mse": 0.0031582977777281536,
+        "width": 0.009802449361418577
+      },
+      "information": {
+        "abstention_rate": 0.5,
+        "abstentions": 10,
+        "accuracy": 0.5,
+        "confidence_bins": [
+          {
+            "accuracy": null,
+            "low": 0,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": null,
+            "low": 0.65,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": 1.0,
+            "low": 0.8,
+            "n": 1,
+            "reported": 0.8983282991592779
+          },
+          {
+            "accuracy": 1.0,
+            "low": 0.9,
+            "n": 9,
+            "reported": 0.9433033094686812
+          }
+        ],
+        "confident": 9,
+        "correct": 10,
+        "coverage": 1.0,
+        "covered": 10,
+        "covered_per_eligible": 0.5,
+        "eligible": 20,
+        "error_if_confident": 0.0,
+        "estimates": 10,
+        "false_confident": 0,
+        "false_confident_rate": 0.0,
+        "mean_absolute_relative_error": 0.001427444996624292,
+        "model_alarm_rate": 0.0,
+        "n": 20,
+        "readings": 8.3,
+        "readout_mean_relative_error": 0.004768079510939788,
+        "relative_error_vs_readout": 0.004867850958908393,
+        "relative_rmse": 0.0018336604094693564,
+        "residual_rejection": 0.0,
+        "revisions": 0.0,
+        "score": 49.7349258,
+        "seconds": 58.95,
+        "support_mse": 0.004382133071136732,
+        "width": 0.009786384140719561
+      },
+      "no_separation": {
+        "abstention_rate": 0.0,
+        "abstentions": 0,
+        "accuracy": 1.0,
+        "confidence_bins": [
+          {
+            "accuracy": null,
+            "low": 0,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": null,
+            "low": 0.65,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": 1.0,
+            "low": 0.8,
+            "n": 1,
+            "reported": 0.8982300439741623
+          },
+          {
+            "accuracy": 1.0,
+            "low": 0.9,
+            "n": 19,
+            "reported": 0.9524842114311967
+          }
+        ],
+        "confident": 19,
+        "correct": 20,
+        "coverage": 1.0,
+        "covered": 20,
+        "covered_per_eligible": 1.0,
+        "eligible": 20,
+        "error_if_confident": 0.0,
+        "estimates": 20,
+        "false_confident": 0,
+        "false_confident_rate": 0.0,
+        "mean_absolute_relative_error": 0.0014023789774346355,
+        "model_alarm_rate": 0.0,
+        "n": 20,
+        "readings": 8.15,
+        "readout_mean_relative_error": 0.004768079510939788,
+        "relative_error_vs_readout": 0.004184231883559814,
+        "relative_rmse": 0.001791359745399669,
+        "residual_rejection": 0.0,
+        "revisions": 0.05,
+        "score": 99.4995726,
+        "seconds": 59.8,
+        "support_mse": 0.003139116595100391,
+        "width": 0.00879806356549211
+      },
+      "target": {
+        "abstention_rate": 1.0,
+        "abstentions": 20,
+        "accuracy": 0.0,
+        "confidence_bins": [
+          {
+            "accuracy": null,
+            "low": 0,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": null,
+            "low": 0.65,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": null,
+            "low": 0.8,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": null,
+            "low": 0.9,
+            "n": 0,
+            "reported": null
+          }
+        ],
+        "confident": 0,
+        "correct": 0,
+        "coverage": null,
+        "covered": 0,
+        "covered_per_eligible": 0.0,
+        "eligible": 20,
+        "error_if_confident": null,
+        "estimates": 0,
+        "false_confident": 0,
+        "false_confident_rate": 0.0,
+        "mean_absolute_relative_error": null,
+        "model_alarm_rate": 0.0,
+        "n": 20,
+        "readings": 11.0,
+        "readout_mean_relative_error": 0.004768079510939788,
+        "relative_error_vs_readout": null,
+        "relative_rmse": null,
+        "residual_rejection": 0.0,
+        "revisions": 0.0,
+        "score": 0.0,
+        "seconds": 60.0,
+        "support_mse": null,
+        "width": null
+      },
+      "target_joint": {
+        "abstention_rate": 0.0,
+        "abstentions": 0,
+        "accuracy": 1.0,
+        "confidence_bins": [
+          {
+            "accuracy": null,
+            "low": 0,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": null,
+            "low": 0.65,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": null,
+            "low": 0.8,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": 1.0,
+            "low": 0.9,
+            "n": 20,
+            "reported": 0.9484661995000094
+          }
+        ],
+        "confident": 20,
+        "correct": 20,
+        "coverage": 1.0,
+        "covered": 20,
+        "covered_per_eligible": 1.0,
+        "eligible": 20,
+        "error_if_confident": 0.0,
+        "estimates": 20,
+        "false_confident": 0,
+        "false_confident_rate": 0.0,
+        "mean_absolute_relative_error": 0.0012049775156171695,
+        "model_alarm_rate": 0.0,
+        "n": 20,
+        "readings": 7.7,
+        "readout_mean_relative_error": 0.004768079510939788,
+        "relative_error_vs_readout": 0.00430231915604824,
+        "relative_rmse": 0.0016481927433834303,
+        "residual_rejection": 0.0,
+        "revisions": 0.0,
+        "score": 99.54682405,
+        "seconds": 58.6,
+        "support_mse": 0.003073120028227666,
+        "width": 0.008487219617317828
+      }
+    },
+    "controls/nominal": {
+      "contrast": {
+        "abstention_rate": 0.0,
+        "abstentions": 0,
+        "accuracy": 1.0,
+        "confidence_bins": [
+          {
+            "accuracy": null,
+            "low": 0,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": null,
+            "low": 0.65,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": 1.0,
+            "low": 0.8,
+            "n": 2,
+            "reported": 0.8724371575101065
+          },
+          {
+            "accuracy": 1.0,
+            "low": 0.9,
+            "n": 18,
+            "reported": 0.9500963744702834
+          }
+        ],
+        "confident": 18,
+        "correct": 20,
+        "coverage": 0.95,
+        "covered": 19,
+        "covered_per_eligible": 0.95,
+        "eligible": 20,
+        "error_if_confident": 0.0,
+        "estimates": 20,
+        "false_confident": 0,
+        "false_confident_rate": 0.0,
+        "mean_absolute_relative_error": 0.0015998216195209497,
+        "model_alarm_rate": 0.0,
+        "n": 20,
+        "readings": 8.05,
+        "readout_mean_relative_error": 0.003577923952750145,
+        "relative_error_vs_readout": 0.0036185614752576034,
+        "relative_rmse": 0.0019723347024679927,
+        "residual_rejection": 0.0,
+        "revisions": 0.0,
+        "score": 99.44447585,
+        "seconds": 60.0,
+        "support_mse": 0.003979561643499861,
+        "width": 0.008375754470258684
+      },
+      "direct": {
+        "abstention_rate": 0.0,
+        "abstentions": 0,
+        "accuracy": 0.95,
+        "confidence_bins": [
+          {
+            "accuracy": 0.0,
+            "low": 0,
+            "n": 1,
+            "reported": 0.5641214976427495
+          },
+          {
+            "accuracy": 1.0,
+            "low": 0.65,
+            "n": 3,
+            "reported": 0.7687952222662958
+          },
+          {
+            "accuracy": 1.0,
+            "low": 0.8,
+            "n": 6,
+            "reported": 0.854922186626831
+          },
+          {
+            "accuracy": 1.0,
+            "low": 0.9,
+            "n": 10,
+            "reported": 0.9391859891642298
+          }
+        ],
+        "confident": 10,
+        "correct": 19,
+        "coverage": 0.95,
+        "covered": 19,
+        "covered_per_eligible": 0.95,
+        "eligible": 20,
+        "error_if_confident": 0.0,
+        "estimates": 20,
+        "false_confident": 0,
+        "false_confident_rate": 0.0,
+        "mean_absolute_relative_error": 0.004949102651040943,
+        "model_alarm_rate": 0.05,
+        "n": 20,
+        "readings": 8.0,
+        "readout_mean_relative_error": 0.003577923952750145,
+        "relative_error_vs_readout": 0.006247239910534286,
+        "relative_rmse": 0.011314230392406682,
+        "residual_rejection": null,
+        "revisions": 0.05,
+        "score": 94.64508459999999,
+        "seconds": 54.2,
+        "support_mse": 0.03226169367673666,
+        "width": 0.017372625345310908
+      },
+      "endpoints": {
+        "abstention_rate": 1.0,
+        "abstentions": 20,
+        "accuracy": 0.0,
+        "confidence_bins": [
+          {
+            "accuracy": null,
+            "low": 0,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": null,
+            "low": 0.65,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": null,
+            "low": 0.8,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": null,
+            "low": 0.9,
+            "n": 0,
+            "reported": null
+          }
+        ],
+        "confident": 0,
+        "correct": 0,
+        "coverage": null,
+        "covered": 0,
+        "covered_per_eligible": 0.0,
+        "eligible": 20,
+        "error_if_confident": null,
+        "estimates": 0,
+        "false_confident": 0,
+        "false_confident_rate": 0.0,
+        "mean_absolute_relative_error": null,
+        "model_alarm_rate": 0.0,
+        "n": 20,
+        "readings": 11.0,
+        "readout_mean_relative_error": 0.003577923952750145,
+        "relative_error_vs_readout": null,
+        "relative_rmse": null,
+        "residual_rejection": 0.0,
+        "revisions": 0.0,
+        "score": 0.0,
+        "seconds": 60.0,
+        "support_mse": null,
+        "width": null
+      },
+      "fixed": {
+        "abstention_rate": 0.0,
+        "abstentions": 0,
+        "accuracy": 1.0,
+        "confidence_bins": [
+          {
+            "accuracy": null,
+            "low": 0,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": 1.0,
+            "low": 0.65,
+            "n": 1,
+            "reported": 0.766641149000717
+          },
+          {
+            "accuracy": 1.0,
+            "low": 0.8,
+            "n": 1,
+            "reported": 0.809004555531729
+          },
+          {
+            "accuracy": 1.0,
+            "low": 0.9,
+            "n": 18,
+            "reported": 0.9485472905083822
+          }
+        ],
+        "confident": 18,
+        "correct": 20,
+        "coverage": 0.95,
+        "covered": 19,
+        "covered_per_eligible": 0.95,
+        "eligible": 20,
+        "error_if_confident": 0.0,
+        "estimates": 20,
+        "false_confident": 0,
+        "false_confident_rate": 0.0,
+        "mean_absolute_relative_error": 0.0017662113706391198,
+        "model_alarm_rate": 0.0,
+        "n": 20,
+        "readings": 8.0,
+        "readout_mean_relative_error": 0.003577923952750145,
+        "relative_error_vs_readout": 0.0039422610755916795,
+        "relative_rmse": 0.002051111549925197,
+        "residual_rejection": 0.0,
+        "revisions": 1.0,
+        "score": 99.36311685000001,
+        "seconds": 59.0,
+        "support_mse": 0.007034587359471914,
+        "width": 0.009487737465699208
+      },
+      "information": {
+        "abstention_rate": 0.0,
+        "abstentions": 0,
+        "accuracy": 1.0,
+        "confidence_bins": [
+          {
+            "accuracy": null,
+            "low": 0,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": null,
+            "low": 0.65,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": 1.0,
+            "low": 0.8,
+            "n": 1,
+            "reported": 0.865303678621416
+          },
+          {
+            "accuracy": 1.0,
+            "low": 0.9,
+            "n": 19,
+            "reported": 0.9442502625962137
+          }
+        ],
+        "confident": 19,
+        "correct": 20,
+        "coverage": 0.95,
+        "covered": 19,
+        "covered_per_eligible": 0.95,
+        "eligible": 20,
+        "error_if_confident": 0.0,
+        "estimates": 20,
+        "false_confident": 0,
+        "false_confident_rate": 0.0,
+        "mean_absolute_relative_error": 0.001643803351948491,
+        "model_alarm_rate": 0.0,
+        "n": 20,
+        "readings": 8.0,
+        "readout_mean_relative_error": 0.003577923952750145,
+        "relative_error_vs_readout": 0.0038181529590625984,
+        "relative_rmse": 0.002029024941629341,
+        "residual_rejection": 0.0,
+        "revisions": 0.0,
+        "score": 99.39462615,
+        "seconds": 56.95,
+        "support_mse": 0.004040199871639602,
+        "width": 0.00879236995551891
+      },
+      "no_separation": {
+        "abstention_rate": 0.0,
+        "abstentions": 0,
+        "accuracy": 1.0,
+        "confidence_bins": [
+          {
+            "accuracy": null,
+            "low": 0,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": null,
+            "low": 0.65,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": 1.0,
+            "low": 0.8,
+            "n": 3,
+            "reported": 0.8684054037225168
+          },
+          {
+            "accuracy": 1.0,
+            "low": 0.9,
+            "n": 17,
+            "reported": 0.9516687024860054
+          }
+        ],
+        "confident": 17,
+        "correct": 20,
+        "coverage": 0.95,
+        "covered": 19,
+        "covered_per_eligible": 0.95,
+        "eligible": 20,
+        "error_if_confident": 0.0,
+        "estimates": 20,
+        "false_confident": 0,
+        "false_confident_rate": 0.0,
+        "mean_absolute_relative_error": 0.0016712328273575962,
+        "model_alarm_rate": 0.0,
+        "n": 20,
+        "readings": 8.1,
+        "readout_mean_relative_error": 0.003577923952750145,
+        "relative_error_vs_readout": 0.0036895085293478626,
+        "relative_rmse": 0.002008475095194951,
+        "residual_rejection": 0.0,
+        "revisions": 0.0,
+        "score": 99.4277009,
+        "seconds": 59.9,
+        "support_mse": 0.004657447449398654,
+        "width": 0.008475462827221576
+      },
+      "target": {
+        "abstention_rate": 1.0,
+        "abstentions": 20,
+        "accuracy": 0.0,
+        "confidence_bins": [
+          {
+            "accuracy": null,
+            "low": 0,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": null,
+            "low": 0.65,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": null,
+            "low": 0.8,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": null,
+            "low": 0.9,
+            "n": 0,
+            "reported": null
+          }
+        ],
+        "confident": 0,
+        "correct": 0,
+        "coverage": null,
+        "covered": 0,
+        "covered_per_eligible": 0.0,
+        "eligible": 20,
+        "error_if_confident": null,
+        "estimates": 0,
+        "false_confident": 0,
+        "false_confident_rate": 0.0,
+        "mean_absolute_relative_error": null,
+        "model_alarm_rate": 0.0,
+        "n": 20,
+        "readings": 11.0,
+        "readout_mean_relative_error": 0.003577923952750145,
+        "relative_error_vs_readout": null,
+        "relative_rmse": null,
+        "residual_rejection": 0.0,
+        "revisions": 0.0,
+        "score": 0.0,
+        "seconds": 60.0,
+        "support_mse": null,
+        "width": null
+      },
+      "target_joint": {
+        "abstention_rate": 0.0,
+        "abstentions": 0,
+        "accuracy": 1.0,
+        "confidence_bins": [
+          {
+            "accuracy": null,
+            "low": 0,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": null,
+            "low": 0.65,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": 1.0,
+            "low": 0.8,
+            "n": 3,
+            "reported": 0.8626393356014365
+          },
+          {
+            "accuracy": 1.0,
+            "low": 0.9,
+            "n": 17,
+            "reported": 0.946013571030344
+          }
+        ],
+        "confident": 17,
+        "correct": 20,
+        "coverage": 0.95,
+        "covered": 19,
+        "covered_per_eligible": 0.95,
+        "eligible": 20,
+        "error_if_confident": 0.0,
+        "estimates": 20,
+        "false_confident": 0,
+        "false_confident_rate": 0.0,
+        "mean_absolute_relative_error": 0.0016448275020451947,
+        "model_alarm_rate": 0.0,
+        "n": 20,
+        "readings": 7.25,
+        "readout_mean_relative_error": 0.003577923952750145,
+        "relative_error_vs_readout": 0.0036152473313355083,
+        "relative_rmse": 0.001977313726961981,
+        "residual_rejection": 0.0,
+        "revisions": 0.0,
+        "score": 99.42968640000001,
+        "seconds": 57.0,
+        "support_mse": 0.005431304079451696,
+        "width": 0.00826788550929081
+      }
+    },
+    "controls/sensor": {
+      "contrast": {
+        "abstention_rate": 0.0,
+        "abstentions": 0,
+        "accuracy": 1.0,
+        "confidence_bins": [
+          {
+            "accuracy": null,
+            "low": 0,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": null,
+            "low": 0.65,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": 1.0,
+            "low": 0.8,
+            "n": 1,
+            "reported": 0.8398639733768938
+          },
+          {
+            "accuracy": 1.0,
+            "low": 0.9,
+            "n": 19,
+            "reported": 0.9461916413093039
+          }
+        ],
+        "confident": 19,
+        "correct": 20,
+        "coverage": 1.0,
+        "covered": 20,
+        "covered_per_eligible": 1.0,
+        "eligible": 20,
+        "error_if_confident": 0.0,
+        "estimates": 20,
+        "false_confident": 0,
+        "false_confident_rate": 0.0,
+        "mean_absolute_relative_error": 0.0014003131253673435,
+        "model_alarm_rate": 0.0,
+        "n": 20,
+        "readings": 8.0,
+        "readout_mean_relative_error": 0.0037367115958120978,
+        "relative_error_vs_readout": 0.003948788377486368,
+        "relative_rmse": 0.0015924696084448427,
+        "residual_rejection": 0.0,
+        "revisions": 0.0,
+        "score": 99.50431515,
+        "seconds": 59.95,
+        "support_mse": 0.004390111405593366,
+        "width": 0.008624889396369337
+      },
+      "direct": {
+        "abstention_rate": 0.0,
+        "abstentions": 0,
+        "accuracy": 1.0,
+        "confidence_bins": [
+          {
+            "accuracy": 1.0,
+            "low": 0,
+            "n": 1,
+            "reported": 0.6483971278977216
+          },
+          {
+            "accuracy": 1.0,
+            "low": 0.65,
+            "n": 4,
+            "reported": 0.7109572564771118
+          },
+          {
+            "accuracy": 1.0,
+            "low": 0.8,
+            "n": 7,
+            "reported": 0.8689680859977246
+          },
+          {
+            "accuracy": 1.0,
+            "low": 0.9,
+            "n": 8,
+            "reported": 0.9492467537000576
+          }
+        ],
+        "confident": 8,
+        "correct": 20,
+        "coverage": 1.0,
+        "covered": 20,
+        "covered_per_eligible": 1.0,
+        "eligible": 20,
+        "error_if_confident": 0.0,
+        "estimates": 20,
+        "false_confident": 0,
+        "false_confident_rate": 0.0,
+        "mean_absolute_relative_error": 0.003332394857216446,
+        "model_alarm_rate": 0.0,
+        "n": 20,
+        "readings": 8.0,
+        "readout_mean_relative_error": 0.0037367115958120978,
+        "relative_error_vs_readout": 0.004392416905567331,
+        "relative_rmse": 0.0037276188496240138,
+        "residual_rejection": null,
+        "revisions": 0.0,
+        "score": 98.9478943,
+        "seconds": 54.0,
+        "support_mse": 0.0302869436796536,
+        "width": 0.015425066771358884
+      },
+      "endpoints": {
+        "abstention_rate": 1.0,
+        "abstentions": 20,
+        "accuracy": 0.0,
+        "confidence_bins": [
+          {
+            "accuracy": null,
+            "low": 0,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": null,
+            "low": 0.65,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": null,
+            "low": 0.8,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": null,
+            "low": 0.9,
+            "n": 0,
+            "reported": null
+          }
+        ],
+        "confident": 0,
+        "correct": 0,
+        "coverage": null,
+        "covered": 0,
+        "covered_per_eligible": 0.0,
+        "eligible": 20,
+        "error_if_confident": null,
+        "estimates": 0,
+        "false_confident": 0,
+        "false_confident_rate": 0.0,
+        "mean_absolute_relative_error": null,
+        "model_alarm_rate": 0.0,
+        "n": 20,
+        "readings": 11.0,
+        "readout_mean_relative_error": 0.0037367115958120978,
+        "relative_error_vs_readout": null,
+        "relative_rmse": null,
+        "residual_rejection": 0.0,
+        "revisions": 0.0,
+        "score": 0.0,
+        "seconds": 60.0,
+        "support_mse": null,
+        "width": null
+      },
+      "fixed": {
+        "abstention_rate": 0.0,
+        "abstentions": 0,
+        "accuracy": 1.0,
+        "confidence_bins": [
+          {
+            "accuracy": null,
+            "low": 0,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": null,
+            "low": 0.65,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": 1.0,
+            "low": 0.8,
+            "n": 2,
+            "reported": 0.8244415869756103
+          },
+          {
+            "accuracy": 1.0,
+            "low": 0.9,
+            "n": 18,
+            "reported": 0.9482881731802784
+          }
+        ],
+        "confident": 18,
+        "correct": 20,
+        "coverage": 0.95,
+        "covered": 19,
+        "covered_per_eligible": 0.95,
+        "eligible": 20,
+        "error_if_confident": 0.0,
+        "estimates": 20,
+        "false_confident": 0,
+        "false_confident_rate": 0.0,
+        "mean_absolute_relative_error": 0.0015927526834592972,
+        "model_alarm_rate": 0.0,
+        "n": 20,
+        "readings": 8.0,
+        "readout_mean_relative_error": 0.0037367115958120978,
+        "relative_error_vs_readout": 0.0036643758469633416,
+        "relative_rmse": 0.0020103686486384596,
+        "residual_rejection": 0.0,
+        "revisions": 1.0,
+        "score": 99.36274015000001,
+        "seconds": 59.0,
+        "support_mse": 0.005688420974264638,
+        "width": 0.012045199761078996
+      },
+      "information": {
+        "abstention_rate": 0.0,
+        "abstentions": 0,
+        "accuracy": 1.0,
+        "confidence_bins": [
+          {
+            "accuracy": null,
+            "low": 0,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": null,
+            "low": 0.65,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": 1.0,
+            "low": 0.8,
+            "n": 2,
+            "reported": 0.8835388625822267
+          },
+          {
+            "accuracy": 1.0,
+            "low": 0.9,
+            "n": 18,
+            "reported": 0.9427766385905127
+          }
+        ],
+        "confident": 18,
+        "correct": 20,
+        "coverage": 1.0,
+        "covered": 20,
+        "covered_per_eligible": 1.0,
+        "eligible": 20,
+        "error_if_confident": 0.0,
+        "estimates": 20,
+        "false_confident": 0,
+        "false_confident_rate": 0.0,
+        "mean_absolute_relative_error": 0.0019192802707760667,
+        "model_alarm_rate": 0.0,
+        "n": 20,
+        "readings": 9.0,
+        "readout_mean_relative_error": 0.0037367115958120978,
+        "relative_error_vs_readout": 0.0039331205855621,
+        "relative_rmse": 0.0022705842622133955,
+        "residual_rejection": 0.0,
+        "revisions": 0.0,
+        "score": 99.34597464999999,
+        "seconds": 57.15,
+        "support_mse": 0.004525254178236731,
+        "width": 0.01080676826888078
+      },
+      "no_separation": {
+        "abstention_rate": 0.0,
+        "abstentions": 0,
+        "accuracy": 1.0,
+        "confidence_bins": [
+          {
+            "accuracy": null,
+            "low": 0,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": null,
+            "low": 0.65,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": 1.0,
+            "low": 0.8,
+            "n": 2,
+            "reported": 0.8258224780410531
+          },
+          {
+            "accuracy": 1.0,
+            "low": 0.9,
+            "n": 18,
+            "reported": 0.9464788080726473
+          }
+        ],
+        "confident": 18,
+        "correct": 20,
+        "coverage": 1.0,
+        "covered": 20,
+        "covered_per_eligible": 1.0,
+        "eligible": 20,
+        "error_if_confident": 0.0,
+        "estimates": 20,
+        "false_confident": 0,
+        "false_confident_rate": 0.0,
+        "mean_absolute_relative_error": 0.00146556336594429,
+        "model_alarm_rate": 0.0,
+        "n": 20,
+        "readings": 8.0,
+        "readout_mean_relative_error": 0.0037367115958120978,
+        "relative_error_vs_readout": 0.004014009408344965,
+        "relative_rmse": 0.0016533299520366685,
+        "residual_rejection": 0.0,
+        "revisions": 0.0,
+        "score": 99.49209915,
+        "seconds": 60.0,
+        "support_mse": 0.005987514876994475,
+        "width": 0.008591527973196582
+      },
+      "target": {
+        "abstention_rate": 1.0,
+        "abstentions": 20,
+        "accuracy": 0.0,
+        "confidence_bins": [
+          {
+            "accuracy": null,
+            "low": 0,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": null,
+            "low": 0.65,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": null,
+            "low": 0.8,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": null,
+            "low": 0.9,
+            "n": 0,
+            "reported": null
+          }
+        ],
+        "confident": 0,
+        "correct": 0,
+        "coverage": null,
+        "covered": 0,
+        "covered_per_eligible": 0.0,
+        "eligible": 20,
+        "error_if_confident": null,
+        "estimates": 0,
+        "false_confident": 0,
+        "false_confident_rate": 0.0,
+        "mean_absolute_relative_error": null,
+        "model_alarm_rate": 0.0,
+        "n": 20,
+        "readings": 11.0,
+        "readout_mean_relative_error": 0.0037367115958120978,
+        "relative_error_vs_readout": null,
+        "relative_rmse": null,
+        "residual_rejection": 0.0,
+        "revisions": 0.0,
+        "score": 0.0,
+        "seconds": 60.0,
+        "support_mse": null,
+        "width": null
+      },
+      "target_joint": {
+        "abstention_rate": 0.0,
+        "abstentions": 0,
+        "accuracy": 1.0,
+        "confidence_bins": [
+          {
+            "accuracy": null,
+            "low": 0,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": null,
+            "low": 0.65,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": 1.0,
+            "low": 0.8,
+            "n": 2,
+            "reported": 0.8258224780410508
+          },
+          {
+            "accuracy": 1.0,
+            "low": 0.9,
+            "n": 18,
+            "reported": 0.9464788080726474
+          }
+        ],
+        "confident": 18,
+        "correct": 20,
+        "coverage": 1.0,
+        "covered": 20,
+        "covered_per_eligible": 1.0,
+        "eligible": 20,
+        "error_if_confident": 0.0,
+        "estimates": 20,
+        "false_confident": 0,
+        "false_confident_rate": 0.0,
+        "mean_absolute_relative_error": 0.001465563365944477,
+        "model_alarm_rate": 0.0,
+        "n": 20,
+        "readings": 8.0,
+        "readout_mean_relative_error": 0.0037367115958120978,
+        "relative_error_vs_readout": 0.004014009408344693,
+        "relative_rmse": 0.0016533299520368687,
+        "residual_rejection": 0.0,
+        "revisions": 0.0,
+        "score": 99.49209915,
+        "seconds": 60.0,
+        "support_mse": 0.005987514876994513,
+        "width": 0.00859152797319661
+      }
+    },
+    "controls/specimen": {
+      "contrast": {
+        "abstention_rate": 0.0,
+        "abstentions": 0,
+        "accuracy": 1.0,
+        "confidence_bins": [
+          {
+            "accuracy": null,
+            "low": 0,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": 1.0,
+            "low": 0.65,
+            "n": 1,
+            "reported": 0.7312794459796776
+          },
+          {
+            "accuracy": 1.0,
+            "low": 0.8,
+            "n": 1,
+            "reported": 0.8727342217635767
+          },
+          {
+            "accuracy": 1.0,
+            "low": 0.9,
+            "n": 18,
+            "reported": 0.9393121015449312
+          }
+        ],
+        "confident": 18,
+        "correct": 20,
+        "coverage": 1.0,
+        "covered": 20,
+        "covered_per_eligible": 1.0,
+        "eligible": 20,
+        "error_if_confident": 0.0,
+        "estimates": 20,
+        "false_confident": 0,
+        "false_confident_rate": 0.0,
+        "mean_absolute_relative_error": 0.0018738818171496225,
+        "model_alarm_rate": 0.0,
+        "n": 20,
+        "readings": 8.65,
+        "readout_mean_relative_error": 0.004212104006357664,
+        "relative_error_vs_readout": 0.004594039200481898,
+        "relative_rmse": 0.0024576309829824425,
+        "residual_rejection": 0.0,
+        "revisions": 0.0,
+        "score": 99.32516369999999,
+        "seconds": 59.4,
+        "support_mse": 0.007940610084465142,
+        "width": 0.012002401623496238
+      },
+      "direct": {
+        "abstention_rate": 0.0,
+        "abstentions": 0,
+        "accuracy": 0.95,
+        "confidence_bins": [
+          {
+            "accuracy": 0.0,
+            "low": 0,
+            "n": 1,
+            "reported": 0.5098938574894462
+          },
+          {
+            "accuracy": 1.0,
+            "low": 0.65,
+            "n": 4,
+            "reported": 0.7297638103076849
+          },
+          {
+            "accuracy": 1.0,
+            "low": 0.8,
+            "n": 6,
+            "reported": 0.8496901115897436
+          },
+          {
+            "accuracy": 1.0,
+            "low": 0.9,
+            "n": 9,
+            "reported": 0.9482533386422217
+          }
+        ],
+        "confident": 9,
+        "correct": 19,
+        "coverage": 0.9,
+        "covered": 18,
+        "covered_per_eligible": 0.9,
+        "eligible": 20,
+        "error_if_confident": 0.0,
+        "estimates": 20,
+        "false_confident": 0,
+        "false_confident_rate": 0.0,
+        "mean_absolute_relative_error": 0.0030265401191800125,
+        "model_alarm_rate": 0.0,
+        "n": 20,
+        "readings": 8.0,
+        "readout_mean_relative_error": 0.004212104006357664,
+        "relative_error_vs_readout": 0.005253668914463672,
+        "relative_rmse": 0.004192500946622242,
+        "residual_rejection": null,
+        "revisions": 0.0,
+        "score": 95.35809839999999,
+        "seconds": 54.0,
+        "support_mse": 0.03631946065193635,
+        "width": 0.016350296238945856
+      },
+      "endpoints": {
+        "abstention_rate": 1.0,
+        "abstentions": 20,
+        "accuracy": 0.0,
+        "confidence_bins": [
+          {
+            "accuracy": null,
+            "low": 0,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": null,
+            "low": 0.65,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": null,
+            "low": 0.8,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": null,
+            "low": 0.9,
+            "n": 0,
+            "reported": null
+          }
+        ],
+        "confident": 0,
+        "correct": 0,
+        "coverage": null,
+        "covered": 0,
+        "covered_per_eligible": 0.0,
+        "eligible": 20,
+        "error_if_confident": null,
+        "estimates": 0,
+        "false_confident": 0,
+        "false_confident_rate": 0.0,
+        "mean_absolute_relative_error": null,
+        "model_alarm_rate": 0.0,
+        "n": 20,
+        "readings": 11.0,
+        "readout_mean_relative_error": 0.004212104006357664,
+        "relative_error_vs_readout": null,
+        "relative_rmse": null,
+        "residual_rejection": 0.0,
+        "revisions": 0.0,
+        "score": 0.0,
+        "seconds": 60.0,
+        "support_mse": null,
+        "width": null
+      },
+      "fixed": {
+        "abstention_rate": 0.0,
+        "abstentions": 0,
+        "accuracy": 0.95,
+        "confidence_bins": [
+          {
+            "accuracy": null,
+            "low": 0,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": 0.0,
+            "low": 0.65,
+            "n": 1,
+            "reported": 0.6552204742621218
+          },
+          {
+            "accuracy": 1.0,
+            "low": 0.8,
+            "n": 3,
+            "reported": 0.8620204730234113
+          },
+          {
+            "accuracy": 1.0,
+            "low": 0.9,
+            "n": 16,
+            "reported": 0.9368112548383521
+          }
+        ],
+        "confident": 16,
+        "correct": 19,
+        "coverage": 1.0,
+        "covered": 20,
+        "covered_per_eligible": 1.0,
+        "eligible": 20,
+        "error_if_confident": 0.0,
+        "estimates": 20,
+        "false_confident": 0,
+        "false_confident_rate": 0.0,
+        "mean_absolute_relative_error": 0.0021498889550329676,
+        "model_alarm_rate": 0.0,
+        "n": 20,
+        "readings": 8.0,
+        "readout_mean_relative_error": 0.004212104006357664,
+        "relative_error_vs_readout": 0.00487014040566206,
+        "relative_rmse": 0.0028076086344511605,
+        "residual_rejection": 0.0,
+        "revisions": 1.0,
+        "score": 95.64704535,
+        "seconds": 59.0,
+        "support_mse": 0.027634613258856144,
+        "width": 0.01691906927830976
+      },
+      "information": {
+        "abstention_rate": 0.0,
+        "abstentions": 0,
+        "accuracy": 1.0,
+        "confidence_bins": [
+          {
+            "accuracy": null,
+            "low": 0,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": null,
+            "low": 0.65,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": 1.0,
+            "low": 0.8,
+            "n": 2,
+            "reported": 0.8383436862266876
+          },
+          {
+            "accuracy": 1.0,
+            "low": 0.9,
+            "n": 18,
+            "reported": 0.9251820182388487
+          }
+        ],
+        "confident": 18,
+        "correct": 20,
+        "coverage": 0.95,
+        "covered": 19,
+        "covered_per_eligible": 0.95,
+        "eligible": 20,
+        "error_if_confident": 0.0,
+        "estimates": 20,
+        "false_confident": 0,
+        "false_confident_rate": 0.0,
+        "mean_absolute_relative_error": 0.0020097972255239227,
+        "model_alarm_rate": 0.0,
+        "n": 20,
+        "readings": 8.05,
+        "readout_mean_relative_error": 0.004212104006357664,
+        "relative_error_vs_readout": 0.004729009659286509,
+        "relative_rmse": 0.0026451762813784144,
+        "residual_rejection": 0.0,
+        "revisions": 0.0,
+        "score": 99.27558225,
+        "seconds": 57.0,
+        "support_mse": 0.007911501568409234,
+        "width": 0.011700651033239784
+      },
+      "no_separation": {
+        "abstention_rate": 0.0,
+        "abstentions": 0,
+        "accuracy": 0.95,
+        "confidence_bins": [
+          {
+            "accuracy": null,
+            "low": 0,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": 1.0,
+            "low": 0.65,
+            "n": 2,
+            "reported": 0.7165977220904578
+          },
+          {
+            "accuracy": 0.75,
+            "low": 0.8,
+            "n": 4,
+            "reported": 0.8708324570276988
+          },
+          {
+            "accuracy": 1.0,
+            "low": 0.9,
+            "n": 14,
+            "reported": 0.9442619605874512
+          }
+        ],
+        "confident": 14,
+        "correct": 19,
+        "coverage": 1.0,
+        "covered": 20,
+        "covered_per_eligible": 1.0,
+        "eligible": 20,
+        "error_if_confident": 0.0,
+        "estimates": 20,
+        "false_confident": 0,
+        "false_confident_rate": 0.0,
+        "mean_absolute_relative_error": 0.0021458047278964647,
+        "model_alarm_rate": 0.0,
+        "n": 20,
+        "readings": 8.55,
+        "readout_mean_relative_error": 0.004212104006357664,
+        "relative_error_vs_readout": 0.004695810730174538,
+        "relative_rmse": 0.0028244140523151057,
+        "residual_rejection": 0.0,
+        "revisions": 0.0,
+        "score": 95.77490075,
+        "seconds": 59.55,
+        "support_mse": 0.0498786645216253,
+        "width": 0.011837533109358376
+      },
+      "target": {
+        "abstention_rate": 1.0,
+        "abstentions": 20,
+        "accuracy": 0.0,
+        "confidence_bins": [
+          {
+            "accuracy": null,
+            "low": 0,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": null,
+            "low": 0.65,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": null,
+            "low": 0.8,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": null,
+            "low": 0.9,
+            "n": 0,
+            "reported": null
+          }
+        ],
+        "confident": 0,
+        "correct": 0,
+        "coverage": null,
+        "covered": 0,
+        "covered_per_eligible": 0.0,
+        "eligible": 20,
+        "error_if_confident": null,
+        "estimates": 0,
+        "false_confident": 0,
+        "false_confident_rate": 0.0,
+        "mean_absolute_relative_error": null,
+        "model_alarm_rate": 0.0,
+        "n": 20,
+        "readings": 11.0,
+        "readout_mean_relative_error": 0.004212104006357664,
+        "relative_error_vs_readout": null,
+        "relative_rmse": null,
+        "residual_rejection": 0.0,
+        "revisions": 0.0,
+        "score": 0.0,
+        "seconds": 60.0,
+        "support_mse": null,
+        "width": null
+      },
+      "target_joint": {
+        "abstention_rate": 0.05,
+        "abstentions": 1,
+        "accuracy": 0.9,
+        "confidence_bins": [
+          {
+            "accuracy": null,
+            "low": 0,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": 1.0,
+            "low": 0.65,
+            "n": 1,
+            "reported": 0.7808513099062031
+          },
+          {
+            "accuracy": 0.6666666666666666,
+            "low": 0.8,
+            "n": 3,
+            "reported": 0.8682801956505576
+          },
+          {
+            "accuracy": 1.0,
+            "low": 0.9,
+            "n": 15,
+            "reported": 0.9409713999802578
+          }
+        ],
+        "confident": 15,
+        "correct": 18,
+        "coverage": 1.0,
+        "covered": 20,
+        "covered_per_eligible": 1.0,
+        "eligible": 20,
+        "error_if_confident": 0.0,
+        "estimates": 20,
+        "false_confident": 0,
+        "false_confident_rate": 0.0,
+        "mean_absolute_relative_error": 0.002135919335672378,
+        "model_alarm_rate": 0.0,
+        "n": 20,
+        "readings": 8.25,
+        "readout_mean_relative_error": 0.004212104006357664,
+        "relative_error_vs_readout": 0.004687740841103838,
+        "relative_rmse": 0.0028206860716216016,
+        "residual_rejection": 0.0,
+        "revisions": 0.05,
+        "score": 92.28086825,
+        "seconds": 59.65,
+        "support_mse": 0.04611310248482733,
+        "width": 0.011677915113389881
+      }
+    },
+    "controls/unresolved": {
+      "contrast": {
+        "abstention_rate": 1.0,
+        "abstentions": 20,
+        "accuracy": 1.0,
+        "confidence_bins": [
+          {
+            "accuracy": null,
+            "low": 0,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": null,
+            "low": 0.65,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": null,
+            "low": 0.8,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": null,
+            "low": 0.9,
+            "n": 0,
+            "reported": null
+          }
+        ],
+        "confident": 0,
+        "correct": 20,
+        "coverage": null,
+        "covered": 0,
+        "covered_per_eligible": null,
+        "eligible": 0,
+        "error_if_confident": null,
+        "estimates": 0,
+        "false_confident": 0,
+        "false_confident_rate": 0.0,
+        "mean_absolute_relative_error": null,
+        "model_alarm_rate": 0.0,
+        "n": 20,
+        "readings": 10.3,
+        "readout_mean_relative_error": null,
+        "relative_error_vs_readout": null,
+        "relative_rmse": null,
+        "residual_rejection": 0.0,
+        "revisions": 0.05,
+        "score": 100.0,
+        "seconds": 58.05,
+        "support_mse": null,
+        "width": null
+      },
+      "direct": {
+        "abstention_rate": 1.0,
+        "abstentions": 20,
+        "accuracy": 1.0,
+        "confidence_bins": [
+          {
+            "accuracy": null,
+            "low": 0,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": null,
+            "low": 0.65,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": null,
+            "low": 0.8,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": null,
+            "low": 0.9,
+            "n": 0,
+            "reported": null
+          }
+        ],
+        "confident": 0,
+        "correct": 20,
+        "coverage": null,
+        "covered": 0,
+        "covered_per_eligible": null,
+        "eligible": 0,
+        "error_if_confident": null,
+        "estimates": 0,
+        "false_confident": 0,
+        "false_confident_rate": 0.0,
+        "mean_absolute_relative_error": null,
+        "model_alarm_rate": 0.0,
+        "n": 20,
+        "readings": 0.0,
+        "readout_mean_relative_error": null,
+        "relative_error_vs_readout": null,
+        "relative_rmse": null,
+        "residual_rejection": null,
+        "revisions": 0.0,
+        "score": 100.0,
+        "seconds": 0.0,
+        "support_mse": null,
+        "width": null
+      },
+      "endpoints": {
+        "abstention_rate": 1.0,
+        "abstentions": 20,
+        "accuracy": 1.0,
+        "confidence_bins": [
+          {
+            "accuracy": null,
+            "low": 0,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": null,
+            "low": 0.65,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": null,
+            "low": 0.8,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": null,
+            "low": 0.9,
+            "n": 0,
+            "reported": null
+          }
+        ],
+        "confident": 0,
+        "correct": 20,
+        "coverage": null,
+        "covered": 0,
+        "covered_per_eligible": null,
+        "eligible": 0,
+        "error_if_confident": null,
+        "estimates": 0,
+        "false_confident": 0,
+        "false_confident_rate": 0.0,
+        "mean_absolute_relative_error": null,
+        "model_alarm_rate": 0.0,
+        "n": 20,
+        "readings": 11.0,
+        "readout_mean_relative_error": null,
+        "relative_error_vs_readout": null,
+        "relative_rmse": null,
+        "residual_rejection": 0.0,
+        "revisions": 0.0,
+        "score": 100.0,
+        "seconds": 60.0,
+        "support_mse": null,
+        "width": null
+      },
+      "fixed": {
+        "abstention_rate": 1.0,
+        "abstentions": 20,
+        "accuracy": 1.0,
+        "confidence_bins": [
+          {
+            "accuracy": null,
+            "low": 0,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": null,
+            "low": 0.65,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": null,
+            "low": 0.8,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": null,
+            "low": 0.9,
+            "n": 0,
+            "reported": null
+          }
+        ],
+        "confident": 0,
+        "correct": 20,
+        "coverage": null,
+        "covered": 0,
+        "covered_per_eligible": null,
+        "eligible": 0,
+        "error_if_confident": null,
+        "estimates": 0,
+        "false_confident": 0,
+        "false_confident_rate": 0.0,
+        "mean_absolute_relative_error": null,
+        "model_alarm_rate": 0.0,
+        "n": 20,
+        "readings": 6.0,
+        "readout_mean_relative_error": null,
+        "relative_error_vs_readout": null,
+        "relative_rmse": null,
+        "residual_rejection": 0.0,
+        "revisions": 1.0,
+        "score": 100.0,
+        "seconds": 39.0,
+        "support_mse": null,
+        "width": null
+      },
+      "information": {
+        "abstention_rate": 1.0,
+        "abstentions": 20,
+        "accuracy": 1.0,
+        "confidence_bins": [
+          {
+            "accuracy": null,
+            "low": 0,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": null,
+            "low": 0.65,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": null,
+            "low": 0.8,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": null,
+            "low": 0.9,
+            "n": 0,
+            "reported": null
+          }
+        ],
+        "confident": 0,
+        "correct": 20,
+        "coverage": null,
+        "covered": 0,
+        "covered_per_eligible": null,
+        "eligible": 0,
+        "error_if_confident": null,
+        "estimates": 0,
+        "false_confident": 0,
+        "false_confident_rate": 0.0,
+        "mean_absolute_relative_error": null,
+        "model_alarm_rate": 0.0,
+        "n": 20,
+        "readings": 9.25,
+        "readout_mean_relative_error": null,
+        "relative_error_vs_readout": null,
+        "relative_rmse": null,
+        "residual_rejection": 0.0,
+        "revisions": 0.05,
+        "score": 100.0,
+        "seconds": 57.1,
+        "support_mse": null,
+        "width": null
+      },
+      "no_separation": {
+        "abstention_rate": 1.0,
+        "abstentions": 20,
+        "accuracy": 1.0,
+        "confidence_bins": [
+          {
+            "accuracy": null,
+            "low": 0,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": null,
+            "low": 0.65,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": null,
+            "low": 0.8,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": null,
+            "low": 0.9,
+            "n": 0,
+            "reported": null
+          }
+        ],
+        "confident": 0,
+        "correct": 20,
+        "coverage": null,
+        "covered": 0,
+        "covered_per_eligible": null,
+        "eligible": 0,
+        "error_if_confident": null,
+        "estimates": 0,
+        "false_confident": 0,
+        "false_confident_rate": 0.0,
+        "mean_absolute_relative_error": null,
+        "model_alarm_rate": 0.0,
+        "n": 20,
+        "readings": 10.1,
+        "readout_mean_relative_error": null,
+        "relative_error_vs_readout": null,
+        "relative_rmse": null,
+        "residual_rejection": 0.05,
+        "revisions": 0.05,
+        "score": 100.0,
+        "seconds": 58.55,
+        "support_mse": null,
+        "width": null
+      },
+      "target": {
+        "abstention_rate": 1.0,
+        "abstentions": 20,
+        "accuracy": 1.0,
+        "confidence_bins": [
+          {
+            "accuracy": null,
+            "low": 0,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": null,
+            "low": 0.65,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": null,
+            "low": 0.8,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": null,
+            "low": 0.9,
+            "n": 0,
+            "reported": null
+          }
+        ],
+        "confident": 0,
+        "correct": 20,
+        "coverage": null,
+        "covered": 0,
+        "covered_per_eligible": null,
+        "eligible": 0,
+        "error_if_confident": null,
+        "estimates": 0,
+        "false_confident": 0,
+        "false_confident_rate": 0.0,
+        "mean_absolute_relative_error": null,
+        "model_alarm_rate": 0.0,
+        "n": 20,
+        "readings": 11.0,
+        "readout_mean_relative_error": null,
+        "relative_error_vs_readout": null,
+        "relative_rmse": null,
+        "residual_rejection": 0.0,
+        "revisions": 0.0,
+        "score": 100.0,
+        "seconds": 60.0,
+        "support_mse": null,
+        "width": null
+      },
+      "target_joint": {
+        "abstention_rate": 1.0,
+        "abstentions": 20,
+        "accuracy": 1.0,
+        "confidence_bins": [
+          {
+            "accuracy": null,
+            "low": 0,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": null,
+            "low": 0.65,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": null,
+            "low": 0.8,
+            "n": 0,
+            "reported": null
+          },
+          {
+            "accuracy": null,
+            "low": 0.9,
+            "n": 0,
+            "reported": null
+          }
+        ],
+        "confident": 0,
+        "correct": 20,
+        "coverage": null,
+        "covered": 0,
+        "covered_per_eligible": null,
+        "eligible": 0,
+        "error_if_confident": null,
+        "estimates": 0,
+        "false_confident": 0,
+        "false_confident_rate": 0.0,
+        "mean_absolute_relative_error": null,
+        "model_alarm_rate": 0.0,
+        "n": 20,
+        "readings": 10.15,
+        "readout_mean_relative_error": null,
+        "relative_error_vs_readout": null,
+        "relative_rmse": null,
+        "residual_rejection": 0.05,
+        "revisions": 0.05,
+        "score": 100.0,
+        "seconds": 59.35,
+        "support_mse": null,
+        "width": null
+      }
+    }
+  }
+}

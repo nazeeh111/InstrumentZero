@@ -1,0 +1,836 @@
+{
+  "bootstrap_resamples": 10000,
+  "contrast_minus": {
+    "direct": {
+      "metrics": {
+        "abstain": {
+          "difference": 0.00909090909090909,
+          "paired_interval": [
+            0.0036363636363636364,
+            0.015454545454545455
+          ]
+        },
+        "correct": {
+          "difference": -0.01090909090909098,
+          "paired_interval": [
+            -0.01727272727272733,
+            -0.00454545454545463
+          ]
+        },
+        "coverage": {
+          "difference": 0.0145586897179254,
+          "paired_interval": [
+            3.397536124374878e-05,
+            0.028183449600647118
+          ]
+        },
+        "covered": {
+          "difference": 0.014545454545454528,
+          "paired_interval": [
+            0.0,
+            0.028181818181818197
+          ]
+        },
+        "error_if_confident": {
+          "difference": 0.000966183574879227,
+          "paired_interval": [
+            0.0,
+            0.0029239766081871348
+          ]
+        },
+        "estimated": {
+          "difference": 0.0,
+          "paired_interval": [
+            -0.0027272727272726893,
+            0.0027272727272726893
+          ]
+        },
+        "false_confident": {
+          "difference": 0.0009090909090909091,
+          "paired_interval": [
+            0.0,
+            0.0027272727272727275
+          ]
+        },
+        "mean_abs_relative_error": {
+          "difference": -0.004532745390750425,
+          "paired_interval": [
+            -0.004964352309935942,
+            -0.004095770927985292
+          ]
+        },
+        "readings": {
+          "difference": 0.7509090909090901,
+          "paired_interval": [
+            0.7327272727272724,
+            0.7690909090909095
+          ]
+        },
+        "readout_error": {
+          "difference": -0.003974678038685271,
+          "paired_interval": [
+            -0.00443802300040787,
+            -0.0035215897847469695
+          ]
+        },
+        "relative_rmse": {
+          "difference": -0.005758630691014373,
+          "paired_interval": [
+            -0.006450494673774795,
+            -0.00506886217301519
+          ]
+        },
+        "relative_width": {
+          "difference": -0.02134224178823057,
+          "paired_interval": [
+            -0.021693179020519173,
+            -0.0209880300221342
+          ]
+        },
+        "revisions": {
+          "difference": 0.014545454545454528,
+          "paired_interval": [
+            0.008181818181818179,
+            0.021818181818181848
+          ]
+        },
+        "score": {
+          "difference": 0.7191407800000178,
+          "paired_interval": [
+            0.1692839030227262,
+            1.2304571298408862
+          ]
+        },
+        "seconds": {
+          "difference": 1.4254545454545493,
+          "paired_interval": [
+            1.3963636363636382,
+            1.4545454545454604
+          ]
+        }
+      },
+      "p_two_sided_decimal": "1.8310546875E-3"
+    },
+    "endpoints": {
+      "metrics": {
+        "abstain": {
+          "difference": -0.99,
+          "paired_interval": [
+            -0.9954545454545455,
+            -0.9836363636363636
+          ]
+        },
+        "correct": {
+          "difference": 0.9881818181818182,
+          "paired_interval": [
+            0.9818181818181818,
+            0.9936363636363637
+          ]
+        },
+        "coverage": null,
+        "covered": {
+          "difference": 0.97,
+          "paired_interval": [
+            0.96,
+            0.9790909090909091
+          ]
+        },
+        "error_if_confident": null,
+        "estimated": {
+          "difference": 0.9990909090909091,
+          "paired_interval": [
+            0.9972727272727273,
+            1.0
+          ]
+        },
+        "false_confident": {
+          "difference": 0.0009090909090909091,
+          "paired_interval": [
+            0.0,
+            0.0027272727272727275
+          ]
+        },
+        "mean_abs_relative_error": null,
+        "readings": {
+          "difference": -2.24909090909091,
+          "paired_interval": [
+            -2.2672727272727276,
+            -2.2309090909090905
+          ]
+        },
+        "readout_error": null,
+        "relative_rmse": null,
+        "relative_width": null,
+        "revisions": {
+          "difference": 0.65,
+          "paired_interval": [
+            0.6436363636363637,
+            0.6572727272727272
+          ]
+        },
+        "score": {
+          "difference": 97.50581562454548,
+          "paired_interval": [
+            96.98231952829548,
+            97.96609484570453
+          ]
+        },
+        "seconds": {
+          "difference": -2.0327272727272714,
+          "paired_interval": [
+            -2.0600227272727296,
+            -2.0045454545454575
+          ]
+        }
+      },
+      "p_two_sided_decimal": "1.2062149557E-327"
+    },
+    "fixed": {
+      "metrics": {
+        "abstain": {
+          "difference": -0.0027272727272727275,
+          "paired_interval": [
+            -0.011818181818181818,
+            0.006363636363636363
+          ]
+        },
+        "correct": {
+          "difference": 0.0027272727272726893,
+          "paired_interval": [
+            -0.006363636363636349,
+            0.011818181818181839
+          ]
+        },
+        "coverage": {
+          "difference": -0.005416376701119718,
+          "paired_interval": [
+            -0.01725785634770622,
+            0.006413338336741903
+          ]
+        },
+        "covered": {
+          "difference": -0.0036363636363636598,
+          "paired_interval": [
+            -0.016363636363636358,
+            0.008204545454545228
+          ]
+        },
+        "error_if_confident": {
+          "difference": 0.000966183574879227,
+          "paired_interval": [
+            0.0,
+            0.0029239766081871348
+          ]
+        },
+        "estimated": {
+          "difference": 0.0018181818181818299,
+          "paired_interval": [
+            -0.0018181818181818299,
+            0.00545454545454549
+          ]
+        },
+        "false_confident": {
+          "difference": 0.0009090909090909091,
+          "paired_interval": [
+            0.0,
+            0.0027272727272727275
+          ]
+        },
+        "mean_abs_relative_error": {
+          "difference": -0.0015216027784309806,
+          "paired_interval": [
+            -0.0019106265200488882,
+            -0.0011421344673693812
+          ]
+        },
+        "readings": {
+          "difference": 0.7509090909090901,
+          "paired_interval": [
+            0.7327272727272724,
+            0.7690909090909095
+          ]
+        },
+        "readout_error": {
+          "difference": -0.0014620539725773117,
+          "paired_interval": [
+            -0.0018422509189143566,
+            -0.001089941505274469
+          ]
+        },
+        "relative_rmse": {
+          "difference": -0.00280838323954641,
+          "paired_interval": [
+            -0.003567208997463236,
+            -0.0020803540349247293
+          ]
+        },
+        "relative_width": {
+          "difference": -0.012463500744121572,
+          "paired_interval": [
+            -0.013113695629596038,
+            -0.011829892417103095
+          ]
+        },
+        "revisions": {
+          "difference": -0.35,
+          "paired_interval": [
+            -0.3563636363636363,
+            -0.34272727272727277
+          ]
+        },
+        "score": {
+          "difference": 0.8344066836363737,
+          "paired_interval": [
+            0.10985084095455307,
+            1.5729057764772618
+          ]
+        },
+        "seconds": {
+          "difference": -1.0327272727272714,
+          "paired_interval": [
+            -1.0600227272727296,
+            -1.0045454545454575
+          ]
+        }
+      },
+      "p_two_sided_decimal": "7.0110803843E-1"
+    },
+    "information": {
+      "metrics": {
+        "abstain": {
+          "difference": 0.005454545454545455,
+          "paired_interval": [
+            -0.0018181818181818177,
+            0.012727272727272728
+          ]
+        },
+        "correct": {
+          "difference": -0.004545454545454519,
+          "paired_interval": [
+            -0.011818181818181728,
+            0.0018181818181818299
+          ]
+        },
+        "coverage": {
+          "difference": 0.006401746247209239,
+          "paired_interval": [
+            -0.0036396724294813776,
+            0.016481082544176854
+          ]
+        },
+        "covered": {
+          "difference": 0.0072727272727272085,
+          "paired_interval": [
+            -0.0036363636363635514,
+            0.018181818181818188
+          ]
+        },
+        "error_if_confident": {
+          "difference": 0.000966183574879227,
+          "paired_interval": [
+            0.0,
+            0.0029239766081871348
+          ]
+        },
+        "estimated": {
+          "difference": 0.0009090909090909705,
+          "paired_interval": [
+            -0.0018181818181818299,
+            0.0036363636363636598
+          ]
+        },
+        "false_confident": {
+          "difference": 0.0009090909090909091,
+          "paired_interval": [
+            0.0,
+            0.0027272727272727275
+          ]
+        },
+        "mean_abs_relative_error": {
+          "difference": -0.0005083107140260654,
+          "paired_interval": [
+            -0.0007426746468531835,
+            -0.0002802559994705748
+          ]
+        },
+        "readings": {
+          "difference": 0.3790909090909089,
+          "paired_interval": [
+            0.35272727272727167,
+            0.4054545454545462
+          ]
+        },
+        "readout_error": {
+          "difference": -0.0005256738284383144,
+          "paired_interval": [
+            -0.0007608749754578323,
+            -0.0002920071326991713
+          ]
+        },
+        "relative_rmse": {
+          "difference": -0.0009481294964832354,
+          "paired_interval": [
+            -0.0013490078928757024,
+            -0.0005512477907824085
+          ]
+        },
+        "relative_width": {
+          "difference": -0.0048549291566568065,
+          "paired_interval": [
+            -0.005261018543006531,
+            -0.004440995618382335
+          ]
+        },
+        "revisions": {
+          "difference": -0.035454545454545405,
+          "paired_interval": [
+            -0.047272727272727244,
+            -0.023636363636363678
+          ]
+        },
+        "score": {
+          "difference": -0.07238396909090739,
+          "paired_interval": [
+            -0.6277586307954653,
+            0.46937236661363035
+          ]
+        },
+        "seconds": {
+          "difference": -0.68363636363636,
+          "paired_interval": [
+            -0.7318181818181841,
+            -0.634545454545453
+          ]
+        }
+      },
+      "p_two_sided_decimal": "3.0175781250E-1"
+    },
+    "no_separation": {
+      "metrics": {
+        "abstain": {
+          "difference": -0.004545454545454545,
+          "paired_interval": [
+            -0.009090909090909092,
+            0.0
+          ]
+        },
+        "correct": {
+          "difference": 0.004545454545454519,
+          "paired_interval": [
+            0.0,
+            0.00909090909090915
+          ]
+        },
+        "coverage": {
+          "difference": 2.6518560506172406e-05,
+          "paired_interval": [
+            0.0,
+            9.464476664255983e-05
+          ]
+        },
+        "covered": {
+          "difference": 0.0009090909090908594,
+          "paired_interval": [
+            0.0,
+            0.0027272727272728003
+          ]
+        },
+        "error_if_confident": {
+          "difference": -7.526259590101146e-06,
+          "paired_interval": [
+            -3.1566697734221666e-05,
+            0.0
+          ]
+        },
+        "estimated": {
+          "difference": 0.0009090909090909705,
+          "paired_interval": [
+            0.0,
+            0.0027272727272728003
+          ]
+        },
+        "false_confident": {
+          "difference": 0.0,
+          "paired_interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "mean_abs_relative_error": {
+          "difference": -1.9510453370718064e-06,
+          "paired_interval": [
+            -4.782242685775141e-05,
+            3.926720113199147e-05
+          ]
+        },
+        "readings": {
+          "difference": 0.014545454545453751,
+          "paired_interval": [
+            0.0027272727272737995,
+            0.02636363636363548
+          ]
+        },
+        "readout_error": {
+          "difference": -6.292715818920387e-06,
+          "paired_interval": [
+            -5.725087481191684e-05,
+            4.0560147332839984e-05
+          ]
+        },
+        "relative_rmse": {
+          "difference": -6.284406082261197e-06,
+          "paired_interval": [
+            -7.620871520356426e-05,
+            5.719533292536573e-05
+          ]
+        },
+        "relative_width": {
+          "difference": 2.235825781141121e-06,
+          "paired_interval": [
+            -8.771138300231411e-05,
+            7.699994799178608e-05
+          ]
+        },
+        "revisions": {
+          "difference": -0.0009090909090908594,
+          "paired_interval": [
+            -0.0027272727272728003,
+            0.0
+          ]
+        },
+        "score": {
+          "difference": 0.34716484909093026,
+          "paired_interval": [
+            0.01267433929545874,
+            0.7189825259999959
+          ]
+        },
+        "seconds": {
+          "difference": 0.008181818181817846,
+          "paired_interval": [
+            -0.01363636363635834,
+            0.03090909090909122
+          ]
+        }
+      },
+      "p_two_sided_decimal": "1.2500000000E-1"
+    },
+    "target": {
+      "metrics": {
+        "abstain": {
+          "difference": -0.99,
+          "paired_interval": [
+            -0.9954545454545455,
+            -0.9836363636363636
+          ]
+        },
+        "correct": {
+          "difference": 0.9881818181818182,
+          "paired_interval": [
+            0.9818181818181818,
+            0.9936363636363637
+          ]
+        },
+        "coverage": null,
+        "covered": {
+          "difference": 0.97,
+          "paired_interval": [
+            0.96,
+            0.9790909090909091
+          ]
+        },
+        "error_if_confident": null,
+        "estimated": {
+          "difference": 0.9990909090909091,
+          "paired_interval": [
+            0.9972727272727273,
+            1.0
+          ]
+        },
+        "false_confident": {
+          "difference": 0.0009090909090909091,
+          "paired_interval": [
+            0.0,
+            0.0027272727272727275
+          ]
+        },
+        "mean_abs_relative_error": null,
+        "readings": {
+          "difference": -2.24909090909091,
+          "paired_interval": [
+            -2.2672727272727276,
+            -2.2309090909090905
+          ]
+        },
+        "readout_error": null,
+        "relative_rmse": null,
+        "relative_width": null,
+        "revisions": {
+          "difference": 0.65,
+          "paired_interval": [
+            0.6436363636363637,
+            0.6572727272727272
+          ]
+        },
+        "score": {
+          "difference": 97.50581562454548,
+          "paired_interval": [
+            96.98231952829548,
+            97.96609484570453
+          ]
+        },
+        "seconds": {
+          "difference": -2.0327272727272714,
+          "paired_interval": [
+            -2.0600227272727296,
+            -2.0045454545454575
+          ]
+        }
+      },
+      "p_two_sided_decimal": "1.2062149557E-327"
+    },
+    "target_joint": {
+      "metrics": {
+        "abstain": {
+          "difference": -0.06363636363636364,
+          "paired_interval": [
+            -0.07272727272727272,
+            -0.05454545454545454
+          ]
+        },
+        "correct": {
+          "difference": 0.0636363636363636,
+          "paired_interval": [
+            0.054545454545454564,
+            0.07272727272727275
+          ]
+        },
+        "coverage": {
+          "difference": 0.001920447916234469,
+          "paired_interval": [
+            -0.0018392759279896947,
+            0.005791783588274041
+          ]
+        },
+        "covered": {
+          "difference": 0.06181818181818177,
+          "paired_interval": [
+            0.052727272727272734,
+            0.07090909090909092
+          ]
+        },
+        "error_if_confident": {
+          "difference": -6.794258851270665e-05,
+          "paired_interval": [
+            -0.00022920331578759552,
+            0.0
+          ]
+        },
+        "estimated": {
+          "difference": 0.06181818181818188,
+          "paired_interval": [
+            0.052727272727272734,
+            0.07000000000000006
+          ]
+        },
+        "false_confident": {
+          "difference": 0.0,
+          "paired_interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "mean_abs_relative_error": {
+          "difference": -0.0001609141697225926,
+          "paired_interval": [
+            -0.0002439881671889191,
+            -7.594302835705092e-05
+          ]
+        },
+        "readings": {
+          "difference": 0.0799999999999983,
+          "paired_interval": [
+            0.06272727272727252,
+            0.09727272727272762
+          ]
+        },
+        "readout_error": {
+          "difference": -0.00013069268703092256,
+          "paired_interval": [
+            -0.00022132891050404832,
+            -3.786607264901574e-05
+          ]
+        },
+        "relative_rmse": {
+          "difference": -0.0001834202235972849,
+          "paired_interval": [
+            -0.00029134521122834296,
+            -6.605019793520126e-05
+          ]
+        },
+        "relative_width": {
+          "difference": -0.00047774412167004773,
+          "paired_interval": [
+            -0.0006296398200333603,
+            -0.00032791814742705446
+          ]
+        },
+        "revisions": {
+          "difference": -0.013636363636363669,
+          "paired_interval": [
+            -0.022727272727272707,
+            -0.00545454545454549
+          ]
+        },
+        "score": {
+          "difference": 6.263664455454531,
+          "paired_interval": [
+            5.382513176022717,
+            7.115035047545445
+          ]
+        },
+        "seconds": {
+          "difference": 0.08818181818181614,
+          "paired_interval": [
+            0.05452272727272051,
+            0.12454545454545496
+          ]
+        }
+      },
+      "p_two_sided_decimal": "3.0916702575E-20"
+    }
+  },
+  "post_audit": true,
+  "sampled_pairs": 1100,
+  "selectors_per_block": {
+    "combinations": [
+      "contrast",
+      "direct",
+      "endpoints",
+      "fixed",
+      "information",
+      "no_separation",
+      "target",
+      "target_joint"
+    ],
+    "controls": [
+      "contrast",
+      "direct",
+      "endpoints",
+      "fixed",
+      "information",
+      "no_separation",
+      "target",
+      "target_joint"
+    ],
+    "history_000": [
+      "contrast",
+      "direct",
+      "endpoints",
+      "fixed",
+      "information",
+      "no_separation",
+      "reordered",
+      "target",
+      "target_joint"
+    ],
+    "history_001": [
+      "contrast",
+      "direct",
+      "endpoints",
+      "fixed",
+      "information",
+      "no_separation",
+      "reordered",
+      "target",
+      "target_joint"
+    ],
+    "history_010": [
+      "contrast",
+      "direct",
+      "endpoints",
+      "fixed",
+      "information",
+      "no_separation",
+      "reordered",
+      "target",
+      "target_joint"
+    ],
+    "history_011": [
+      "contrast",
+      "direct",
+      "endpoints",
+      "fixed",
+      "information",
+      "no_separation",
+      "reordered",
+      "target",
+      "target_joint"
+    ],
+    "history_100": [
+      "contrast",
+      "direct",
+      "endpoints",
+      "fixed",
+      "information",
+      "no_separation",
+      "reordered",
+      "target",
+      "target_joint"
+    ],
+    "history_101": [
+      "contrast",
+      "direct",
+      "endpoints",
+      "fixed",
+      "information",
+      "no_separation",
+      "reordered",
+      "target",
+      "target_joint"
+    ],
+    "history_110": [
+      "contrast",
+      "direct",
+      "endpoints",
+      "fixed",
+      "information",
+      "no_separation",
+      "reordered",
+      "target",
+      "target_joint"
+    ],
+    "history_111": [
+      "contrast",
+      "direct",
+      "endpoints",
+      "fixed",
+      "information",
+      "no_separation",
+      "reordered",
+      "target",
+      "target_joint"
+    ],
+    "lab_axis": [
+      "contrast",
+      "direct",
+      "endpoints",
+      "fixed",
+      "information",
+      "no_separation",
+      "target",
+      "target_joint"
+    ],
+    "tangent": [
+      "contrast",
+      "direct",
+      "endpoints",
+      "fixed",
+      "information",
+      "no_separation",
+      "target",
+      "target_joint"
+    ]
+  },
+  "source_kind": "simulation"
+}
