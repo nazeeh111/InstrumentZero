@@ -58,6 +58,7 @@
         <select id="policy" disabled>
           <option value="contrast">Diagnostic contrast</option>
           <option value="bracket">Bracket for drift</option>
+          <option value="decay">Fit decaying memory</option>
           <option value="fixed">Fixed sequence</option>
           <option value="endpoints">Fixed endpoints</option>
           <option value="target">Target variance · optical</option>
@@ -98,6 +99,7 @@
           <div class="row"><dt>Inside interval</dt><dd id="covered"></dd></div>
         </dl>
         <p id="explanation"></p>
+        <a id="see-offsets" href="#offsets" hidden>View optical offsets ↓</a>
         <p id="scoring"></p>
         <button id="compare" type="button">Compare all policies</button>
         <button id="again" class="primary">Start a new trial</button>
@@ -109,6 +111,7 @@
         <p>Reset restores the seed and opening actions. To test a policy from scratch, start a new trial and uncheck the opening readings.</p>
         <p>Probabilities depend on the assumed model and noise. The interval describes estimated stiffness under those assumptions.</p>
         <p>Expect drift? Start an empty trial and choose Bracket for drift. It checks zero after a load and again late in the trial.</p>
+        <p>To test how long earlier loads matter, choose Load relaxation and start empty. Fit decaying memory compares five models. Watch the two consecutive zero readings, then reveal their offsets.</p>
         <p>All costs are simulated. This exercise never connects to equipment.</p>
       </details>
     </section>
@@ -184,7 +187,7 @@
     </section>
     <section class="log" aria-labelledby="log-title">
       <div class="row"><h2 id="log-title">Trial log</h2><span id="count"></span></div>
-      <table>
+      <table id="trial-table">
         <caption class="sr">Select an action to inspect its measurement path.</caption>
         <thead><tr>
           <th scope="col">Action</th><th scope="col">Force</th><th scope="col">Reading</th>
@@ -193,6 +196,19 @@
         <tbody id="records"></tbody>
       </table>
       <p class="note" id="hint"></p>
+      <section id="offsets" aria-labelledby="offsets-title" tabindex="-1" hidden>
+        <h3 id="offsets-title">Optical offsets</h3>
+        <p id="offset-law" class="note"></p>
+        <table aria-describedby="offset-key" hidden>
+          <caption>Readings and simulated offsets in mm at the start of each step</caption>
+          <thead><tr>
+            <th scope="col">Step</th><th scope="col">Time (s)</th><th scope="col">Reading</th>
+            <th scope="col">Drift</th><th scope="col">Memory</th>
+          </tr></thead>
+          <tbody id="offset-rows"></tbody>
+        </table>
+        <p id="offset-key" class="note"></p>
+      </section>
     </section>
   </main>
   <dialog id="setup" aria-labelledby="setup-title">
@@ -203,6 +219,7 @@
         <option value="standard">Standard spring</option>
         <option value="mixed">Mixed conditions · hidden effects</option>
         <option value="carryover">Drift and previous load</option>
+        <option value="relaxation">Load relaxation</option>
         <option value="rattle">RATTLE · fixed-direction load</option>
       </select>
       <label for="seed">Seed</label>

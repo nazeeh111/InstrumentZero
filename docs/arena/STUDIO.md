@@ -54,7 +54,38 @@ make the time and previous-load terms separately estimable. **Mixed
 conditions** hides which of those terms, if either, is active. The
 [RATTLE option](MECHANICS.md) exercises a different force direction.
 
-After revealing a result choose **Compare all policies**. Each policy starts
+## Watch the load effect fade
+
+In **New trial**, choose **Load relaxation**, enter seed 42 and clear the
+opening readings. Select **Fit decaying memory** and run the policy. It
+tries five explanations for load memory, from the immediately preceding
+load to responses that can persist for many steps. The two percentages
+under the diagnosis estimate the chances of clock drift and load memory.
+Neither identifies how long this spring's optical readout takes to recover.
+
+Choose **Finish & reveal**, then **View optical offsets**. Compare the
+two unloaded readings in steps 6 and 7. Over those five seconds the
+memory offset shrinks from −0.078 to −0.025 mm while the clock drift grows
+from +0.033 to +0.038 mm. The signed bars use the same scale. The reading
+also includes the sensor's baseline and simulated noise.
+
+Each row shows the time spent on the action and the reading at its start.
+The simulator uses the full duration of each load to compute later offsets.
+The gauges apply force, but their readings are independent of optical
+offsets. The rigid standard reads the optics while unloaded. Revising the
+model gives the spring time to recover. The [response law](RELAXATION.md)
+explains why even an unloaded reading can retain a trace of earlier forces.
+
+Try seed 3 twice from an empty log, once with **Bracket for drift** and
+once with **Fit decaying memory**. The bracket assigns nearly 100% probability
+to clock drift. The decay policy assigns about 25%. Reveal either trial to
+see why this is a useful test. There is no clock drift, and the load effect
+takes about 27 seconds to fall to 37% of its initial size at rest. The two
+policies use different measurement orders as well as different models.
+
+## Compare and reopen trials
+
+After revealing a result choose **Compare all policies**. Each of the eight policies starts
 with an empty history and the same 60-second limit. Expand any row to read its
 action sequence. A manual run or one started with opening readings may differ.
 
@@ -68,5 +99,6 @@ manual attribution cannot authenticate the person who chose an action.
 With Chrome, the package and Python Playwright installed, run
 `python tests/browser_arena.py --screenshots outputs/arena-views` from the checkout
 using a fresh output directory. The script opens its own loopback Lab, tests
-reset, replay, downloads, recovery from a mismatched response and an ambiguous
-trial, and captures views at 1440, 390 and 320 CSS pixels.
+reset, replay, downloads, recovery from mismatched replies and an ambiguous
+trial. It checks the optical offsets against the simulator's sum of earlier
+loads and captures views at 1440, 390 and 320 CSS pixels.

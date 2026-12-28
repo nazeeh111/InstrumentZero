@@ -24,8 +24,9 @@ cost and score. It checks the zero and span differences between consecutive
 resets against the broker's 0.10 mm limit. These checks establish consistency.
 Anyone with the code can create a new example.
 
-The seven client policies include the [drift-aware bracket](BRACKET.md) and
-[six original selectors](DIAGNOSIS.md). Use `--kind mixed` for a hidden mix of
+The eight client policies include the [drift-aware bracket](BRACKET.md) and
+[six original selectors](DIAGNOSIS.md) plus an experimental
+[decay model](RELAXATION.md). Use `--kind mixed` for a hidden mix of
 time dependence, previous-load effects, static changes and controls. The
 paired simulator comparison is available in the Lab and the CLI.
 
@@ -39,6 +40,26 @@ The verifier also accepts JSON from **Save JSON** in the Lab, `arena run`
 and `arena replay`. For an archived comparison, pass `--data-dir data`
 from the repository root. For an outside service submission, verify a
 closed operator audit. A participant status response alone is insufficient.
+
+## Compare different assumptions about the sensor
+
+Run the same development case with and without the ability to remember
+older loads. The original bracket estimates a trend in time and an effect
+of one earlier load. The decay policy averages over five possible history
+laws. At the end of each run compare `estimate.drift_probability` with
+`result.history.drift_mm_per_min`. A high probability can be wrong.
+
+~~~sh
+instrumentzero arena demo --kind relaxation --policy decay --seed 3 --out decay.json
+instrumentzero arena verify decay.json
+instrumentzero arena compare --kind relaxation --seed 3 --out histories.json
+instrumentzero arena verify histories.json
+~~~
+
+This case was chosen to illustrate a failure. It has no population weight.
+The simulation does not supply a safe exposure time or a dynamic calibration
+for a physical sensor. The current comparison export includes eight methods.
+The verifier can still read the original seven-policy comparisons.
 
 ## Replay a disclosed evaluation case
 

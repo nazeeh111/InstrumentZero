@@ -8,7 +8,7 @@ from pathlib import Path
 
 from ..publication import publish
 from . import commands
-from .scenarios import SCENARIOS
+from .conditions import EXPERIMENTS
 from .trial import ALL_POLICIES
 
 
@@ -19,10 +19,10 @@ def add_parser(sub):
     demo = actions.add_parser("run", help="Simulate a public development case")
     demo.add_argument("--policy", choices=ALL_POLICIES, default="contrast")
     demo.add_argument("--seed", type=int, default=42)
-    demo.add_argument("--kind", choices=SCENARIOS, default="standard")
+    demo.add_argument("--kind", choices=EXPERIMENTS, default="standard")
     compare = actions.add_parser("compare", help="Compare all selectors on one development case")
     compare.add_argument("--seed", type=int, default=42)
-    compare.add_argument("--kind", choices=SCENARIOS, default="standard")
+    compare.add_argument("--kind", choices=EXPERIMENTS, default="standard")
     replay = actions.add_parser("replay", help="Predict held-out recorded force from raw capacitance")
     replay.add_argument("--data-dir", type=Path, default=Path("data"))
     physics = actions.add_parser("mechanics", help="Cross-check RATTLE against angular dynamics")
@@ -55,10 +55,10 @@ def run(args):
         if args.trajectory:
             result["trajectory"] = trajectory()
     else:
-        from .scenarios import scenario
+        from .conditions import generate
         from .trial import run_trial
 
-        case = scenario(args.seed, kind=args.kind)
+        case = generate(args.seed, kind=args.kind)
         result = dict(
             source_kind="simulation",
             phase="development",

@@ -70,6 +70,11 @@ class Client:
 
 
 def policy(name):
+    if name == "decay":
+        from .decay import decide
+
+        return decide
+
     if name == "bracket":
         from .bracket import decide
 

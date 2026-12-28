@@ -18,7 +18,13 @@ const diagnosis = code => code.split("+").map(name => labels[name]).join(" + ");
 const measurement = (value, unit, digits) => value == null ? "—" : value.toFixed(digits) + " " + unit;
 // An approximate probability rounding to 100% would imply certainty.
 const probability = value => value >= .9995 ? ">99.9%" : value < .0005 ? "<0.1%" : (100 * value).toFixed(1) + "%";
-const scenarios = { mixed: "Mixed conditions", standard: "Standard spring", carryover: "Drift and previous load", rattle: "RATTLE" };
+const scenarios = {
+  mixed: "Mixed conditions", standard: "Standard spring", carryover: "Drift and previous load",
+  relaxation: "Load relaxation", rattle: "RATTLE",
+};
+const modelsHistory = policy => policy === "bracket" || policy === "decay";
+const inRange = (n, low, high) => Number.isFinite(n) && low <= n && n <= high;
+const isProbability = n => inRange(n, 0, 1);
 const preset = (seed, policy, prefill = true, kind = "standard") => ({
   request: { seed, policy, kind, actions: prefill ? [...initial] : [], finish: false },
   prefill,
@@ -56,6 +62,66 @@ function pause() {
   controls();
 }
 
+function validHistory(history) {
+  if (!history || typeof history.inherit !== "boolean") return false;
+  const times = history.decay_times_s;
+  return Array.isArray(times) && times.length <= 2 && times.every(t => inRange(t, .1, 120)) &&
+    inRange(history.drift_mm_per_min, -.35, .35) && inRange(history.memory_mm_per_n, -.315, .315);
+}
+
+function validDiagnosis(name) {
+  if (name === "nominal" || name === "unresolved") return true;
+  if (!name || typeof name !== "string") return false;
+  const parts = name.split("+");
+  return Object.keys(causes).filter(c => parts.includes(c)).join("+") === name;
+}
+
+function validDecision(answer) {
+  const { diagnosis: name, confidence, stiffness_n_m: k, interval_n_m: bounds } = answer;
+  if (!validDiagnosis(name) || !isProbability(confidence) || (name === "unresolved" && confidence !== 0)) return false;
+  if (k === null) return name === "unresolved" && bounds === null;
+  return Array.isArray(bounds) && bounds.length === 2 && inRange(k, 1e-6, 1e6) &&
+    inRange(bounds[0], 1e-6, k) && inRange(bounds[1], k, 1e6);
+}
+
+function matchesScore(row, answer, truth) {
+  const matched = answer.diagnosis === truth && (truth !== "unresolved" || answer.stiffness_n_m === null);
+  if (row.correct !== matched) return false;
+  return truth === "unresolved" ? row.score === (matched ? 100 : 0) :
+    matched ? inRange(row.score, 70, 100) : inRange(row.score, 0, 30);
+}
+
+function matchesTrial(data, request) {
+  const { actions, records, result, estimate, recommendation } = data;
+  if (data.source_kind !== "simulation" || data.seed !== request.seed || data.policy !== request.policy ||
+      data.kind !== request.kind || data.budget_s !== 60 || !Array.isArray(actions) || !Array.isArray(records) ||
+      records.length !== request.actions.length || !validDecision(estimate) ||
+      !Object.keys(causes).every(c => inRange(estimate.probabilities[c], -1e-12, 1 + 1e-12)) ||
+      (modelsHistory(data.policy) && ![estimate.drift_probability, estimate.memory_probability].every(isProbability)) ||
+      "history" in data || "history" in estimate || "truth" in data) return false;
+  // Replay is contiguous. A changed end time or force would silently change every later offset.
+  let elapsed = 0;
+  for (const [i, r] of records.entries()) {
+    const action = actions.find(a => a.id === request.actions[i]);
+    if (!action || r.action !== action.id || r.cost_s !== action.cost_s || r.force_n !== action.force_n ||
+        !Number.isInteger(r.cost_s) || r.cost_s <= 0 || r.end_s !== elapsed + r.cost_s ||
+        (r.force_n !== null && !inRange(r.force_n, 0, .8)) || !Array.isArray(r.raw_mm)) return false;
+    if (r.action === "revise") {
+      if (r.value_mm !== null || r.raw_mm.length) return false;
+    } else if (!inRange(r.value_mm, -4, 25) || r.raw_mm.length !== 4 || !r.raw_mm.every(Number.isFinite) ||
+        Math.abs(r.raw_mm.reduce((a, b) => a + b, 0) / 4 - r.value_mm) > 1e-10) return false;
+    elapsed = r.end_s;
+  }
+  if (data.spent_s !== elapsed || data.remaining_s !== 60 - elapsed || elapsed > 60 ||
+      (recommendation.action !== null && !actions.some(a => a.id === recommendation.action &&
+        a.available === true && a.cost_s <= data.remaining_s))) return false;
+  if (!request.finish) return result === null;
+  if (!result || result.source_kind !== "simulation" || !validDiagnosis(result.truth) ||
+      recommendation.action !== null || result.false_confident !== (!result.correct && estimate.confidence >= .9) ||
+      !matchesScore(result, estimate, result.truth)) return false;
+  return request.kind === "relaxation" ? validHistory(result.history) : !("history" in result);
+}
+
 async function replay(candidate) {
   if (pending) return;
   pending = true;
@@ -72,15 +138,7 @@ async function replay(candidate) {
     });
     const data = await response.json();
     if (!response.ok) throw new Error(data.error || "The Lab could not replay this sequence.");
-    if (data.source_kind !== "simulation" || data.seed !== candidate.request.seed ||
-        data.policy !== candidate.request.policy || data.kind !== candidate.request.kind ||
-        data.records.length !== candidate.request.actions.length ||
-        data.records.some((r, i) => r.action !== candidate.request.actions[i] ||
-          !data.actions.some(a => a.id === r.action && r.cost_s === a.cost_s)) ||
-        data.spent_s !== data.records.reduce((sum, r) => sum + r.cost_s, 0) ||
-        data.remaining_s < 0 || data.remaining_s + data.spent_s !== data.budget_s ||
-        (data.recommendation.action && !data.actions.some(a => a.id === data.recommendation.action && a.available)) ||
-        Boolean(data.result) !== candidate.request.finish || (!candidate.request.finish && data.result !== null)) {
+    if (!matchesTrial(data, candidate.request)) {
       throw new Error("The reply does not match the requested trial.");
     }
     trial = { ...candidate, response: data };
@@ -183,9 +241,10 @@ function render() {
     probability(estimate.confidence) + " support";
   element("reason").textContent = estimate.reason;
   const history = element("history");
-  history.hidden = policy !== "bracket";
+  history.hidden = !modelsHistory(policy);
   history.textContent = history.hidden ? "" : "Within-trial drift " + probability(estimate.drift_probability) +
-    " · Previous-load effect " + probability(estimate.memory_probability);
+    (policy === "decay" ? " · Load memory " : " · Previous-load effect ") + probability(estimate.memory_probability);
+  renderOffsets(records, result?.history);
   element("interpretation").textContent = records.some(r => r.value_mm != null)
     ? "Model probabilities can overlap. A high value alone cannot rule out other causes."
     : "These are the starting probabilities. No observations have been made.";
@@ -216,7 +275,7 @@ function render() {
   records.forEach((record, i) => {
     const row = body.insertRow();
     const button = document.createElement("button");
-    button.setAttribute("aria-controls", "rig path chart inspection");
+    button.setAttribute("aria-controls", "rig path chart inspection offset-rows");
     const index = document.createElement("span");
     index.textContent = i + 1;
     button.append(index, setting(record.action).label);
@@ -243,6 +302,91 @@ function render() {
     (result ? element("match").textContent : element("suggestion").textContent);
 }
 
+// A reading samples the state before its own load. Gauge holds change the next
+// optical reading. Revision time elapses unloaded between measured steps.
+function opticalOffsets(records, history) {
+  const times = history.decay_times_s;
+  let state = times.map(() => 0);
+  let end = 0;
+  let previous = 0;
+  return records.map(r => {
+    const start = r.end_s - r.cost_s;
+    if (r.action === "revise") return { start, drift: null, memory: null };
+    state = times.map((t, i) => state[i] * Math.exp(-(start - end) / t));
+    const exposed = times.length ? state.reduce((a, b) => a + b, 0) / times.length : previous;
+    const readsOptics = optical.has(r.action) || r.action === "calibrate";
+    previous = r.force_n ?? 0;
+    end = r.end_s;
+    state = times.map((t, i) =>
+      (history.inherit ? state[i] * Math.exp(-r.cost_s / t) : 0) +
+      previous * Math.expm1(-r.cost_s / t) / Math.expm1(-6 / t));
+    return {
+      start,
+      drift: readsOptics ? history.drift_mm_per_min * start / 60 : null,
+      memory: readsOptics ? history.memory_mm_per_n * exposed : null,
+    };
+  });
+}
+
+function signed(value) {
+  const magnitude = Math.abs(value).toFixed(3);
+  return magnitude === "0.000" ? magnitude : (value < 0 ? "−" : "+") + magnitude;
+}
+
+function describeHistory(history) {
+  const { drift_mm_per_min: drift, memory_mm_per_n: memory, decay_times_s: times, inherit } = history;
+  const clock = drift ? "Clock drift " + signed(drift) + " mm/min." : "No clock drift.";
+  if (!memory) return clock + " No load memory.";
+  if (!times.length) return clock + " The last load adds " + signed(memory) + " mm/N.";
+  const gain = " One 6 s load leaves " + signed(memory) + " mm/N.";
+  const durations = times.map(t => t.toFixed(2) + " s");
+  const decay = times.length === 1 ? " At rest, about 37% remains after " + durations[0] + "." :
+    " Two equal parts decay with time constants of " + durations.join(" and ") + ".";
+  return clock + gain + decay + (inherit ? "" : " Only the last measured load counts.");
+}
+
+function renderOffsets(records, history) {
+  const panel = element("offsets");
+  const rows = element("offset-rows");
+  rows.replaceChildren();
+  panel.hidden = element("see-offsets").hidden = !history;
+  panel.querySelector("table").hidden = !history || !records.length;
+  element("offset-law").textContent = history ? describeHistory(history) : "";
+  element("offset-key").textContent = "";
+  if (!history) return;
+  if (!records.length) {
+    element("offset-key").textContent = "No steps were taken.";
+    return;
+  }
+  const offsets = opticalOffsets(records, history);
+  const peak = Math.max(...offsets.flatMap(o => [Math.abs(o.drift), Math.abs(o.memory)]));
+  offsets.forEach(({ start, drift, memory }, i) => {
+    const record = records[i];
+    const row = rows.insertRow();
+    const step = document.createElement("th");
+    step.scope = "row";
+    step.textContent = i + 1;
+    const name = document.createElement("span");
+    name.textContent = " " + setting(record.action).label;
+    step.append(name);
+    row.append(step);
+    row.insertCell().textContent = start + "–" + record.end_s;
+    row.insertCell().textContent = record.value_mm == null ? "—" : record.value_mm.toFixed(3);
+    for (const value of [drift, memory]) {
+      const cell = row.insertCell();
+      cell.textContent = value == null ? "—" : signed(value);
+      if (value == null || !peak) continue;
+      const bar = document.createElement("i");
+      bar.setAttribute("aria-hidden", "true");
+      bar.style.width = 50 * Math.abs(value) / peak + "%";
+      bar.classList.toggle("negative", value < 0);
+      cell.append(bar);
+    }
+  });
+  element("offset-key").textContent = (peak ? "Bars share a scale, with zero at the center. " : "") +
+    "Gauges load the spring without optical offsets. A revision takes time without a reading.";
+}
+
 function inspect() {
   const record = trial.response.records[selected];
   element("inspection").hidden = !record;
@@ -261,6 +405,8 @@ function inspect() {
   }
   element("records").querySelectorAll("button").forEach((button, i) =>
     button.setAttribute("aria-pressed", String(i === selected)));
+  element("offset-rows").querySelectorAll("tr").forEach((row, i) =>
+    row.classList.toggle("selected", i === selected));
   element("record-id").textContent = record ? "Step " + (selected + 1) : "At rest";
   // Nominal geometry only. Optical observations do not identify the angle or base motion alone.
   const force = record?.force_n ?? 0;
@@ -422,7 +568,12 @@ element("file").addEventListener("change", async event => {
     const saved = JSON.parse(await file.text());
     const check = await postJSON("/api/arena/verify", saved);
     if (generation !== openGeneration || !element("setup").open) return;
-    if (!check.verified || check.source_kind !== "simulation") throw new Error("Trial did not verify.");
+    const score = saved.response.result?.score;
+    if (check.verified !== true || check.source_kind !== "simulation" || check.finished !== saved.request.finish ||
+        check.spent_s !== saved.response.spent_s || check.diagnosis !== saved.response.estimate.diagnosis ||
+        (check.finished ? !inRange(check.score, score - 1e-6, score + 1e-6) : check.score !== null)) {
+      throw new Error("Trial did not verify.");
+    }
     element("setup").close();
     await replay({ request: { kind: "standard", ...saved.request }, prefill: saved.prefill, choices: saved.choices });
   } catch (error) {
@@ -444,14 +595,26 @@ element("compare").addEventListener("click", async () => {
   try {
     const reply = await postJSON("/api/arena/compare", { seed, kind });
     if (snapshot !== trial || !element("comparison-dialog").open) return;
-    if (reply.seed !== seed || reply.kind !== kind || reply.source_kind !== "simulation" ||
-        reply.truth !== snapshot.response.result.truth) throw new Error("Response mismatch.");
+    const policies = new Map(Array.from(element("policy").options, o => [o.value, o.textContent]));
+    if (reply.format !== "instrumentzero-comparison-v2" || reply.seed !== seed ||
+        reply.kind !== kind || reply.source_kind !== "simulation" ||
+        reply.truth !== snapshot.response.result.truth || reply.budget_s !== snapshot.response.budget_s ||
+        !Array.isArray(reply.comparisons) || reply.comparisons.length !== policies.size) {
+      throw new Error("Response mismatch.");
+    }
     const fragment = document.createDocumentFragment();
     for (const row of reply.comparisons) {
+      if (!policies.has(row.policy) || !validDecision(row.submission) ||
+          !matchesScore(row, row.submission, reply.truth) || !Array.isArray(row.actions) ||
+          !inRange(row.spent_s, 0, reply.budget_s) ||
+          row.spent_s !== row.actions.reduce((total, id) => total + setting(id)?.cost_s, 0)) {
+        throw new Error("Response mismatch.");
+      }
       const details = document.createElement("details");
       const summary = document.createElement("summary");
       const name = document.createElement("strong");
-      name.textContent = Array.from(element("policy").options).find(o => o.value === row.policy).textContent;
+      name.textContent = policies.get(row.policy);
+      policies.delete(row.policy);
       const cost = document.createElement("span");
       cost.textContent = row.spent_s + " s";
       const score = document.createElement("span");

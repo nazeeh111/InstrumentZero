@@ -4,9 +4,9 @@ from __future__ import annotations
 
 from math import isclose
 
+from .conditions import generate
 from .queue import check_reset_pair
 from .recorded import replay
-from .scenarios import scenario
 from .scoring import prediction
 from .service import verify_receipt
 from .trial import ALL_POLICIES, compare, run_trial, studio
@@ -83,7 +83,7 @@ def verify_run(obj):
     seed, kind, policy = obj["seed"], obj["kind"], obj["policy"]
     if policy not in ALL_POLICIES:
         raise ValueError("Unknown acquisition policy.")
-    result = run_trial(scenario(seed, kind=kind), policy)
+    result = run_trial(generate(seed, kind=kind), policy)
     if not matches(dict(source_kind="simulation", phase="development", seed=seed, kind=kind, **result), obj):
         raise ValueError("The saved run differs from a fresh replay.")
     return dict(
@@ -120,7 +120,7 @@ def verify_demo(obj):
         or any(set(run) != {"receipt", "verified"} for run in obj["runs"])
     ):
         raise ValueError("Invalid demonstration metadata.")
-    fresh = run_trial(scenario(obj["seed"], kind=obj["kind"]), obj["policy"])
+    fresh = run_trial(generate(obj["seed"], kind=obj["kind"]), obj["policy"])
     for run in obj["runs"]:
         trial = run["receipt"]["trial"]
         report = verify_receipt(run["receipt"])
@@ -144,7 +144,7 @@ def verify_demo(obj):
 
 def verify(obj, data_dir):
     if "comparisons" in obj:
-        if not matches(compare(obj["seed"], obj["kind"]), obj):
+        if not matches(compare(obj["seed"], obj["kind"], legacy="format" not in obj), obj):
             raise ValueError("Comparison does not reproduce.")
         return dict(verified=True, source_kind="simulation", policies=len(obj["comparisons"]))
     if "format" in obj:

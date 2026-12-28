@@ -2,7 +2,7 @@
 
 **What should you measure next when a spring moves farther than expected?**
 
-InstrumentZero is a local lab for choosing measurements. Give a policy **60 simulated seconds** to find out whether the spring changed, the support moved, the sensor drifted or the model missed something. Take each measurement yourself, compare seven strategies, or write a policy in [Python](examples/arena/independent_policy.py) or [Rust](examples/arena/rust).
+InstrumentZero is a local lab for choosing measurements. Give a policy **60 simulated seconds** to find out whether the spring changed, the support moved, the sensor drifted or the model missed something. Take each measurement yourself, compare eight strategies, or write a policy in [Python](examples/arena/independent_policy.py) or [Rust](examples/arena/rust).
 
 [Run the Lab](#run-the-lab) · [Write a policy](docs/arena/CLIENT.md) · [Read the paper](paper/spring-diagnosis.pdf) · [Check the data](benchmarks/spring-v1) · [Lab and Edge guides](docs/WORKFLOWS.md)
 
@@ -59,6 +59,7 @@ instrumentzero arena verify comparison.json
 | Choose the next action | [Client tutorial](docs/arena/CLIENT.md) and [complete independent estimator](examples/arena/independent_policy.py) |
 | Use another language | [Rust participant](examples/arena/rust) with a six-measurement policy and a Python transport |
 | Separate drift from the previous load | [Three unloaded checks](docs/arena/BRACKET.md) and [balanced test](docs/arena/SPECIFICITY.md) |
+| Check whether past loads can mimic drift | [Response over time](docs/arena/RELAXATION.md) and the [measurement order search](scripts/design_order.py) |
 | Change the direction of force | [RATTLE mechanics](docs/arena/MECHANICS.md) and [numerical checks](benchmarks/spring-v1/mechanics.json) |
 | Run a blinded final session | [Operator guide](docs/arena/OPERATOR.md), [queue and recovery](docs/arena/QUEUE.md) and [local probes](benchmarks/spring-v1/probes/report.json) |
 
@@ -74,6 +75,15 @@ python examples/arena/blind_trial.py --out new-trial.json
 ```
 
 The first command reconstructs the decisions and gauge reading. The second runs a fresh hidden case and releases its answer after submission. The policy is blinded. The machine running this example also controls the simulator.
+
+### See a misleading drift alarm
+
+An older load can affect the instrument after unloading. Try **Load relaxation**, seed **3**, with the opening measurements turned off. Run **Bracket for drift**, then reset and run **Fit decaying memory**. Both name the same public causes. Look at their different estimates of time drift, then use **Finish & reveal** and **View optical offsets**. [Step-by-step guide](docs/arena/STUDIO.md)
+
+```sh
+instrumentzero arena run --kind relaxation --seed 3 --policy bracket
+instrumentzero arena run --kind relaxation --seed 3 --policy decay
+```
 
 ## Does adaptive design help?
 

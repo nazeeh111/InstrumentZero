@@ -10,8 +10,8 @@ from tempfile import TemporaryDirectory
 from ..publication import publish
 from . import operator
 from .client import Client, policy
+from .conditions import EXPERIMENTS
 from .queue import Broker
-from .scenarios import SCENARIOS
 from .service import audit, start_simulation, verify_receipt
 from .transport import encode, local, parse, serve
 from .trial import ALL_POLICIES
@@ -49,7 +49,7 @@ def add_commands(actions):
     for p in (start, server, export):
         p.add_argument("--store", type=Path, required=True)
     for p in (demo, start):
-        p.add_argument("--kind", choices=SCENARIOS, default="standard")
+        p.add_argument("--kind", choices=EXPERIMENTS, default="standard")
         p.add_argument("--seed", type=int, default=42 if p is demo else None)
     for p in (start, play, send):
         p.add_argument("--ticket", type=Path, required=True)

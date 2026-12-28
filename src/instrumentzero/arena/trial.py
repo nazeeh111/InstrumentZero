@@ -2,14 +2,15 @@
 
 from __future__ import annotations
 
-from . import bracket
+from . import bracket, decay
+from .conditions import EXPERIMENTS, generate
 from .inference import infer
 from .policies import choose
 from .protocol import BUDGET, POLICIES, available, check_seed, menu
-from .scenarios import SCENARIOS, scenario
 from .scoring import prediction, score
 
-ALL_POLICIES = (*POLICIES, "bracket")
+ORIGINAL_POLICIES = (*POLICIES, "bracket")
+ALL_POLICIES = (*ORIGINAL_POLICIES, "decay")
 
 
 def run_trial(case, policy):
@@ -17,15 +18,23 @@ def run_trial(case, policy):
     records = []
     while True:
         choices = available(records, case.gauges)
-        action, _ = (
-            bracket.choose(records, choices) if policy == "bracket" else choose(records, choices, policy)
-        )
+        if policy == "decay":
+            action, _ = decay.choose(records, choices)
+        elif policy == "bracket":
+            action, _ = bracket.choose(records, choices)
+        else:
+            action, _ = choose(records, choices, policy)
         if action is None:
             break
         if action not in choices:
             raise ValueError("Policy selected an unavailable action.")
         records.append(case.read(action, records))
-    estimate = bracket.estimate(records) if policy == "bracket" else infer(records).estimate()
+    if policy == "decay":
+        estimate = decay.fit(records).estimate(records)
+    elif policy == "bracket":
+        estimate = bracket.estimate(records)
+    else:
+        estimate = infer(records).estimate()
     return dict(
         policy=policy,
         records=records,
@@ -44,12 +53,12 @@ def studio(payload):
     if (
         type(finished) is not bool
         or policy not in ALL_POLICIES
-        or kind not in SCENARIOS
+        or kind not in EXPERIMENTS
         or not isinstance(actions, list)
         or len(actions) > 13
     ):
         raise ValueError("Invalid policy, action list or finish flag.")
-    case = scenario(seed, kind=kind)
+    case = generate(seed, kind=kind)
     records = []
     for action in actions:
         if not isinstance(action, str):
@@ -57,7 +66,11 @@ def studio(payload):
         records.append(case.read(action, records))
     spent = sum(r["cost_s"] for r in records)
     choices = [] if finished else available(records, case.gauges)
-    if policy == "bracket":
+    if policy == "decay":
+        post = decay.fit(records)
+        estimate = post.estimate(records)
+        next_action, reason = decay.choose(records, choices, post)
+    elif policy == "bracket":
         estimate = bracket.estimate(records)
         next_action, reason = bracket.choose(records, choices)
     else:
@@ -82,11 +95,13 @@ def studio(payload):
     )
 
 
-def compare(seed, kind):
+def compare(seed, kind, *, legacy=False):
     """Run every public policy from empty history on a single public-seed case."""
-    case = scenario(seed, kind=kind)
+    case = generate(seed, kind=kind)
     rows = []
-    for policy in ALL_POLICIES:
+    if legacy and kind == "relaxation":
+        raise ValueError("Earlier comparison files did not have relaxation cases.")
+    for policy in ORIGINAL_POLICIES if legacy else ALL_POLICIES:
         result = run_trial(case, policy)
         rows.append(
             dict(
@@ -105,4 +120,5 @@ def compare(seed, kind):
         budget_s=BUDGET,
         truth=case.condition,
         comparisons=rows,
+        **({} if legacy else {"format": "instrumentzero-comparison-v2"}),
     )
