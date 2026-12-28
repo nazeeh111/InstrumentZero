@@ -6,7 +6,7 @@ const initial = ["zero", "mid", "high"];
 const optical = new Set(["zero", "low", "mid", "high"]);
 const causes = {
   specimen: "Spring stiffness",
-  sensor: "Sensor drift",
+  sensor: "Sensor change",
   mount: "Mount compliance",
   model: "Model mismatch",
 };
@@ -335,7 +335,7 @@ function signed(value) {
 
 function describeHistory(history) {
   const { drift_mm_per_min: drift, memory_mm_per_n: memory, decay_times_s: times, inherit } = history;
-  const clock = drift ? "Clock drift " + signed(drift) + " mm/min." : "No clock drift.";
+  const clock = drift ? "Optical drift " + signed(drift) + " mm/min." : "No optical drift.";
   if (!memory) return clock + " No load memory.";
   if (!times.length) return clock + " The last load adds " + signed(memory) + " mm/N.";
   const gain = " One 6 s load leaves " + signed(memory) + " mm/N.";

@@ -60,12 +60,13 @@ In **New trial**, choose **Load relaxation**, enter seed 42 and clear the
 opening readings. Select **Fit decaying memory** and run the policy. It
 tries five explanations for load memory, from the immediately preceding
 load to responses that can persist for many steps. The two percentages
-under the diagnosis estimate the chances of clock drift and load memory.
+under the diagnosis estimate the chances of optical drift and load memory.
+The drift is a change in sensor output in mm per simulated minute. The simulator clock is exact.
 Neither identifies how long this spring's optical readout takes to recover.
 
 Choose **Finish & reveal**, then **View optical offsets**. Compare the
 two unloaded readings in steps 6 and 7. Over those five seconds the
-memory offset shrinks from −0.078 to −0.025 mm while the clock drift grows
+memory offset shrinks from −0.078 to −0.025 mm while the optical drift grows
 from +0.033 to +0.038 mm. The signed bars use the same scale. The reading
 also includes the sensor's baseline and simulated noise.
 
@@ -78,8 +79,8 @@ explains why even an unloaded reading can retain a trace of earlier forces.
 
 Try seed 3 twice from an empty log, once with **Bracket for drift** and
 once with **Fit decaying memory**. The bracket assigns nearly 100% probability
-to clock drift. The decay policy assigns about 25%. Reveal either trial to
-see why this is a useful test. There is no clock drift, and the load effect
+to optical drift. The decay policy assigns about 25%. Reveal either trial to
+see why this is a useful test. There is no optical drift, and the load effect
 takes about 27 seconds to fall to 37% of its initial size at rest. The two
 policies use different measurement orders as well as different models.
 

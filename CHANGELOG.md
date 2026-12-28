@@ -2,11 +2,13 @@
 
 ## Unreleased · 0.3.1.dev0
 
-- Add the [spring diagnosis workspace](docs/arena/STUDIO.md) with seven
+- Add the [spring diagnosis workspace](docs/arena/STUDIO.md) with eight
   selectable policies, manual measurements, saved trials and replay.
 - Add a [local participant service](docs/arena/CLIENT.md) with private
   final conditions, durable requests, calibration checks and incident
-  records. Uncertain outcomes require explicit reconciliation.
+  records. Uncertain outcomes require explicit reconciliation. An
+  [offline grader](docs/arena/GRADING.md) compares participant submissions
+  with every built-in on the same hidden simulation cases.
 - Publish [three simulation studies](benchmarks/spring-v1), a RATTLE
   comparison, a held-out recorded force check and a [paper](paper).
 - Preserve the [earlier workflows](docs/WORKFLOWS.md) for ringdown,

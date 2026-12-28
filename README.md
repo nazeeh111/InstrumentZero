@@ -4,7 +4,7 @@
 
 InstrumentZero is a local lab for choosing measurements. Give a policy **60 simulated seconds** to find out whether the spring changed, the support moved, the sensor drifted or the model missed something. Take each measurement yourself, compare eight strategies, or write a policy in [Python](examples/arena/independent_policy.py) or [Rust](examples/arena/rust).
 
-[Run the Lab](#run-the-lab) · [Write a policy](docs/arena/CLIENT.md) · [Read the paper](paper/spring-diagnosis.pdf) · [Check the data](benchmarks/spring-v1) · [Lab and Edge guides](docs/WORKFLOWS.md)
+[Try a trial without installing](docs/arena/WALKTHROUGH.md) · [Run the Lab](#run-the-lab) · [Write a policy](docs/arena/CLIENT.md) · [Read the paper](paper/spring-diagnosis.pdf) · [Check the data](benchmarks/spring-v1) · [Lab and Edge guides](docs/WORKFLOWS.md)
 
 <picture>
   <source media="(max-width: 600px)" srcset="docs/arena/assets/twins-mobile.png">

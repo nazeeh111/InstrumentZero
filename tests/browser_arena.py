@@ -319,7 +319,7 @@ def check_relaxation(page, url, width, directory, attach):
     expect(page.locator("#trial")).to_contain_text("Seed 7 · Condition hidden")
     ready(page)
     page.locator("#finish").click()
-    expect(page.locator("#offset-law")).to_have_text("No clock drift. No load memory.")
+    expect(page.locator("#offset-law")).to_have_text("No optical drift. No load memory.")
     expect(page.locator("#offset-key")).to_have_text("No steps were taken.")
     expect(page.locator("#offsets table")).to_be_hidden()
     ready(page)
