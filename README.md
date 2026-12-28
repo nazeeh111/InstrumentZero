@@ -102,9 +102,19 @@ The [results and raw readings](benchmarks/spring-v1) include other baselines, wr
 
 ```sh
 python scripts/check_spring.py
+python scripts/check_relaxation.py
 ```
 
-This check needs only the Python standard library. It reads the retained measurements without running the policies. [Full policy replay](benchmarks/spring-v1#check-the-numbers) regenerates the decisions.
+Both checks use only the Python standard library. They read the retained measurements without running the policies. [Full policy replay](benchmarks/spring-v1#check-the-numbers) regenerates the decisions.
+
+### When the sensor remembers earlier loads
+
+In a [separate study](benchmarks/spring-v1/relaxation), the apparatus retained part of each load for several measurements. At the tested 12-second time constant, changing both the order and the fit reduced false drift calls from **269 to 13** among 320 cases without drift. It also detected fewer of the 320 genuine trends, **146 versus 223**. See the [controls and limitations](docs/arena/RELAXATION.md).
+
+<picture>
+  <source media="(max-width: 600px)" srcset="docs/arena/assets/memory-mobile.png">
+  <img src="docs/arena/assets/memory.png" width="960" alt="Original, order-only, fit-only and combined policies made 269, 110, 46 and 13 false drift calls. They detected 223, 204, 83 and 146 actual trends. Each count is out of 320 simulated cases.">
+</picture>
 
 ## From an ordinary question to a measurement
 

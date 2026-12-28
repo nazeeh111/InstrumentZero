@@ -1,0 +1,51 @@
+{
+  "laws": [
+    "none",
+    "previous",
+    "duration",
+    "persistent",
+    "two_rates"
+  ],
+  "master_seed": 3235261120707524519,
+  "methods": [
+    "bracket",
+    "order_only",
+    "fit_only",
+    "decay"
+  ],
+  "numpy": "2.3.5",
+  "per_background": 20,
+  "phase": "final",
+  "python": "3.12.13",
+  "revision": "9dc9dee0ac0d72903eab9a28ea88fed4fe8b7bda",
+  "schema": "spring-relaxation/1",
+  "scipy": "1.18.1",
+  "source_kind": "simulation",
+  "source_sha256": {
+    "benchmarks/spring-v1/drift/plan.json": "86dfad6d33ca075d7c79cafe7eefb75d7502fdf67773eb75e7616dc1fabb8592",
+    "benchmarks/spring-v1/final/plan.json": "00d200e0d0f2daa1add03528016c3307bca68ebab7b9008972d1d67ec08474f1",
+    "benchmarks/spring-v1/mechanisms/plan.json": "094cd860b3f3fb74288ce24bcacae0c68b68f427c803f4350ed1be0c67138f91",
+    "docs/arena/BRACKET.md": "cebde61637d35d3d6b330130f86380a974bd63176901a7f6e227b6df9fc155e6",
+    "docs/arena/PROTOCOL.md": "dd7ff6bcf50b91e4f3680d293ed229b80927b9156da23ed899bdb41b78bbfe4f",
+    "docs/arena/RELAXATION.md": "5d5ba21c709b5751393604ebfb2658f56d5987b1e38c12730928293b48acd5c4",
+    "docs/arena/SPECIFICITY.md": "29bdb97d20a18d6402eabc5328b751ac571ea9a254ba0e719c15d9511ee8b20d",
+    "examples/arena/independent_policy.py": "823eda806e01fd3d09ef5ce4a3974a0eb0ef04cdf57daf62761166720776b1f3",
+    "scripts/arena_study.py": "4ea49c095b3f1021c30fde042049afce5bb39fb62a78b4ca05a4ecc94eef36e9",
+    "scripts/bracket_study.py": "fffff09af65f49146954b7b0c06cad04e154d1f026ab2a651082f3b0488440bf",
+    "scripts/design_order.py": "3503cf580598e860e52697f3e840c837af2be4fafc523219712a4551d584bd26",
+    "scripts/optical_specificity.py": "843dce57043a389b69af8d2bc79441a8df912add48a0ef1c9e069406a935fc6d",
+    "scripts/relaxation_study.py": "1af7c1dcf3edb8d70b7572ac4e61c02ea29d1052b72df8917eaa7ab6faacaa22",
+    "src/instrumentzero/arena/bracket.py": "0542bff61344d4ee061ee285c3d44b73236c5f32a81e4ab2b06cf6efb0f2c7f7",
+    "src/instrumentzero/arena/conditions.py": "a74e4ceb5a1f55b5c00ff77d6d7040ce301ae472dba708baf3e9dad0853761d5",
+    "src/instrumentzero/arena/decay.py": "09d8745ffe0c168aadaeab003207054cf1b0d354318bac276c2fd37317d7c4e7",
+    "src/instrumentzero/arena/inference.py": "75c1665f3bb243f5e36ad176294591cfe7de69253e58bb4cc53b592511c7a788",
+    "src/instrumentzero/arena/kernel.py": "2b09788aa23875b062ac4587a2da3765ec53da8564d02f774ac3d8168bafc02c",
+    "src/instrumentzero/arena/mechanics.py": "b28f4ede459f95f38bed9295cc9722dceb3e3cd14c48b0bf5abca23e2c85f84e",
+    "src/instrumentzero/arena/policies.py": "26510fe9ce5d9f4aef764624f07c8af90db2b58f48aa99fc92d6c42b35d99e02",
+    "src/instrumentzero/arena/protocol.py": "227061a88fd9b44d895a19092c3a9398831e55d3153da937a29690a1ea9741c6",
+    "src/instrumentzero/arena/scenarios.py": "dfb09499c1db52aca5c7ef18eebe5648bc4d59797461afe297f084ac15171342",
+    "src/instrumentzero/arena/scoring.py": "92e59ae3b6a927ad5dd621a1213bcc2bac19b21d08cf9d8a3798c681eeff508d",
+    "src/instrumentzero/arena/simulator.py": "b9622b57ada5dbf0230e6300e1d4f9d343edc67265152d6ce57d06b3ce53665d",
+    "src/instrumentzero/design.py": "7daca39d1ec4b8dfb75c8190f7b5723342ebe1a675e0cacea50dd072f4abc702"
+  }
+}

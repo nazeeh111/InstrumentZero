@@ -49,6 +49,7 @@ Reproduction does not give a new blinded assessment.
 | [final](final) | 2,400 | 4,900 | New combinations, direction of loading, drift and memory |
 | [drift](drift) | 1,400 | 3,500 | Signed drift and previous-load effects, plus static checks |
 | [mechanisms](mechanisms) | 400 | 3,200 | Balanced tests for each optical effect |
+| [relaxation](relaxation) | 160 | 3,200 | Test whether older loads look like optical drift |
 
 Each completed directory contains a `plan.json` with the seed and method
 hashes, `observations.jsonl.gz` with one JSON object per variant,
@@ -59,7 +60,7 @@ checksums. To see one complete case, run
 python -c 'import gzip,json; f = gzip.open("benchmarks/spring-v1/final/observations.jsonl.gz"); print(json.dumps(json.loads(next(f)), indent=2))'
 ```
 
-In the first three directories, each policy's `steps` indexes the case's
+In all directories except mechanisms, each policy's `steps` indexes the case's
 shared `readings` in order. For mechanisms, `records` is already ordered.
 Every acquisition stores four simulated raw readings in mm. A model
 revision consumes time with no raw readings. The hidden `case` or `hidden`
@@ -173,6 +174,23 @@ magnitude range, it detected drift on 131/404 positives (0.05 to below
 The reader prints the four-way table and these counts. They do not
 establish detection limits. Unknown relaxation, friction, force errors
 and laboratory performance remain open.
+
+## 4. Can older loads masquerade as drift?
+
+[Design](../../docs/arena/RELAXATION.md) · [Paired results and diagram](relaxation) · [Independent raw check](../../scripts/check_relaxation.py)
+
+A 12-second memory of earlier loads raised the original bracket policy's
+false drift calls from **11 to 269 out of 320**. Changing both the order
+and the history model brought the count down to **13**. It also reduced
+detection of genuine drift from 223/320 to 146/320. All four procedures
+are compared on the same 160 simulated apparatuses under five laws.
+The extra test is outside the first three studies. To check the new
+simulation, run these commands from the repository root.
+
+```sh
+python scripts/check_relaxation.py
+python scripts/relaxation_study.py --verify benchmarks/spring-v1/relaxation --rerun
+```
 
 ## Recorded evidence and operations
 
